@@ -173,7 +173,7 @@ ELEV_HINGE_X = X_LE_H + 0.7 * S_H / B_H              # 88 mm aft of the stab LE
 ELEV_GAP = 1.0                                       # mm, hinge gap (CA/tape hinge)
 ELEV_BOOM_SLOT = 7.0                                 # mm half-width: elevator halves clear the boom
 ELEV_JOINER_OD = 2.0                                 # carbon rod joining the 4 elevator pieces
-ELEV_SERVO_X = 180.0     # elevator servo in the pod aft bay; a tail-mounted servo put the CG at 34.6% MAC
+ELEV_SERVO_X = 150.0     # elevator servo arm (pushrod front end) in pod_mid's aft bay; a tail-mounted servo put the CG at 34.6% MAC
 S_V_EACH, B_V, TAPER_V = 17000.0, 180.0, 0.62      # 340 cm^2 total (aero fin sizing)
 C_ROOT_V = 2 * S_V_EACH / (B_V * (1 + TAPER_V))
 C_TIP_V = C_ROOT_V * TAPER_V
@@ -201,32 +201,165 @@ X_PUSHER = X_TE_H + 18.0
 TAILBOOM_X = (POD_X[1] - 40.0, X_PUSHER - 8.0)
 
 # --------------------------------------------------------------------------
+# Systems: electronics, sensors, motors, wiring (build_systems.py models the
+# bought-in parts and the wire runs; build_airframe.py prints their mounts and
+# passages from these numbers)
+# --------------------------------------------------------------------------
+# Low pod tray (part of the pod shells): FC, power module, radios and pusher ESC in pod_mid;
+# companion board and ToF sensor in pod_nose, under the battery shelf
+TRAY_X = (-160.0, 126.0)            # runs aft to carry the pusher ESC
+TRAY_Z = -46.0                      # tray top
+TRAY_T = 1.2
+TRAY_HALF = 28.0
+TRAY_POSTS_X = (-150.0, -60.0, 30.0, 110.0)
+TRAY_STRAP_X = (-120.0, 40.0)       # velcro strap slots
+# Battery shelf in pod_nose. The 3S pack rides on the pod axis, where the nose is still
+# wide enough for it: on the low tray its front stop was X = -61 (CG 41% MAC), and the old
+# mass-model stop (X = -150) put the pack's front 19 mm ahead of the nose tip.
+BATTERY_Z = -1.0                    # pack centre height; its bottom sits on the shelf
+BATTERY_SHELF_X = (-199.0, -20.0)   # clipped to pod_nose's free length
+BATTERY_SHELF_T = 1.2
+BATTERY_STRAP_X = (-150.0, -80.0)   # velcro strap slots in the shelf
+# Flight controller: Darkmatter Brahma F4, 36 x 36 x 7, 30.5 mm M3 pattern, on 4 tray bosses with
+# M3 heat-set inserts (screws are used here because the FC is a bought-in part)
+FC_X = 30.0
+FC_SIZE, FC_HOLES, FC_H = 36.0, 30.5, 7.0
+FC_STANDOFF = 6.0                   # boss height over the tray (clears the wires under the FC)
+FC_BOSS_D = 7.0
+INSERT_M3 = (4.0, 5.7)              # heat-set insert hole: diameter, depth
+# Power module / PDB with XT60, on the tray ahead of the FC (velcro)
+PDB_X = -4.5
+PDB_DIMS = (30.0, 40.0, 12.0)
+# Receiver (+Y) and telemetry radio (-Y) on the tray behind the FC; antennas leave the pod sides
+RADIO_X = 64.0
+RADIO_Y = 17.0
+RADIO_DIMS = (30.0, 20.0, 8.0)
+ANT_D = {"receiver": 1.2, "telemetry_radio": 2.5}
+ANT_OUT = {"receiver": 35.0, "telemetry_radio": 60.0}   # length outside the pod wall
+ANT_HOLE_CLEAR = 0.4                # radial clearance of the antenna holes
+# ESCs: 30 A, 45 x 25 x 8. Lift ESCs zip-tied on top of each boom between the node and the
+# motor (symmetric about the CG target: no CG change); pusher ESC on the tray aft of the radios
+ESC_DIMS = (45.0, 25.0, 8.0)
+ESC_LIFT_X = (X_CG_TARGET - 188.0, X_CG_TARGET + 188.0)
+ESC_PUSHER_X = 102.5
+# Servos: MG90S. Case L x W x H, tabs (span, thickness, below the case top = the shaft end)
+SERVO_CASE = (22.8, 12.2, 22.7)
+SERVO_TAB = (32.2, 2.5, 4.3)
+SERVO_TAB_PITCH = 27.8
+SERVO_SHAFT_OFF = 6.0               # output shaft centre from one case end
+SERVO_DOME = (11.8, 4.0)            # gear dome diameter, height
+SERVO_SHAFT = (4.8, 2.3)
+M2_PILOT = 1.6                      # pilot hole for M2 self-tapping screws
+M25_PILOT = 2.2                     # for M2.5
+AIL_SERVO_Y = 342.0                 # aileron servo station (segment 3 pocket), shaft down
+# Elevator servo: shaft along +Y, arm up to the pushrod; tabs screwed (M2) to a rail plate
+ELEV_SERVO_SHAFT_Z = -4.0
+ELEV_SERVO_RAIL_Y = (-17.0, -14.0)  # rail plate on the belly of pod_mid
+# Wire conduit in each wing half: a bore parallel to the spar through segments 1a-3a and the
+# node, from the root connector to the aileron servo pocket; the lift-ESC leads drop out
+# through the node
+CONDUIT_X = 103.0                   # = the aileron servo pocket's X (40% chord at Y 342)
+CONDUIT_Z = 68.5
+CONDUIT_D = 8.0
+CONDUIT_DROP_Y = 296.0              # vertical bore through the node to the underside
+# Wing-root connector, one 8-pin MPX-style pair per half: the socket is glued in a window in
+# the side wall of a hollow connector block on pod_mid (a third saddle block), the plug in a
+# pocket in segment 1a's root. Sliding the half on mates it; sliding it off parts it.
+CONN_X = (93.0, 113.0)
+CONN_Z = (63.5, 73.5)
+CONN_SOCKET_T = 5.0                 # socket thickness (Y), inboard of the block's side face
+CONN_PLUG_T = 7.0                   # plug thickness (Y), outboard of the wing root face
+CONN_BLOCK_X = (91.0, 115.0)
+# GPS + compass (25 x 25 x 8) on a printed pad with a locating recess on top of the hatch;
+# its cable drops through a hole under it
+GPS_X = -95.0
+GPS_DIMS = (25.0, 25.0, 8.0)
+GPS_PAD_TOP = 56.5
+GPS_PAD_RECESS = 0.8
+GPS_PAD_MARGIN = 2.0
+GPS_CABLE_X = -86.0
+GPS_CABLE_D = 5.0
+# Camera: Raspberry Pi Camera Module 3 (25 x 24 x 11.5, M2 holes 21 x 12.5) looking straight
+# down through a belly aperture of pod_nose, on 4 bosses; companion Pi Zero 2 W (65 x 30 x 5,
+# M2.5 holes 58 x 23) on the nose tray behind it
+CAM_X = -167.0
+CAM_PCB = (25.0, 24.0, 1.0)
+CAM_H = 11.5
+CAM_HOLES = (21.0, 12.5)
+CAM_BOSS_D = 5.0
+CAM_APERTURE_D = 12.0
+PI_X = -97.5
+PI_DIMS = (65.0, 30.0, 5.0)
+PI_HOLES = (58.0, 23.0)
+PI_STANDOFF = 3.0
+PI_BOSS_D = 5.0
+# VL53L1X ToF board (13 x 18) on the nose tray, sensor down through a window in tray and belly
+TOF_X = -143.5
+TOF_DIMS = (13.0, 18.0, 1.0)
+TOF_WINDOW_D = 6.0
+# Airspeed: MS4525DO board taped under the battery shelf; pitot-static probe straight out of
+# the lower nose (the pack fills the nose axis, so the probe runs under it)
+AIRSPEED_X = (-187.0, -162.0)
+AIRSPEED_DIMS = (25.0, 18.0, 8.0)
+PITOT_D = 4.0
+PITOT_Z = -22.0
+PITOT_TIP_X = -245.0
+# Motors (A2212 class) and props (1045)
+MOTOR_BASE = (25.0, 3.0)            # mount base diameter, height
+MOTOR_CAN = (27.5, 27.0)            # bell diameter, height
+MOTOR_ADAPTER = (8.0, 12.0)         # prop adapter diameter, height
+PROP_HUB = (14.0, 7.0)
+PROP_CHORD = (20.0, 10.0)           # blade chord root, tip
+PROP_T = (3.0, 1.0)                 # blade thickness root, tip
+# Wires: modelled diameters and linear masses (g/m)
+WIRE_D = {"power": 3.5, "phase": 4.0, "signal": 1.5}
+WIRE_G_PER_M = {"power_trunk": 22.0,    # 14 AWG silicone: battery lead, wing trunks (2 ESCs each)
+                "power": 13.5,          # 16 AWG: one ESC
+                "phase": 27.0,          # 3 x 18 AWG motor bundle
+                "signal": 5.0}          # servo lead / UART / I2C
+
+# --------------------------------------------------------------------------
 # Off-the-shelf parts (mass g, position mm). Positions are where they go in
-# the build; the battery slides to set the CG.
+# the build (build_systems.py checks them against its solids); the battery
+# slides to set the CG.
 # --------------------------------------------------------------------------
 COTS = {
     # name: (mass_g, X, Y, Z)
-    "motor_lift_FR": (50.0, X_ROTOR_FRONT, BOOM_Y, Z_BOOM + 30),
-    "motor_lift_FL": (50.0, X_ROTOR_FRONT, -BOOM_Y, Z_BOOM + 30),
-    "motor_lift_RR": (50.0, X_ROTOR_REAR, BOOM_Y, Z_BOOM + 30),
-    "motor_lift_RL": (50.0, X_ROTOR_REAR, -BOOM_Y, Z_BOOM + 30),
-    "motor_pusher": (50.0, X_PUSHER - 15, 0, Z_TAIL),
-    "props_x5": (50.0, (2 * X_ROTOR_FRONT + 2 * X_ROTOR_REAR + X_PUSHER) / 5, 0, Z_BOOM + 40),
-    "esc_lift_x4": (100.0, (X_ROTOR_FRONT + X_ROTOR_REAR) / 2, 0, Z_BOOM),   # on the booms
-    "esc_pusher": (25.0, 200.0, 0, 0),
-    "servo_aileron_x2": (27.0, 120.0, 0, Z_WING),   # the former elevon servos
-    "servo_elevator": (9.0, ELEV_SERVO_X, 0, 0.0),        # 9 g micro in the pod, near the CG
+    "motor_lift_FR": (50.0, -222.6, 301.3, 65.4),
+    "motor_lift_FL": (50.0, -222.6, -301.3, 65.4),
+    "motor_lift_RR": (50.0, 398.9, 301.3, 65.4),
+    "motor_lift_RL": (50.0, 398.9, -301.3, 65.4),
+    "motor_pusher": (50.0, 716.1, 0.0, 0.0),
+    "prop_FR": (10.0, -221.5, 302.5, 84.9),
+    "prop_FL": (10.0, -221.5, -302.5, 84.9),
+    "prop_RR": (10.0, 397.8, 302.5, 84.9),
+    "prop_RL": (10.0, 397.8, -302.5, 84.9),
+    "prop_pusher": (10.0, 735.6, 0.0, 0.0),
+    "esc_lift_FR": (25.0, -99.9, 300.0, 42.2),
+    "esc_lift_FL": (25.0, -99.9, -300.0, 42.2),
+    "esc_lift_RR": (25.0, 276.1, 300.0, 42.2),
+    "esc_lift_RL": (25.0, 276.1, -300.0, 42.2),
+    "esc_pusher": (25.0, 102.5, 0.0, -41.8),
+    "servo_aileron_R": (13.4, 103.1, 342.4, 64.3),
+    "servo_aileron_L": (13.4, 103.1, -342.4, 64.3),
+    "servo_elevator": (13.4, 145.1, -17.1, -3.9),
     "elevator_horn_clevis": (3.0, ELEV_HINGE_X, 0, Z_STAB - 8),
-    "flight_controller": (10.0, X_CG_TARGET - 60, 0, -10),
-    "gps_compass": (25.0, -95.0, 0, POD_H / 2 + 6),      # on the hatch, clear of the wing
-    "esp32_cam": (12.0, -185.0, 0, -30),
-    "tof_vl53l1x": (3.0, -150.0, 0, -60),
-    "rx_telemetry": (12.0, 60.0, 0, -20),
-    "wiring_pdb_xt60": (70.0, 0.0, 0, -20),
-    "magnets_glue": (21.0, -60.0, 0, 0),    # hatch magnets + glue; the M4 wing bolts/inserts and M3 pod screws (~9 g) are gone
-    "battery_3s_4000": (320.0, None, 0, -35),    # X solved for CG
+    "flight_controller": (10.0, 29.7, 1.2, -37.9),
+    "power_module_pdb": (15.0, -5.8, 0.0, -42.3),
+    "receiver": (4.0, 64.0, 17.7, -41.8),
+    "telemetry_radio": (8.0, 64.0, -22.1, -41.8),
+    "gps_compass": (25.0, -95.0, 0.0, 59.2),
+    "camera_module": (4.0, -167.0, 0.0, -32.5),
+    "companion_pi_zero2w": (10.0, -98.3, 1.3, -41.9),
+    "tof_vl53l1x": (3.0, -143.5, 0.0, -45.5),
+    "airspeed_ms4525": (8.0, -188.8, 0.0, -21.1),
+    "wing_conn_R": (6.0, 103.0, 8.6, 68.5),
+    "wing_conn_L": (6.0, 103.0, -8.6, 68.5),
+    "wiring_harness": (114.1, 124.9, 0.1, 34.5),      # sum of build_systems.py's wire runs
+    "magnets_glue": (21.0, -60.0, 0, 0),    # hatch magnets + glue
+    "battery_3s_4000": (320.0, None, 0, BATTERY_Z),    # X solved for CG
 }
-BATTERY_X_RANGE = (-150.0, 60.0)     # tray slot range (battery centre)
+BATTERY_X_RANGE = (-123.0, -105.0)   # battery centre on the shelf: front stop = the nose taper
 BATTERY_DIMS = (138.0, 46.0, 30.0)   # 3S 4000 mAh class, mm
 
 # Carbon parts: (od, id_or_0_for_rod, length, centre X, Y, Z, count)

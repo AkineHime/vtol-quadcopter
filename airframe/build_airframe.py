@@ -18,8 +18,11 @@ Construction (see BUILD_NOTES.md):
     half clicks onto the pod with a PETG cantilever latch (no tools)
   * pod: 3 printed sections joined by sleeve lips with snap hooks (PLA mid
     section), magnetic top hatch with a front tongue, two saddle blocks for the
-    wing (joiner bore + latch windows, pin sockets), battery tray (battery
-    slides to set the CG)
+    wing (joiner bore + latch windows, pin sockets) + a connector block for the
+    wing-root connectors, battery shelf in the nose (battery slides to set the
+    CG), electronics tray and the mounts for the systems parts
+  * wiring: a wire conduit along the spar in each half, dropping out at the node
+    (the electronics and wires themselves: build_systems.py)
   * tail: printed H-stab (centre keel over a 10 mm carbon tail boom + 2 tips
     on a 4 mm rod) and twin fins that click into the stab tips; pusher mount
     on the boom end
@@ -192,7 +195,8 @@ def saddle_block_x(xc, r_ring):
     return xc - h, xc + h
 
 
-SADDLE_BLOCKS = {"spar": saddle_block_x(X_SPAR, R_JOINER_RING), "pin": saddle_block_x(X_PIN, R_PIN_RING)}
+SADDLE_BLOCKS = {"spar": saddle_block_x(X_SPAR, R_JOINER_RING), "pin": saddle_block_x(X_PIN, R_PIN_RING),
+                 "conn": P.CONN_BLOCK_X}     # holds the two wing-root connector sockets
 
 # latch levels (Z) and stations (|Y|): the arm rides LATCH_GAP above the sleeve
 Z_SLEEVE_TOP = Z_SPAR + P.SPAR_OD / 2 + P.CLEAR + P.LATCH_SLEEVE_T
@@ -253,12 +257,11 @@ def wing_segment(y0, y1, side):
         for x0, x1 in SADDLE_BLOCKS.values():
             seg = seg.cut(box(x0 - P.CLEAR, x1 + P.CLEAR, -Y_ROOT, Y_ROOT, -100, 200))
         seg = seg.cut(latch_pocket(side))
-    if y0 <= 330 < y1:  # elevon servo (MG90S) pocket, open at the bottom
-        yc = side * 342
-        x40 = w_xle(yc) + 0.40 * w_chord(yc)
-        zl, zu = bounds_at(w_pts(yc), x40)
-        seg = seg.cut(box(x40 - 6.5, x40 + 6.5, min(yc - side * 12, yc + side * 12),
-                          max(yc - side * 12, yc + side * 12), zl - 5, zu - 1.2))
+        seg = seg.cut(conn_plug_pocket(side))
+    if y0 < CONDUIT_Y_END:  # wire conduit along the spar, root connector -> aileron servo
+        seg = seg.cut(conduit(side, max(y0, Y_ROOT) - 1, min(y1 + 1, CONDUIT_Y_END)))
+    if y0 <= 330 < y1:  # aileron servo (MG90S) pocket, open at the bottom, + its tab recess
+        seg = seg.cut(aileron_servo_pocket(side))
     return seg
 
 
@@ -288,7 +291,8 @@ def boom_node(side):
     node = node.cut(y_cyl(P.SPAR_OD / 2 + P.CLEAR, X_SPAR, Z_SPAR, y0 - side, y1 + side))
     node = node.cut(y_cyl(P.PIN_OD / 2 + P.CLEAR, X_PIN, Z_PIN, y0 - side, y1 + side))
     node = node.cut(cyl(P.BOOM_OD / 2 + P.CLEAR, (X_SPAR - 40, yb, P.Z_BOOM), (1, 0, 0), 80))
-    return node
+    node = node.cut(conduit(side, P.NODE_Y[0] - 1, P.NODE_Y[1] + 1))
+    return node.cut(conduit_drop(side))       # the lift-ESC leads leave the wing here
 
 
 X_PYLON = 200.0
@@ -314,6 +318,50 @@ def pylon_peg(side):
     peg = cyl(d / 2, (X_PYLON, yp, zl - 2.0), (0, 0, 1), h + 2.0)
     sock = cyl(d / 2 + P.CLEAR, (X_PYLON, yp, zl - 1.0), (0, 0, 1), h + P.CLEAR + 1.0)
     return peg, sock
+
+
+# --------------------------------------------------------------------------
+# systems: wire passages and mounts in the wing (parts: build_systems.py)
+# --------------------------------------------------------------------------
+CONDUIT_Y_END = P.AIL_SERVO_Y - 12.0 + 1.0     # into the aileron servo pocket
+
+
+def conduit(side, ya, yb):
+    """Wire conduit parallel to the spar (|Y| ya..yb): power, ESC and servo leads."""
+    return y_cyl(P.CONDUIT_D / 2, P.CONDUIT_X, P.CONDUIT_Z, side * ya, side * yb)
+
+
+def conduit_drop(side):
+    """Vertical bore through the boom node from the conduit to the wing underside. It stops
+    3 mm over the boom ring (the ring's aft end reaches X_SPAR + 30, inside the bore radius)."""
+    z_end = P.Z_BOOM + P.BOOM_OD / 2 + 3.0 + 3.0
+    return cyl(P.CONDUIT_D / 2, (P.CONDUIT_X, side * P.CONDUIT_DROP_Y, P.CONDUIT_Z), (0, 0, -1), P.CONDUIT_Z - z_end)
+
+
+def conn_plug_pocket(side):
+    """Pocket in segment 1a's root face (at the connector block's notch) for the plug."""
+    c = P.CLEAR
+    ya, yb = sorted((side * (Y_ROOT - 0.5), side * (Y_ROOT + P.CONN_PLUG_T + c)))
+    return box(P.CONN_X[0] - c, P.CONN_X[1] + c, ya, yb, P.CONN_Z[0] - c, P.CONN_Z[1] + c)
+
+
+def aileron_servo_frame(side):
+    """Aileron servo pocket in segment 3: centre X, Y, the wing's lower surface there and the
+    pocket roof. The servo hangs inverted (shaft down), its case end CLEAR under the roof."""
+    yc = side * P.AIL_SERVO_Y
+    x = w_xle(yc) + 0.40 * w_chord(yc)
+    zl, zu = bounds_at(w_pts(yc), x)
+    return x, yc, zl, zu - 1.2
+
+
+def aileron_servo_pocket(side):
+    """MG90S pocket (unchanged: 13 x 24 mm, open at the bottom) + a recess for the mounting
+    tabs, which sit 2.9 mm inside the lower skin. Glue the tabs (the skin is 1 perimeter)."""
+    x, yc, zl, roof = aileron_servo_frame(side)
+    span, tt, below = P.SERVO_TAB
+    tab_hi = roof - P.CLEAR - P.SERVO_CASE[2] + below + tt + P.CLEAR
+    return box(x - 6.5, x + 6.5, yc - 12, yc + 12, zl - 5, roof).fuse(
+        box(x - 6.5, x + 6.5, yc - span / 2 - 0.5, yc + span / 2 + 0.5, zl - 5, tab_hi))
 
 
 # --------------------------------------------------------------------------
@@ -504,6 +552,94 @@ def lip_sleeve(xj, d, lip_in):
     return sleeve.cut(pod(lip_in, min(l0, c0) - 1, max(l1, c1) + 1))
 
 
+def cam_pcb_z():
+    """Camera PCB underside: the lens front 1 mm over the belly's inside (highest point of the
+    lens footprint), the module CAM_H tall."""
+    z_belly = max(-_meridian_offset(P.CAM_X + d, P.WALL, 1) for d in (-3.5, 0.0, 3.5))
+    return z_belly + 1.0 + P.CAM_H - P.CAM_PCB[2]
+
+
+def elev_servo_frame():
+    """Elevator servo: case X range (the shaft SERVO_SHAFT_OFF from its aft end, under the
+    pushrod's front end), shaft Z, and the Y of the case's shaft end (the tabs rest on the
+    rail plate's +Y face)."""
+    L, W, H = P.SERVO_CASE
+    x1 = P.ELEV_SERVO_X + P.SERVO_SHAFT_OFF
+    y_top = P.ELEV_SERVO_RAIL_Y[1] + 0.05 + P.SERVO_TAB[1] + P.SERVO_TAB[2]
+    return x1 - L, x1, P.ELEV_SERVO_SHAFT_Z, y_top
+
+
+def antenna_z():
+    return P.TRAY_Z + 0.2 + P.RADIO_DIMS[2] / 2
+
+
+def pod_system_mounts():
+    """Mounts and passages in the pod for the systems parts (build_systems.py).
+    Returns (features added to the pod shells, cutters)."""
+    add, cut = [], []
+    inside = pod(P.WALL * 0.5)
+    tz, tt = P.TRAY_Z, P.TRAY_T
+    # battery shelf in the nose (the pack's bottom 0.2 mm over it) with strap slots
+    zs1 = P.BATTERY_Z - P.BATTERY_DIMS[2] / 2 - 0.2
+    shelf = box(P.BATTERY_SHELF_X[0], P.BATTERY_SHELF_X[1], -80, 80, zs1 - P.BATTERY_SHELF_T, zs1)
+    shelf = shelf.intersect(inside)
+    for sx in P.BATTERY_STRAP_X:
+        shelf = shelf.cut(box(sx - 2, sx + 2, -12, 12, zs1 - 5, zs1 + 5))
+    add.append(shelf)
+    # flight controller: 4 bosses on the tray with M3 heat-set holes
+    zb = tz + P.FC_STANDOFF
+    for dx in (-1, 1):
+        for dy in (-1, 1):
+            x, y = P.FC_X + dx * P.FC_HOLES / 2, dy * P.FC_HOLES / 2
+            add.append(cyl(P.FC_BOSS_D / 2, (x, y, tz - tt), (0, 0, 1), tt + P.FC_STANDOFF))
+            cut.append(cyl(P.INSERT_M3[0] / 2, (x, y, zb - P.INSERT_M3[1]), (0, 0, 1), P.INSERT_M3[1] + 1))
+    # companion board (Pi Zero 2 W): 4 bosses on the nose tray, M2.5 pilot holes
+    zp = tz + P.PI_STANDOFF
+    for dx in (-1, 1):
+        for dy in (-1, 1):
+            x, y = P.PI_X + dx * P.PI_HOLES[0] / 2, dy * P.PI_HOLES[1] / 2
+            add.append(cyl(P.PI_BOSS_D / 2, (x, y, tz - tt), (0, 0, 1), tt + P.PI_STANDOFF))
+            cut.append(cyl(P.M25_PILOT / 2, (x, y, zp - 3.8), (0, 0, 1), 4.8))
+    # camera: 4 bosses from the belly with M2 pilot holes + the belly aperture under the lens
+    zc = cam_pcb_z() - 0.05
+    for dx in (-1, 1):
+        for dy in (-1, 1):
+            x, y = P.CAM_X + dx * P.CAM_HOLES[0] / 2, dy * P.CAM_HOLES[1] / 2
+            add.append(cyl(P.CAM_BOSS_D / 2, (x, y, zc - 30), (0, 0, 1), 30).intersect(inside))
+            cut.append(cyl(P.M2_PILOT / 2, (x, y, zc - 5), (0, 0, 1), 6))
+    cut.append(cyl(P.CAM_APERTURE_D / 2, (P.CAM_X, 0, zc - P.CAM_H + 2), (0, 0, -1), 40))
+    # ToF window through the nose tray and the belly
+    cut.append(cyl(P.TOF_WINDOW_D / 2, (P.TOF_X, 0, tz + 1), (0, 0, -1), 40))
+    # pitot-static probe through the lower nose
+    cut.append(cyl(P.PITOT_D / 2 + P.CLEAR, (P.PITOT_TIP_X - 10, 0, P.PITOT_Z), (1, 0, 0),
+                   P.AIRSPEED_X[0] - 1 - (P.PITOT_TIP_X - 10)))
+    # elevator servo rail plate on the belly: case window, lightening window, M2 tab holes
+    L, W, H = P.SERVO_CASE
+    cx0, cx1, zsv, _ = elev_servo_frame()
+    ry0, ry1 = P.ELEV_SERVO_RAIL_Y
+    ext = (P.SERVO_TAB[0] - L) / 2 + 4.0
+    add.append(box(cx0 - ext, cx1 + ext, ry0, ry1, -80, zsv + W / 2 + P.CLEAR + 3.0).intersect(inside))
+    zw0 = zsv - W / 2 - P.CLEAR
+    cut.append(box(cx0 - P.CLEAR, cx1 + P.CLEAR, ry0 - 1, ry1 + 1, zw0, zsv + W / 2 + P.CLEAR))
+    cut.append(box(cx0 + 2, cx1 - 2, ry0 - 1, ry1 + 1, -43.0, zw0 - 4.0))
+    for dx in (-1, 1):
+        cut.append(y_cyl(P.M2_PILOT / 2, (cx0 + cx1) / 2 + dx * P.SERVO_TAB_PITCH / 2, zsv, ry0 - 1, ry1 + 1))
+    # wing-root connector block (added with the saddle blocks): hollow, open into the pod,
+    # a socket window in each side wall
+    t_b, h_b = P.SADDLE_BLOCK_WALL, P.SADDLE_BLOCK_HALF
+    bx0, bx1 = SADDLE_BLOCKS["conn"]
+    cut.append(_block_prism(bx0 + t_b, bx1 - t_b, h_b - t_b, 30.0, t_b))
+    for s in (1, -1):
+        ya, yb = sorted((s * (h_b - t_b - 0.5), s * (h_b + 0.5)))
+        cut.append(box(P.CONN_X[0] - P.CLEAR, P.CONN_X[1] + P.CLEAR, ya, yb,
+                       P.CONN_Z[0] - P.CLEAR, P.CONN_Z[1] + P.CLEAR))
+    # antenna exits in the pod_mid side walls (receiver right, telemetry left)
+    for name, s in (("receiver", 1), ("telemetry_radio", -1)):
+        r = P.ANT_D[name] / 2 + P.ANT_HOLE_CLEAR
+        cut.append(y_cyl(r, P.RADIO_X, antenna_z(), s * P.RADIO_Y, s * 90))
+    return add, cut
+
+
 def build_pod():
     """Each print section is lofted on its own and only then given its
     features: cutting one big fused pod into sections failed silently in
@@ -538,19 +674,19 @@ def build_pod():
     add.append(cyl(P.TAILBOOM_OD / 2 + 3, (P.TAILBOOM_X[0], 0, P.Z_TAIL), (1, 0, 0),
                    P.POD_X[1] - P.TAILBOOM_X[0]).intersect(outer))
     cut.append(cyl(P.TAILBOOM_OD / 2 + P.CLEAR, (P.TAILBOOM_X[0] - 1, 0, P.Z_TAIL), (1, 0, 0), 80))
-    # battery tray on 6 posts, strap slots
-    tray = box(-160, 80, -28, 28, -47.2, -46)
-    for px in (-150.0, -60.0, 30.0):
+    # low electronics tray on posts, strap slots
+    tz, tt, th = P.TRAY_Z, P.TRAY_T, P.TRAY_HALF
+    tray = box(P.TRAY_X[0], P.TRAY_X[1], -th, th, tz - tt, tz)
+    for px in P.TRAY_POSTS_X:
         for py in (-22.0, 22.0):
-            tray = tray.fuse(cyl(2.0, (px, py, -80), (0, 0, 1), 34))
+            tray = tray.fuse(cyl(2.0, (px, py, -80), (0, 0, 1), 80 + tz))
     tray = tray.intersect(pod(P.WALL * 0.5))
-    for sx in (-120.0, 40.0):
+    for sx in P.TRAY_STRAP_X:
         tray = tray.cut(box(sx - 2, sx + 2, -12, 12, -60, -40))
     add.append(tray)
-    # nose sensors: ESP32-CAM window (60 deg below the horizon, forward: sees the
-    # crown top AND the bunches under the fronds on a pass) and ToF port
-    cut.append(cyl(4.5, (-185, 0, -12), (-math.cos(math.radians(60)), 0, -math.sin(math.radians(60))), 40))
-    cut.append(cyl(3.5, (-150, 0, -40), (0, 0, -1), 40))
+    sys_add, sys_cut = pod_system_mounts()
+    add += sys_add
+    cut += sys_cut
     # hatch ledges + magnet blocks (the flat tongue seat is gone: the tongue now follows the skin)
     add.append(pod(P.WALL * 0.5).cut(pod(P.WALL + 2.5)).intersect(box(hx0 + 2, hx1 - 2, -100, 100, 18, 22)))
     mags = []
@@ -622,6 +758,12 @@ def build_pod():
     for mx, my in mags:
         hb = box(mx - 5, mx + 5, my - 4.5, my + 4.5, 22.2, 26).intersect(pod(P.WALL * 0.5))
         hatch = hatch.fuse(hb).cut(cyl(2.6, (mx, my, 22.0), (0, 0, 1), 2.4))
+    # GPS pad: flat top over the curved hatch, a locating recess for the GPS, its cable hole
+    g = P.GPS_DIMS[0] / 2 + P.CLEAR + P.GPS_PAD_MARGIN
+    hatch = hatch.fuse(box(P.GPS_X - g, P.GPS_X + g, -g, g, 30, P.GPS_PAD_TOP).cut(pod(P.WALL)))
+    r = P.GPS_DIMS[0] / 2 + P.CLEAR
+    hatch = hatch.cut(box(P.GPS_X - r, P.GPS_X + r, -r, r, P.GPS_PAD_TOP - P.GPS_PAD_RECESS, 100))
+    hatch = hatch.cut(cyl(P.GPS_CABLE_D / 2, (P.GPS_CABLE_X, 0, 30), (0, 0, 1), 40))
     return sections, hatch.clean()
 
 
@@ -1022,9 +1164,11 @@ def main() -> None:
         info["dims"] = dims
         if not ok:
             problems.append(f"{name}: {dims} mm does not fit the {P.BED} bed")
-        # pod shells: a 0.1 mm chord error on a 0.8 mm wall shows as thin spots in the slicer
+        # pod shells: a 0.1 mm chord error on a 0.8 mm wall shows as thin spots in the slicer;
+        # at 0.02 the shelf/boss junctions re-triangulate the nose and mid walls so that
+        # printcheck's ray test under-reads them (1.4% < 0.76 mm); 0.01 reads 0.2-0.3%
         cq.exporters.export(cq.Workplane().add(sh), str(OUT_PRINT / f"{name}.stl"),
-                            tolerance=0.02 if info["kind"] == "shell" else 0.1, angularTolerance=0.2)
+                            tolerance=0.01 if info["kind"] == "shell" else 0.1, angularTolerance=0.2)
     carbon = carbon_shapes()
     comp = cq.Compound.makeCompound([i["shape"] for i in parts.values()] + list(carbon.values()))
     comp.exportStep(str(OUT / "coconut_quadplane_build.step"))
