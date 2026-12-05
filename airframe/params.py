@@ -24,6 +24,7 @@ BED = (220.0, 220.0, 250.0)       # mm, Ender-3 / A1-mini class; every part fits
 WALL = 0.8                        # mm, 2 perimeters at 0.4 nozzle (shells)
 SKIN = 0.45                       # mm, single-wall wing / tail skin (printed "spiral-like")
 CLEAR = 0.25                      # mm, sliding fit clearance (tube in printed bore)
+TE_MIN = 0.9                      # mm, minimum trailing-edge thickness (2 x SKIN); a sharp TE prints as nothing
 
 # Material densities, g/cm^3
 RHO = {

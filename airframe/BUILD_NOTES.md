@@ -41,15 +41,42 @@ roughly halves skin weight versus PLA.
 | shell | pod sections, hatch | As modelled (0.8 mm wall). Mid section in PLA, the rest in LW-PLA. |
 | solid | nodes, pylons, motor pods, pusher mount, feet | PETG, 3 perimeters, 25% infill. |
 
+## Printability fixes (2026-12-05)
+
+Found by `printcheck.py` (before: 6 part clashes, 21 of 44 parts flagged; after: 0 clashes, 2 flagged).
+
+- **Trailing edges** opened to **0.9 mm** (`P.TE_MIN`, 2 × skin), blended in from 50% chord. A sharp TE printed as nothing over its last ~5 mm.
+- **Fins:** the stab tips are notched 0.25 mm (`P.CLEAR`) around the fin root, and the elevator tips end 1 mm (`P.ELEV_GAP`) short of the fins. The fin used to sit 2300 mm³ inside each stab tip.
+- **Pod joints:** each sleeve lip is one solid with a 3 mm collar bonded to its wall. Internal features start aft of the previous lip, and the hatch magnets moved aft (block X −9.5…−1.5) off the nose lip.
+- **Hatch tongue:** a 1.2 mm strip that follows the nose skin, tied to the hatch by a web. The flat tongue and its seat are gone.
+- **Pod shell:** a true 0.8 mm offset normal to the skin (it was radial, so 0.3–0.7 mm on the nose and tail cone). Shell STLs are exported at 0.02 mm tolerance.
+- **Aileron joiner:** one straight 2 mm bore per side, parallel to the hinge.
+- **Pusher mount:** the tail-boom bore now runs through. It used to leave a 1 mm cap.
+- **Wing-bolt bosses:** trimmed to the inside of the pod belly (they stuck out ~5 mm). The insert hole starts 3 mm above the curved floor.
+
+Check after every rebuild (needs `trimesh` + `manifold3d`):
+
+```bash
+python printcheck.py [out.json]
+```
+
+It reports watertightness, body count, bed fit, wall thickness per part, and clashes between parts.
+The remaining flags (hatch 0.75%, pod_mid 1.2% below 0.76 mm) are flat cut edges and seams where the ray measurement under-reads.
+
+## Open items
+
+- **Leg length:** in the CAD the 6 mm carbon legs run 4.4 mm into each motor pod.
+  Only 214.5 mm is available vs `P.LEG_LEN` 230 mm. Cut the legs to 214.5 mm or adjust the leg socket / ground geometry.
+
 ## Mass and CG (`out/mass_properties.json`)
 
 | Config | Total | Printed | Carbon | Bought-in | CG with battery in tray |
 |---|---|---|---|---|---|
-| **LW-PLA skins + PLA mid + PETG** (recommended) | **1858 g** | 661 g | 251 g | 946 g | **33.9% MAC** (target 33%, limits 25–40%; accepted). Battery at X = −150 mm, the front of the tray; 33.0% would need it at −162 mm. |
-| All PLA | 2327 g | 1131 g | 251 g | 946 g | 42% MAC. **Out of limits**: needs nose ballast or a heavier battery forward. |
+| **LW-PLA skins + PLA mid + PETG** (recommended) | **1862 g** | 665 g | 251 g | 946 g | **34.0% MAC** (target 33%, limits 25–40%; accepted). Battery at X = −150 mm, the front of the tray; 33.0% would need it at −163 mm. |
+| All PLA | 2334 g | 1137 g | 251 g | 946 g | 42% MAC. **Out of limits**: needs nose ballast or a heavier battery forward. |
 
 What this means:
-- The design figure was 1.4 kg. The recommended build is **~0.44 kg over**, mostly in bought-in parts.
+- The design figure was 1.4 kg. The recommended build is **~0.46 kg over**, mostly in bought-in parts.
 - **Wing loading** 6.1 kg/m². Stall is ~8.9 m/s in 35 °C air, so cruise is 13 m/s, `AIRSPEED_MIN` 11 and `Q_ASSIST_SPEED` 9.
 - **Lift motors: A2212 1400KV + 1045 props on 3S** (UIUC-measured APC 10×4.7 data, JSBSim rotor model `flight_software/jsbsim/rotor_model.py`):
   - Hover at about **52% throttle** with the pack sagged to ~9.2 V.

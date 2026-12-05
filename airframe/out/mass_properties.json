@@ -72,7 +72,7 @@
   "elevon_R2": [
    67,
    166,
-   9
+   10
   ],
   "fin_R": [
    117,
@@ -132,7 +132,7 @@
   "elevon_L2": [
    67,
    166,
-   9
+   10
   ],
   "fin_L": [
    117,
@@ -166,12 +166,12 @@
   ],
   "stab_tip_R": [
    88,
-   150,
+   147,
    12
   ],
   "stab_tip_L": [
    88,
-   150,
+   147,
    12
   ],
   "elevator_centre_R": [
@@ -181,7 +181,7 @@
   ],
   "elevator_tip_R": [
    42,
-   150,
+   146,
    8
   ],
   "elevator_centre_L": [
@@ -191,7 +191,7 @@
   ],
   "elevator_tip_L": [
    42,
-   150,
+   146,
    8
   ],
   "motor_pod_FR": [
@@ -243,23 +243,23 @@
  "configs": [
   {
    "config": "LW-PLA skins + PLA pod + PETG nodes",
-   "total_g": 1858.0,
-   "printed_g": 661.3,
+   "total_g": 1861.5,
+   "printed_g": 664.9,
    "carbon_g": 250.8,
    "cots_g": 946.0,
-   "battery_x_needed": -161.7,
+   "battery_x_needed": -163.4,
    "battery_x_used": -150.0,
    "battery_in_range": false,
    "cg_build_mm": [
-    90.2,
+    90.5,
     -0.0,
-    21.7
+    21.8
    ],
-   "cg_pct_mac": 33.9,
+   "cg_pct_mac": 34.0,
    "inertia_kgm2_flu": {
-    "ixx": 0.0686,
+    "ixx": 0.0689,
     "iyy": 0.0977,
-    "izz": 0.1593
+    "izz": 0.1597
    },
    "parts": [
     {
@@ -275,10 +275,10 @@
      "part": "wing_R1b",
      "kind": "skin",
      "material": "LW-PLA",
-     "mass_g": 22.4,
-     "x": 172.4,
+     "mass_g": 22.6,
+     "x": 173.8,
      "y": 69.5,
-     "z": 67.2
+     "z": 67.1
     },
     {
      "part": "wing_R2a",
@@ -293,10 +293,10 @@
      "part": "wing_R2b",
      "kind": "skin",
      "material": "LW-PLA",
-     "mass_g": 18.7,
-     "x": 165.2,
+     "mass_g": 18.9,
+     "x": 166.6,
      "y": 214.0,
-     "z": 66.6
+     "z": 66.5
     },
     {
      "part": "wing_R3a",
@@ -312,25 +312,25 @@
      "kind": "skin",
      "material": "LW-PLA",
      "mass_g": 11.5,
-     "x": 146.2,
-     "y": 381.7,
+     "x": 146.4,
+     "y": 381.6,
      "z": 66.5
     },
     {
      "part": "wing_R4",
      "kind": "skin",
      "material": "LW-PLA",
-     "mass_g": 24.3,
-     "x": 89.9,
-     "y": 559.2,
+     "mass_g": 24.4,
+     "x": 90.1,
+     "y": 559.3,
      "z": 66.4
     },
     {
      "part": "boom_node_R",
      "kind": "solid",
      "material": "PETG",
-     "mass_g": 34.1,
-     "x": 94.6,
+     "mass_g": 34.3,
+     "x": 95.5,
      "y": 296.6,
      "z": 57.6
     },
@@ -338,37 +338,37 @@
      "part": "boom_pylon_R",
      "kind": "solid",
      "material": "PETG",
-     "mass_g": 5.6,
+     "mass_g": 5.5,
      "x": 200.0,
      "y": 300.0,
-     "z": 43.2
+     "z": 43.1
     },
     {
      "part": "elevon_R1",
      "kind": "skin",
      "material": "LW-PLA",
-     "mass_g": 6.6,
-     "x": 195.7,
-     "y": 391.1,
-     "z": 63.1
+     "mass_g": 6.8,
+     "x": 197.4,
+     "y": 391.4,
+     "z": 63.0
     },
     {
      "part": "elevon_R2",
      "kind": "skin",
      "material": "LW-PLA",
-     "mass_g": 5.6,
-     "x": 177.1,
-     "y": 556.8,
-     "z": 63.0
+     "mass_g": 5.8,
+     "x": 178.8,
+     "y": 557.3,
+     "z": 62.8
     },
     {
      "part": "fin_R",
      "kind": "skin",
      "material": "LW-PLA",
-     "mass_g": 12.2,
-     "x": 588.8,
+     "mass_g": 12.3,
+     "x": 589.7,
      "y": 250.0,
-     "z": 86.0
+     "z": 86.2
     },
     {
      "part": "wing_L1a",
@@ -383,10 +383,10 @@
      "part": "wing_L1b",
      "kind": "skin",
      "material": "LW-PLA",
-     "mass_g": 22.4,
-     "x": 172.4,
+     "mass_g": 22.6,
+     "x": 173.8,
      "y": -69.5,
-     "z": 67.2
+     "z": 67.1
     },
     {
      "part": "wing_L2a",
@@ -401,10 +401,10 @@
      "part": "wing_L2b",
      "kind": "skin",
      "material": "LW-PLA",
-     "mass_g": 18.7,
-     "x": 165.2,
+     "mass_g": 18.9,
+     "x": 166.6,
      "y": -214.0,
-     "z": 66.6
+     "z": 66.5
     },
     {
      "part": "wing_L3a",
@@ -420,25 +420,25 @@
      "kind": "skin",
      "material": "LW-PLA",
      "mass_g": 11.5,
-     "x": 146.2,
-     "y": -381.7,
+     "x": 146.4,
+     "y": -381.6,
      "z": 66.5
     },
     {
      "part": "wing_L4",
      "kind": "skin",
      "material": "LW-PLA",
-     "mass_g": 24.3,
-     "x": 89.9,
-     "y": -559.2,
+     "mass_g": 24.4,
+     "x": 90.1,
+     "y": -559.3,
      "z": 66.4
     },
     {
      "part": "boom_node_L",
      "kind": "solid",
      "material": "PETG",
-     "mass_g": 34.1,
-     "x": 94.6,
+     "mass_g": 34.3,
+     "x": 95.5,
      "y": -296.6,
      "z": 57.6
     },
@@ -446,72 +446,72 @@
      "part": "boom_pylon_L",
      "kind": "solid",
      "material": "PETG",
-     "mass_g": 5.6,
+     "mass_g": 5.5,
      "x": 200.0,
      "y": -300.0,
-     "z": 43.2
+     "z": 43.1
     },
     {
      "part": "elevon_L1",
      "kind": "skin",
      "material": "LW-PLA",
-     "mass_g": 6.6,
-     "x": 195.7,
-     "y": -391.1,
-     "z": 63.1
+     "mass_g": 6.8,
+     "x": 197.4,
+     "y": -391.4,
+     "z": 63.0
     },
     {
      "part": "elevon_L2",
      "kind": "skin",
      "material": "LW-PLA",
-     "mass_g": 5.6,
-     "x": 177.1,
-     "y": -556.8,
-     "z": 63.0
+     "mass_g": 5.8,
+     "x": 178.8,
+     "y": -557.3,
+     "z": 62.8
     },
     {
      "part": "fin_L",
      "kind": "skin",
      "material": "LW-PLA",
-     "mass_g": 12.2,
-     "x": 588.8,
+     "mass_g": 12.3,
+     "x": 589.7,
      "y": -250.0,
-     "z": 86.0
+     "z": 86.2
     },
     {
      "part": "pod_nose",
      "kind": "shell",
      "material": "LW-PLA",
-     "mass_g": 29.8,
-     "x": -100.2,
+     "mass_g": 30.7,
+     "x": -99.3,
      "y": 0.0,
-     "z": -20.6
+     "z": -20.8
     },
     {
      "part": "pod_mid",
      "kind": "shell",
      "material": "PLA",
-     "mass_g": 100.8,
-     "x": 73.8,
+     "mass_g": 101.0,
+     "x": 77.0,
      "y": -0.0,
-     "z": -4.4
+     "z": -3.8
     },
     {
      "part": "pod_tail",
      "kind": "shell",
      "material": "LW-PLA",
-     "mass_g": 19.6,
-     "x": 221.0,
+     "mass_g": 19.9,
+     "x": 220.8,
      "y": -0.0,
-     "z": 5.2
+     "z": 5.8
     },
     {
      "part": "hatch",
      "kind": "shell",
      "material": "LW-PLA",
      "mass_g": 11.0,
-     "x": -81.1,
-     "y": -0.0,
+     "x": -80.8,
+     "y": 0.0,
      "z": 41.5
     },
     {
@@ -520,61 +520,61 @@
      "material": "LW-PLA",
      "mass_g": 17.3,
      "x": 583.5,
-     "y": -0.0,
+     "y": 0.0,
      "z": 10.9
     },
     {
      "part": "stab_tip_R",
      "kind": "skin",
      "material": "LW-PLA",
-     "mass_g": 11.0,
-     "x": 581.3,
-     "y": 171.2,
-     "z": 11.4
+     "mass_g": 10.8,
+     "x": 581.5,
+     "y": 169.0,
+     "z": 11.5
     },
     {
      "part": "stab_tip_L",
      "kind": "skin",
      "material": "LW-PLA",
-     "mass_g": 11.0,
-     "x": 581.3,
-     "y": -171.2,
-     "z": 11.4
+     "mass_g": 10.8,
+     "x": 581.5,
+     "y": -169.0,
+     "z": 11.5
     },
     {
      "part": "elevator_centre_R",
      "kind": "skin",
      "material": "LW-PLA",
-     "mass_g": 3.6,
-     "x": 644.8,
-     "y": 48.6,
-     "z": 13.2
+     "mass_g": 3.7,
+     "x": 645.6,
+     "y": 48.8,
+     "z": 13.3
     },
     {
      "part": "elevator_tip_R",
      "kind": "skin",
      "material": "LW-PLA",
-     "mass_g": 3.0,
-     "x": 638.0,
-     "y": 154.8,
+     "mass_g": 3.1,
+     "x": 638.8,
+     "y": 155.6,
      "z": 13.2
     },
     {
      "part": "elevator_centre_L",
      "kind": "skin",
      "material": "LW-PLA",
-     "mass_g": 3.6,
-     "x": 644.8,
-     "y": -48.6,
-     "z": 13.2
+     "mass_g": 3.7,
+     "x": 645.6,
+     "y": -48.8,
+     "z": 13.3
     },
     {
      "part": "elevator_tip_L",
      "kind": "skin",
      "material": "LW-PLA",
-     "mass_g": 3.0,
-     "x": 638.0,
-     "y": -154.8,
+     "mass_g": 3.1,
+     "x": 638.8,
+     "y": -155.6,
      "z": 13.2
     },
     {
@@ -654,7 +654,7 @@
      "kind": "solid",
      "material": "PETG",
      "mass_g": 3.4,
-     "x": 690.4,
+     "x": 690.3,
      "y": -0.0,
      "z": -0.0
     },
@@ -905,23 +905,23 @@
   },
   {
    "config": "all PLA (+PETG nodes)",
-   "total_g": 2327.4,
-   "printed_g": 1130.8,
+   "total_g": 2334.0,
+   "printed_g": 1137.1,
    "carbon_g": 250.8,
    "cots_g": 946.0,
-   "battery_x_needed": -301.9,
+   "battery_x_needed": -304.2,
    "battery_x_used": -150.0,
    "battery_in_range": false,
    "cg_build_mm": [
-    109.0,
-    0.0,
-    27.8
+    109.3,
+    -0.0,
+    27.9
    ],
-   "cg_pct_mac": 41.9,
+   "cg_pct_mac": 42.0,
    "inertia_kgm2_flu": {
-    "ixx": 0.1085,
-    "iyy": 0.1213,
-    "izz": 0.2214
+    "ixx": 0.1091,
+    "iyy": 0.1214,
+    "izz": 0.222
    },
    "parts": [
     {
@@ -937,10 +937,10 @@
      "part": "wing_R1b",
      "kind": "skin",
      "material": "PLA",
-     "mass_g": 46.4,
-     "x": 172.4,
+     "mass_g": 46.8,
+     "x": 173.8,
      "y": 69.5,
-     "z": 67.2
+     "z": 67.1
     },
     {
      "part": "wing_R2a",
@@ -955,10 +955,10 @@
      "part": "wing_R2b",
      "kind": "skin",
      "material": "PLA",
-     "mass_g": 38.6,
-     "x": 165.2,
+     "mass_g": 39.0,
+     "x": 166.6,
      "y": 214.0,
-     "z": 66.6
+     "z": 66.5
     },
     {
      "part": "wing_R3a",
@@ -973,9 +973,9 @@
      "part": "wing_R3b",
      "kind": "skin",
      "material": "PLA",
-     "mass_g": 23.7,
-     "x": 146.2,
-     "y": 381.7,
+     "mass_g": 23.8,
+     "x": 146.4,
+     "y": 381.6,
      "z": 66.5
     },
     {
@@ -983,16 +983,16 @@
      "kind": "skin",
      "material": "PLA",
      "mass_g": 50.3,
-     "x": 89.9,
-     "y": 559.2,
+     "x": 90.1,
+     "y": 559.3,
      "z": 66.4
     },
     {
      "part": "boom_node_R",
      "kind": "solid",
      "material": "PETG",
-     "mass_g": 34.1,
-     "x": 94.6,
+     "mass_g": 34.3,
+     "x": 95.5,
      "y": 296.6,
      "z": 57.6
     },
@@ -1000,37 +1000,37 @@
      "part": "boom_pylon_R",
      "kind": "solid",
      "material": "PETG",
-     "mass_g": 5.6,
+     "mass_g": 5.5,
      "x": 200.0,
      "y": 300.0,
-     "z": 43.2
+     "z": 43.1
     },
     {
      "part": "elevon_R1",
      "kind": "skin",
      "material": "PLA",
-     "mass_g": 13.6,
-     "x": 195.7,
-     "y": 391.1,
-     "z": 63.1
+     "mass_g": 14.1,
+     "x": 197.4,
+     "y": 391.4,
+     "z": 63.0
     },
     {
      "part": "elevon_R2",
      "kind": "skin",
      "material": "PLA",
-     "mass_g": 11.6,
-     "x": 177.1,
-     "y": 556.8,
-     "z": 63.0
+     "mass_g": 12.1,
+     "x": 178.8,
+     "y": 557.3,
+     "z": 62.8
     },
     {
      "part": "fin_R",
      "kind": "skin",
      "material": "PLA",
-     "mass_g": 25.1,
-     "x": 588.8,
+     "mass_g": 25.3,
+     "x": 589.7,
      "y": 250.0,
-     "z": 86.0
+     "z": 86.2
     },
     {
      "part": "wing_L1a",
@@ -1045,10 +1045,10 @@
      "part": "wing_L1b",
      "kind": "skin",
      "material": "PLA",
-     "mass_g": 46.4,
-     "x": 172.4,
+     "mass_g": 46.8,
+     "x": 173.8,
      "y": -69.5,
-     "z": 67.2
+     "z": 67.1
     },
     {
      "part": "wing_L2a",
@@ -1063,10 +1063,10 @@
      "part": "wing_L2b",
      "kind": "skin",
      "material": "PLA",
-     "mass_g": 38.6,
-     "x": 165.2,
+     "mass_g": 39.0,
+     "x": 166.6,
      "y": -214.0,
-     "z": 66.6
+     "z": 66.5
     },
     {
      "part": "wing_L3a",
@@ -1081,9 +1081,9 @@
      "part": "wing_L3b",
      "kind": "skin",
      "material": "PLA",
-     "mass_g": 23.7,
-     "x": 146.2,
-     "y": -381.7,
+     "mass_g": 23.8,
+     "x": 146.4,
+     "y": -381.6,
      "z": 66.5
     },
     {
@@ -1091,16 +1091,16 @@
      "kind": "skin",
      "material": "PLA",
      "mass_g": 50.3,
-     "x": 89.9,
-     "y": -559.2,
+     "x": 90.1,
+     "y": -559.3,
      "z": 66.4
     },
     {
      "part": "boom_node_L",
      "kind": "solid",
      "material": "PETG",
-     "mass_g": 34.1,
-     "x": 94.6,
+     "mass_g": 34.3,
+     "x": 95.5,
      "y": -296.6,
      "z": 57.6
     },
@@ -1108,72 +1108,72 @@
      "part": "boom_pylon_L",
      "kind": "solid",
      "material": "PETG",
-     "mass_g": 5.6,
+     "mass_g": 5.5,
      "x": 200.0,
      "y": -300.0,
-     "z": 43.2
+     "z": 43.1
     },
     {
      "part": "elevon_L1",
      "kind": "skin",
      "material": "PLA",
-     "mass_g": 13.6,
-     "x": 195.7,
-     "y": -391.1,
-     "z": 63.1
+     "mass_g": 14.1,
+     "x": 197.4,
+     "y": -391.4,
+     "z": 63.0
     },
     {
      "part": "elevon_L2",
      "kind": "skin",
      "material": "PLA",
-     "mass_g": 11.6,
-     "x": 177.1,
-     "y": -556.8,
-     "z": 63.0
+     "mass_g": 12.1,
+     "x": 178.8,
+     "y": -557.3,
+     "z": 62.8
     },
     {
      "part": "fin_L",
      "kind": "skin",
      "material": "PLA",
-     "mass_g": 25.1,
-     "x": 588.8,
+     "mass_g": 25.3,
+     "x": 589.7,
      "y": -250.0,
-     "z": 86.0
+     "z": 86.2
     },
     {
      "part": "pod_nose",
      "kind": "shell",
      "material": "PLA",
-     "mass_g": 61.6,
-     "x": -100.2,
+     "mass_g": 63.5,
+     "x": -99.3,
      "y": 0.0,
-     "z": -20.6
+     "z": -20.8
     },
     {
      "part": "pod_mid",
      "kind": "shell",
      "material": "PLA",
-     "mass_g": 100.8,
-     "x": 73.8,
+     "mass_g": 101.0,
+     "x": 77.0,
      "y": -0.0,
-     "z": -4.4
+     "z": -3.8
     },
     {
      "part": "pod_tail",
      "kind": "shell",
      "material": "PLA",
-     "mass_g": 40.6,
-     "x": 221.0,
+     "mass_g": 41.2,
+     "x": 220.8,
      "y": -0.0,
-     "z": 5.2
+     "z": 5.8
     },
     {
      "part": "hatch",
      "kind": "shell",
      "material": "PLA",
      "mass_g": 22.7,
-     "x": -81.1,
-     "y": -0.0,
+     "x": -80.8,
+     "y": 0.0,
      "z": 41.5
     },
     {
@@ -1182,61 +1182,61 @@
      "material": "PLA",
      "mass_g": 35.7,
      "x": 583.5,
-     "y": -0.0,
+     "y": 0.0,
      "z": 10.9
     },
     {
      "part": "stab_tip_R",
      "kind": "skin",
      "material": "PLA",
-     "mass_g": 22.8,
-     "x": 581.3,
-     "y": 171.2,
-     "z": 11.4
+     "mass_g": 22.2,
+     "x": 581.5,
+     "y": 169.0,
+     "z": 11.5
     },
     {
      "part": "stab_tip_L",
      "kind": "skin",
      "material": "PLA",
-     "mass_g": 22.8,
-     "x": 581.3,
-     "y": -171.2,
-     "z": 11.4
+     "mass_g": 22.2,
+     "x": 581.5,
+     "y": -169.0,
+     "z": 11.5
     },
     {
      "part": "elevator_centre_R",
      "kind": "skin",
      "material": "PLA",
-     "mass_g": 7.5,
-     "x": 644.8,
-     "y": 48.6,
-     "z": 13.2
+     "mass_g": 7.6,
+     "x": 645.6,
+     "y": 48.8,
+     "z": 13.3
     },
     {
      "part": "elevator_tip_R",
      "kind": "skin",
      "material": "PLA",
-     "mass_g": 6.2,
-     "x": 638.0,
-     "y": 154.8,
+     "mass_g": 6.3,
+     "x": 638.8,
+     "y": 155.6,
      "z": 13.2
     },
     {
      "part": "elevator_centre_L",
      "kind": "skin",
      "material": "PLA",
-     "mass_g": 7.5,
-     "x": 644.8,
-     "y": -48.6,
-     "z": 13.2
+     "mass_g": 7.6,
+     "x": 645.6,
+     "y": -48.8,
+     "z": 13.3
     },
     {
      "part": "elevator_tip_L",
      "kind": "skin",
      "material": "PLA",
-     "mass_g": 6.2,
-     "x": 638.0,
-     "y": -154.8,
+     "mass_g": 6.3,
+     "x": 638.8,
+     "y": -155.6,
      "z": 13.2
     },
     {
@@ -1316,7 +1316,7 @@
      "kind": "solid",
      "material": "PETG",
      "mass_g": 3.4,
-     "x": 690.4,
+     "x": 690.3,
      "y": -0.0,
      "z": -0.0
     },

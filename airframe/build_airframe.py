@@ -57,13 +57,15 @@ def load_airfoil(name: str, step: int = 1) -> list[tuple[float, float]]:
     for p in pts[::step] + ([pts[-1]] if step > 1 else []):
         if not out or abs(p[0] - out[-1][0]) > 1e-6 or abs(p[1] - out[-1][1]) > 1e-6:
             out.append(p)
-    if abs(out[0][0] - out[-1][0]) < 1e-6 and abs(out[0][1] - out[-1][1]) < 1e-6:
-        out.pop()
+    # keep a closed TE (first == last point): section_pts opens it to P.TE_MIN
     return out
 
 
 AF_WING = load_airfoil(P.AIRFOIL_WING)
 AF_TAIL = load_airfoil(P.AIRFOIL_TAIL, step=3)
+
+
+TE_BLEND_FROM = 0.5      # x/c where the TE opening starts (quadratic blend, 0 at 50% chord)
 
 
 def section_pts(af, chord, x_le, y, z_ref, inc_deg, plane="XZ", pivot=0.25):
@@ -72,6 +74,16 @@ def section_pts(af, chord, x_le, y, z_ref, inc_deg, plane="XZ", pivot=0.25):
     around z_ref (used as the fin's Y position). Nose-up incidence."""
     c, s = math.cos(math.radians(inc_deg)), math.sin(math.radians(inc_deg))
     px = x_le + pivot * chord
+    # open the trailing edge to at least P.TE_MIN mm (XFOIL-style TGAP, symmetric about
+    # the camber line, quadratic blend from TE_BLEND_FROM so nothing moves ahead of 50%
+    # chord): a 1-perimeter skin cannot print the last ~5 mm of a sharp TE
+    i_le = min(range(len(af)), key=lambda i: af[i][0])
+    add = max(0.0, P.TE_MIN / chord - (af[0][1] - af[-1][1]))
+    u0 = TE_BLEND_FROM
+    af = [(u, w + (0.5 if i <= i_le else -0.5) * add * (max(0.0, u - u0) / (1 - u0)) ** 2)
+          for i, (u, w) in enumerate(af)]
+    if abs(af[0][0] - af[-1][0]) < 1e-9 and abs(af[0][1] - af[-1][1]) < 1e-9:
+        af = af[:-1]
     out = []
     for u, w in af:
         dx, dz = (x_le + u * chord) - px, w * chord
@@ -188,10 +200,16 @@ def wing_segment(y0, y1, side):
 def elevon_piece(y0, y1, side):
     ya, yb = side * (y0 + 0.5), side * (y1 - 0.5)
     piece = loft([w_wire(ya), w_wire(yb)]).intersect(elevon_prism(ya, yb, 0.5))
-    ym = (ya + yb) / 2
-    xr = w_hinge_x(ym) + 6
-    zl, zu = bounds_at(w_pts(ym), xr)
-    return piece.cut(y_cyl(1.1, xr, (zl + zu) / 2, ya - side, yb + side))   # 2 mm joiner rod
+    # 2 mm joiner rod: ONE straight line per side, parallel to the swept hinge, 6 mm aft of it
+    # (a Y-parallel bore at the piece's mid-span left the two bores 16 mm apart at the joint
+    # and outside the hinge face at one end of each piece)
+    ends = []
+    for yy in P.ELEVON_Y:
+        x = w_hinge_x(side * yy) + 6
+        zl, zu = bounds_at(w_pts(side * yy), x)
+        ends.append(V(x, side * yy, (zl + zu) / 2))
+    d = (ends[1] - ends[0]).normalized()
+    return piece.cut(cq.Solid.makeCylinder(1.1, (ends[1] - ends[0]).Length + 10, ends[0] - d * 5, d))
 
 
 def boom_node(side):
@@ -230,15 +248,51 @@ def pod(off, x0=None, x1=None):
     # Dense ruled loft through a smooth, overshoot-free outline: a spline loft
     # through a few clipped stations bulged differently inside and out and
     # turned the 0.8 mm wall into centimetres in places.
+    # Every loft uses the same global station grid (+ the clip ends), so inner
+    # and outer surfaces are faceted identically, and `off` is a true offset
+    # normal to the skin (not radial): on the tapered nose/tail a radial 0.8 mm
+    # was only 0.3-0.7 mm thick.
     a = POD_STATIONS[0][0] if x0 is None else max(x0, POD_STATIONS[0][0])
     b = POD_STATIONS[-1][0] if x1 is None else min(x1, POD_STATIONS[-1][0])
-    n = max(2, int(math.ceil((b - a) / 8.0)) + 1)
-    xs = [a + (b - a) * i / (n - 1) for i in range(n)]
     wires = []
-    for x in xs:
-        w, h = pod_wh(x)
-        wires.append(cq.Wire.makeEllipse(w / 2 - off, h / 2 - off, V(x, 0, P.POD_ZC), V(1, 0, 0), V(0, 1, 0)))
+    for x in pod_grid(a, b):
+        wires.append(cq.Wire.makeEllipse(_meridian_offset(x, off, 0), _meridian_offset(x, off, 1),
+                                         V(x, 0, P.POD_ZC), V(1, 0, 0), V(0, 1, 0)))
     return cq.Solid.makeLoft(wires, True)
+
+
+POD_STEP, POD_STEP_NOSE, POD_NOSE_FINE_END = 4.0, 0.5, -170.0
+
+
+def pod_grid(a, b):
+    g = {round(k * POD_STEP, 6) for k in range(math.ceil(a / POD_STEP), math.floor(b / POD_STEP) + 1)}
+    x = POD_STATIONS[0][0]
+    while x < POD_NOSE_FINE_END:          # blunt nose: steep, strongly curved profile
+        g.add(round(x, 6))
+        x += POD_STEP_NOSE
+    return [a] + sorted(v for v in g if a + 0.3 < v < b - 0.3) + [b]
+
+
+def _meridian_offset(x, off, j, h=0.05):
+    """Semi-axis j (0 = half-width, 1 = half-height) at station x of the surface
+    `off` mm inside the skin, measured normal to the skin (true offset of the
+    side/top meridian profile; lower envelope where the offset folds over)."""
+    r0 = pod_wh(x)[j] / 2
+    if off == 0:
+        return r0
+    best, prev = None, None
+    n = int((off + 0.5) / h)
+    for i in range(-n, n + 1):
+        xs = x + i * h
+        r = pod_wh(xs)[j] / 2
+        d = (pod_wh(xs + 0.01)[j] - pod_wh(xs - 0.01)[j]) / 0.04
+        q = math.hypot(1.0, d)
+        p = (xs + off * d / q, r - off / q)
+        if prev is not None and (prev[0] - x) * (p[0] - x) <= 0 and prev[0] != p[0]:
+            ri = prev[1] + (x - prev[0]) / (p[0] - prev[0]) * (p[1] - prev[1])
+            best = ri if best is None else min(best, ri)
+        prev = p
+    return best if best is not None else r0 - off
 
 
 def pod_wh(x):
@@ -290,13 +344,17 @@ def build_pod():
     add.append(saddle_layer().intersect(outer))
     # wing-bolt bosses from the pod floor up to the wing (M4 heat-set insert, 5.6 mm)
     for bx, by in P.WING_BOLTS:
-        _, h = pod_wh(bx)
-        z0 = P.POD_ZC - h / 2 + P.WALL
+        w, h = pod_wh(bx)
+        z0 = P.POD_ZC - h / 2
+        # inner floor height under the bolt (the floor is curved: at |Y| = 22 it is higher than on the axis)
+        zf = P.POD_ZC - (h / 2 - P.WALL) * math.sqrt(max(0.0, 1 - (by / (w / 2 - P.WALL)) ** 2))
         for s in (1, -1):
             # stops inside the wing, so after the saddle cut it ends exactly on the skin
             boss = cyl(5.5, (bx, s * by, z0), (0, 0, 1), P.Z_WING - z0).cut(wroot)
+            # below the axis keep only what is inside the skin (it used to hang 5 mm out of the belly)
+            boss = boss.cut(box(bx - 6, bx + 6, s * by - 6, s * by + 6, -200, P.POD_ZC).cut(pod(P.WALL * 0.5)))
             add.append(boss)
-            cut.append(cyl(2.8, (bx, s * by, z0 + 4), (0, 0, 1), 200))
+            cut.append(cyl(2.8, (bx, s * by, zf + 3), (0, 0, 1), 200))
     cut.append(wroot)                                   # open the saddle; the wing closes it
     # tail-boom socket
     add.append(cyl(P.TAILBOOM_OD / 2 + 3, (P.TAILBOOM_X[0], 0, P.Z_TAIL), (1, 0, 0),
@@ -315,29 +373,33 @@ def build_pod():
     # crown top AND the bunches under the fronds on a pass) and ToF port
     cut.append(cyl(4.5, (-185, 0, -12), (-math.cos(math.radians(60)), 0, -math.sin(math.radians(60))), 40))
     cut.append(cyl(3.5, (-150, 0, -40), (0, 0, -1), 40))
-    # hatch ledges + magnet blocks + tongue seat
+    # hatch ledges + magnet blocks (the flat tongue seat is gone: the tongue now follows the skin)
     add.append(pod(P.WALL * 0.5).cut(pod(P.WALL + 2.5)).intersect(box(hx0 + 2, hx1 - 2, -100, 100, 18, 22)))
     mags = []
+    mx = hx1 - 5.5          # magnets aft of the nose->mid sleeve lip (X -20..-10 is the lip's)
     for s in (1, -1):
-        w, h = pod_wh(hx1 - 15)
+        w, h = pod_wh(mx)
         yi = (w / 2 - P.WALL) * math.sqrt(max(0.0, 1 - (22 / (h / 2 - P.WALL)) ** 2))
-        blk = box(hx1 - 20, hx1 - 10, min(s * (yi - 9), s * (yi + 1)), max(s * (yi - 9), s * (yi + 1)), 18, 22)
+        blk = box(mx - 4, mx + 4, min(s * (yi - 9), s * (yi + 1)), max(s * (yi - 9), s * (yi + 1)), 18, 22)
         add.append(blk.intersect(pod(P.WALL * 0.5)))
-        cut.append(cyl(2.6, (hx1 - 15, s * (yi - 4.5), 19.8), (0, 0, 1), 2.4))
-        mags.append((hx1 - 15, s * (yi - 4.5)))
-    w, h = pod_wh(hx0 - 4)
-    top_in = h / 2 - P.WALL
-    add.append(box(hx0 - 9.5, hx0 + 4.5, -15, 15, top_in - 3.6, top_in - 2.6).intersect(pod(P.WALL * 0.5)))
+        cut.append(cyl(2.6, (mx, s * (yi - 4.5), 19.8), (0, 0, 1), 2.4))
+        mags.append((mx, s * (yi - 4.5)))
     cut.append(box(hx0 - 0.3, hx1 + 0.3, -100, 100, 22, 100))          # hatch opening
     for _, j in P.POD_SECTIONS[:-1]:
         cut.append(cyl(1.6, (j + 5, -100, 0), (0, 1, 0), 200))         # radial M3 joint screws
 
+    LIP_T = 1.6
+    lip_in = P.WALL + P.CLEAR + LIP_T
     sections = {}
     for k, (a, b) in enumerate(P.POD_SECTIONS):
         i0 = a + P.WALL if k == 0 else a - 1
         i1 = b - P.WALL if k == nsec - 1 else b + 1
         sec = pod(0, a, b).cut(pod(P.WALL, i0, i1))
         clip = box(a, b, -100, 100, -200, 200)
+        # no internal feature inside the previous section's sleeve lip (X a..a+LIP+CLEAR):
+        # the hatch ledge, magnet blocks and tray edge clashed with the nose lip there
+        if k > 0:
+            clip = box(a + P.JOINT_LIP + P.CLEAR, b, -100, 100, -200, 200)
         for i, f in enumerate(add):
             try:
                 fc = f.intersect(clip)
@@ -345,16 +407,23 @@ def build_pod():
                     sec = sec.fuse(fc)
             except ValueError:       # empty boolean result
                 continue
-        if k < nsec - 1:   # sleeve lip into the next section
-            lip = pod(P.WALL + P.CLEAR, b - 1, b + P.JOINT_LIP).cut(
-                pod(P.WALL + P.CLEAR + 1.6, b - 2, b + P.JOINT_LIP + 1))
-            sec = sec.fuse(lip)
+        if k < nsec - 1:   # sleeve lip into the next section + a 3 mm collar bonding it to this wall
+            sleeve = pod(P.WALL + P.CLEAR, b - 1, b + P.JOINT_LIP).fuse(pod(P.WALL * 0.5, b - 3.5, b - 0.5))
+            sec = sec.fuse(sleeve.cut(pod(lip_in, b - 5, b + P.JOINT_LIP + 1)))
         for f in cut:
             sec = sec.cut(f)
         sections[f"pod_{['nose', 'mid', 'tail'][k]}"] = sec.clean()
 
     hatch = outer.cut(pod(P.WALL)).intersect(box(hx0, hx1, -100, 100, 22, 100))
-    hatch = hatch.fuse(box(hx0 - 9, hx0 + 4, -14, 14, top_in - 2.6, top_in - 1.0))     # front tongue
+    # front tongue: a 1.2 mm strip that follows the nose skin CLEAR under it (the old flat
+    # tongue floated 0.34 mm below the hatch and its corners poked through the nose skin),
+    # tied to the hatch skin by a web over X hx0..hx0+4
+    t_in = P.WALL + P.CLEAR + 1.2
+    tongue = pod(P.WALL + P.CLEAR, hx0 - 9, hx0 + 4).cut(pod(t_in, hx0 - 10, hx0 + 5)).intersect(
+        box(hx0 - 9, hx0 + 4, -14, 14, 22, 100))
+    web = pod(P.WALL * 0.5, hx0, hx0 + 4).cut(pod(t_in, hx0 - 1, hx0 + 5)).intersect(
+        box(hx0, hx0 + 4, -14, 14, 22, 100))
+    hatch = hatch.fuse(tongue).fuse(web)
     for mx, my in mags:
         hb = box(mx - 5, mx + 5, my - 4.5, my + 4.5, 22.2, 26).intersect(pod(P.WALL * 0.5))
         hatch = hatch.fuse(hb).cut(cyl(2.6, (mx, my, 22.0), (0, 0, 1), 2.4))
@@ -410,19 +479,48 @@ def stab_parts():
         half = c_el.intersect(box(xh, P.X_LE_H + P.C_ROOT_H + 20, 0 if s > 0 else -300,
                                   300 if s > 0 else 0, -60, 80))
         elev[f"elevator_centre_{nm}"] = half
-        fixed[f"stab_tip_{nm}"] = tips[nm].intersect(fwd)
-        elev[f"elevator_tip_{nm}"] = tips[nm].intersect(aft).cut(joiner)
+        fixed[f"stab_tip_{nm}"] = tips[nm].intersect(fwd).cut(fin_keepout(s))
+        # the elevator swings, the fin is fixed: end the elevator tip ELEV_GAP inboard of the
+        # fin's inboard face at the hinge (the fin is thickest there over the elevator chord)
+        y_lo, y_hi = bounds_at(fin_root_pts(s), xh, axis_z=1)
+        y_end = (y_lo if s > 0 else -y_hi) - P.ELEV_GAP
+        elev[f"elevator_tip_{nm}"] = tips[nm].intersect(aft).cut(joiner).intersect(
+            box(xh, P.X_LE_H + P.C_ROOT_H + 20, -y_end if s < 0 else 0, y_end if s > 0 else 0, -60, 80))
     return fixed, elev
 
 
+X_LE_FIN_ROOT = P.X_LE_H + P.C_TIP_H - P.C_ROOT_V + 10
+
+
+def fin_root_pts(side):
+    return section_pts(AF_TAIL, P.C_ROOT_V, X_LE_FIN_ROOT, P.Z_STAB - 2, side * (P.B_H / 2), 0.0, plane="XY")
+
+
+def fin_keepout(side):
+    """The fin root section grown by CLEAR (2D vertex-normal offset), extruded through the
+    whole stab thickness: cut from the stab tip so the tip ends on the fin's inboard face
+    (the fin sat 2300 mm3 inside the stab tip). The fin sections over the stab thickness
+    lie inside the root section (LE swept aft, chord shorter), so this clears them too."""
+    pts = fin_root_pts(side)
+    n = len(pts)
+    area = sum(pts[i].x * pts[(i + 1) % n].y - pts[(i + 1) % n].x * pts[i].y for i in range(n))
+    sgn = 1.0 if area > 0 else -1.0                     # CCW: outward normal = (ty, -tx)
+    poly = []
+    for i in range(n):
+        a, b = pts[i - 1], pts[(i + 1) % n]
+        tx, ty = b.x - a.x, b.y - a.y
+        tl = math.hypot(tx, ty)
+        poly.append(V(pts[i].x + sgn * ty / tl * P.CLEAR, pts[i].y - sgn * tx / tl * P.CLEAR, -60.0))
+    return cq.Solid.extrudeLinear(cq.Face.makeFromWires(cq.Wire.makePolygon(poly, close=True)), V(0, 0, 140))
+
+
 def fin(side):
-    x_le_root = P.X_LE_H + P.C_TIP_H - P.C_ROOT_V + 10
     y = side * (P.B_H / 2)
 
     def fw(z, chord, x_le):
         return poly_wire(section_pts(AF_TAIL, chord, x_le, z, y, 0.0, plane="XY"))
-    return loft([fw(P.Z_STAB - 2, P.C_ROOT_V, x_le_root),
-                 fw(P.Z_STAB + P.B_V, P.C_TIP_V, x_le_root + 30)])
+    return loft([fw(P.Z_STAB - 2, P.C_ROOT_V, X_LE_FIN_ROOT),
+                 fw(P.Z_STAB + P.B_V, P.C_TIP_V, X_LE_FIN_ROOT + 30)])
 
 
 # --------------------------------------------------------------------------
@@ -471,7 +569,9 @@ def pusher_mount():
     sleeve = cyl(P.TAILBOOM_OD / 2 + 2.5, (x_end - 30, 0, P.Z_TAIL), (1, 0, 0), 30)
     plate = motor_plate(V(x_end, 0, P.Z_TAIL), V(1, 0, 0))
     part = sleeve.fuse(plate)
-    return part.cut(cyl(P.TAILBOOM_OD / 2 + P.CLEAR, (x_end - 31, 0, P.Z_TAIL), (1, 0, 0), 30))
+    # bore runs to x_end, where the carbon boom ends: it used to stop 1 mm short, leaving a
+    # 1.0 mm cap that the boom overlapped
+    return part.cut(cyl(P.TAILBOOM_OD / 2 + P.CLEAR, (x_end - 31, 0, P.Z_TAIL), (1, 0, 0), 31))
 
 
 def foot(xm, yb):
@@ -659,8 +759,9 @@ def main() -> None:
         info["dims"] = dims
         if not ok:
             problems.append(f"{name}: {dims} mm does not fit the {P.BED} bed")
+        # pod shells: a 0.1 mm chord error on a 0.8 mm wall shows as thin spots in the slicer
         cq.exporters.export(cq.Workplane().add(sh), str(OUT_PRINT / f"{name}.stl"),
-                            tolerance=0.1, angularTolerance=0.2)
+                            tolerance=0.02 if info["kind"] == "shell" else 0.1, angularTolerance=0.2)
     carbon = carbon_shapes()
     comp = cq.Compound.makeCompound([i["shape"] for i in parts.values()] + list(carbon.values()))
     comp.exportStep(str(OUT / "coconut_quadplane_build.step"))
