@@ -45,6 +45,7 @@ no hardware has been bought or flown yet.
 | `flight_software/gazebo/` | The visual demo: Gazebo model/world generators, param overlay, one-command `run_demo.sh`, WSL setup script. Its `README.md` lists what's real vs simplified and the design findings from bring-up (motor yaw-tilt, elevon modelling, weathervaning, assist speed). |
 | `flight_software/demo/` | The 1 ha plantation (`trees.csv`, `layout.json`, `make_plantation.py`), disturbance `scenarios/`, `run_batch.sh`, and per-run results in `runs/` (summaries and contact sheets; logs and videos are git-ignored). |
 | `airframe/` | Print-ready airframe (CadQuery): `params.py` (all dimensions), `build_airframe.py`, `build_systems.py` (electronics and wiring + clash check), `BUILD_NOTES.md`, the STLs in `print/`. |
+| `airframe/viewer/` | 3D build viewer — regenerate with `python export_viewer.py`, open with `python -m http.server` from `airframe/viewer`. |
 | `flight_software/jsbsim/` | The JSBSim aircraft model (real aero) and the bridge that connects it to ArduPilot. `BRIDGE.md` explains the bridge design, `BRIDGE_RESULTS.md` has the test results and exactly what's still wrong, `PROPULSION_NOTES.md` covers the motor/prop modeling gap. |
 | `report/` | Review 2 report source (`build_report.py`, `content.py`, a Word template) and the built `.docx`/`.pdf`. |
 | `flight_software/render/` | Review video: `extract_track.py` (flight log → track), `blender_replay.py`, `assemble_video.py` (HUD, captions, cards). |
