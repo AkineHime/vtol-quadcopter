@@ -11,14 +11,18 @@ Writes
   out/preview_*.png                 quick-look renders (iso / side / top)
 
 Construction (see BUILD_NOTES.md):
-  * wing: two detachable halves on one 12 mm carbon spar + 4 mm anti-rotation
-    rod, printed in 4 segments per side + a PETG boom node at Y=+-300 that
-    carries each VTOL boom straight into the spar
-  * pod: 3 printed sections with sleeve joints + M3 screws, magnetic top hatch
-    with a front tongue, contoured wing saddle with 2 M4 nylon wing bolts per
-    side, battery tray (battery slides to set the CG)
+  * wing: two independently removable halves, each on its own 12 mm carbon
+    spar tube + 4 mm anti-rotation pin, printed in 4 segments per side (keyed,
+    glued) + a PETG boom node at Y=+-300 that carries each VTOL boom straight
+    into the spar. A 10 mm carbon joiner crosses the pod's spar block; each
+    half clicks onto the pod with a PETG cantilever latch (no tools)
+  * pod: 3 printed sections joined by sleeve lips with snap hooks (PLA mid
+    section), magnetic top hatch with a front tongue, two saddle blocks for the
+    wing (joiner bore + latch windows, pin sockets), battery tray (battery
+    slides to set the CG)
   * tail: printed H-stab (centre keel over a 10 mm carbon tail boom + 2 tips
-    on a 4 mm rod) and twin fins; pusher mount on the boom end
+    on a 4 mm rod) and twin fins that click into the stab tips; pusher mount
+    on the boom end
   * 4 motor pods (5 deg tangential yaw tilt) + 6 mm carbon landing legs
 All dimensions come from params.py.
 """
@@ -168,6 +172,66 @@ def y_cyl(r, x, z, y0, y1):
     return cyl(r, (x, min(y0, y1), z), (0, 1, 0), abs(y1 - y0))
 
 
+def _prism_x(pts_yz, x0, x1):
+    """Extrude a closed YZ polygon from x0 to x1."""
+    wire = cq.Wire.makePolygon([V(x0, y, z) for y, z in pts_yz], close=True)
+    return cq.Solid.extrudeLinear(cq.Face.makeFromWires(wire), V(x1 - x0, 0, 0))
+
+
+# --------------------------------------------------------------------------
+# wing mount: saddle blocks on pod_mid + a PETG latch per half
+# --------------------------------------------------------------------------
+Y_ROOT = P.Y_WING_ROOT
+R_JOINER_RING = P.JOINER_OD / 2 + P.CLEAR + P.JOINER_RING_T
+R_PIN_RING = P.PIN_OD / 2 + P.CLEAR + P.SADDLE_BLOCK_WALL
+
+
+def saddle_block_x(xc, r_ring):
+    """X range of a saddle block whose end walls just overlap its bore ring."""
+    h = r_ring + P.SADDLE_BLOCK_WALL - 0.3
+    return xc - h, xc + h
+
+
+SADDLE_BLOCKS = {"spar": saddle_block_x(X_SPAR, R_JOINER_RING), "pin": saddle_block_x(X_PIN, R_PIN_RING)}
+
+# latch levels (Z) and stations (|Y|): the arm rides LATCH_GAP above the sleeve
+Z_SLEEVE_TOP = Z_SPAR + P.SPAR_OD / 2 + P.CLEAR + P.LATCH_SLEEVE_T
+Z_ARM0 = Z_SLEEVE_TOP + P.LATCH_GAP
+Z_ARM1 = Z_ARM0 + P.LATCH_T
+Y_BARB = P.SADDLE_BLOCK_HALF - P.SADDLE_BLOCK_WALL - P.CLEAR      # retaining face, CLEAR off the wall
+Y_TIP = Y_BARB - P.LATCH_FLAT - P.LATCH_HOOK / math.tan(math.radians(P.LATCH_LEAD_DEG))
+Y_ANCHOR = Y_BARB + P.LATCH_L                                      # the arm's root
+Y_SLEEVE_END = Y_ROOT + P.LATCH_SLEEVE_LEN
+
+
+def wing_latch(side):
+    """PETG latch (wing_latch_L/R): sleeve glued on the spar tube's root end + anchor block +
+    cantilever arm with a barb (30 deg lead-in, 90 deg retaining face). The arm deflects
+    down into the LATCH_GAP over the sleeve while the barb passes the spar block's wall.
+    Print it standing on its outboard end (sleeve vertical): no supports, only the barb's
+    1.2 mm ledge overhangs."""
+    r_in = P.SPAR_OD / 2 + P.CLEAR
+    sleeve = y_cyl(r_in + P.LATCH_SLEEVE_T, X_SPAR, Z_SPAR, side * Y_ROOT, side * Y_SLEEVE_END).cut(
+        y_cyl(r_in, X_SPAR, Z_SPAR, side * (Y_ROOT - 1), side * (Y_SLEEVE_END + 1)))
+    xa, xb = X_SPAR - P.LATCH_W / 2, X_SPAR + P.LATCH_W / 2
+    ya, yb = sorted((side * Y_ANCHOR, side * Y_SLEEVE_END))
+    anchor = box(xa, xb, ya, yb, Z_SLEEVE_TOP - 1.2, Z_ARM1)
+    yz = [(Y_TIP, Z_ARM0), (Y_ANCHOR + 0.5, Z_ARM0), (Y_ANCHOR + 0.5, Z_ARM1), (Y_BARB, Z_ARM1),
+          (Y_BARB, Z_ARM1 + P.LATCH_HOOK), (Y_BARB - P.LATCH_FLAT, Z_ARM1 + P.LATCH_HOOK), (Y_TIP, Z_ARM1)]
+    arm = _prism_x([(side * y, z) for y, z in yz], xa, xb)
+    return sleeve.fuse(anchor).fuse(arm).clean()
+
+
+def latch_pocket(side):
+    """Cut in wing segment 1a for the latch: sleeve bore + the arm/anchor envelope (the
+    gap under the arm stays open, so the arm can flex), open on the root face."""
+    r = P.SPAR_OD / 2 + P.CLEAR + P.LATCH_SLEEVE_T + P.CLEAR
+    y0, y1 = side * (Y_ROOT - 1), side * (Y_SLEEVE_END + P.CLEAR)
+    c = P.LATCH_W / 2 + P.CLEAR
+    return y_cyl(r, X_SPAR, Z_SPAR, y0, y1).fuse(
+        box(X_SPAR - c, X_SPAR + c, min(y0, y1), max(y0, y1), Z_SLEEVE_TOP - 1.5, Z_ARM1 + P.CLEAR))
+
+
 def elevon_prism(y0, y1, offset):
     """Everything aft of (hinge + offset) between stations y0..y1."""
     def rect(y):
@@ -185,9 +249,10 @@ def wing_segment(y0, y1, side):
     e0, e1 = max(y0, P.ELEVON_Y[0]), min(y1, P.ELEVON_Y[1])
     if e0 < e1:
         seg = seg.cut(elevon_prism(side * (e0 - 0.5), side * (e1 + 0.5), -0.5))
-    if y0 == 0.0:      # wing bolts through the root segment
-        for bx, by in P.WING_BOLTS:
-            seg = seg.cut(cyl(2.15, (bx, side * by, -100), (0, 0, 1), 300))
+    if y0 == 0.0:      # root: notches for the pod's saddle blocks + the latch pocket
+        for x0, x1 in SADDLE_BLOCKS.values():
+            seg = seg.cut(box(x0 - P.CLEAR, x1 + P.CLEAR, -Y_ROOT, Y_ROOT, -100, 200))
+        seg = seg.cut(latch_pocket(side))
     if y0 <= 330 < y1:  # elevon servo (MG90S) pocket, open at the bottom
         yc = side * 342
         x40 = w_xle(yc) + 0.40 * w_chord(yc)
@@ -226,14 +291,81 @@ def boom_node(side):
     return node
 
 
+X_PYLON = 200.0
+
+
 def boom_pylon(side):
     """Rear brace between the boom and the wing underside (glued)."""
-    yb, xp = side * P.BOOM_Y, 200.0
+    yb, xp = side * P.BOOM_Y, X_PYLON
     zl, _ = bounds_at(w_pts(yb), xp)
     pylon = box(xp - 10, xp + 10, yb - 8, yb + 8, P.Z_BOOM, zl + 0.5)
     pylon = pylon.fuse(cyl(P.BOOM_OD / 2 + 2.5, (xp - 12, yb, P.Z_BOOM), (1, 0, 0), 24))
     pylon = pylon.cut(loft([w_wire(yb - 20), w_wire(yb + 20)]))   # contour to the skin
     return pylon.cut(cyl(P.BOOM_OD / 2 + P.CLEAR, (xp - 20, yb, P.Z_BOOM), (1, 0, 0), 40))
+
+
+def pylon_peg(side):
+    """PETG peg from the pylon's contoured top into the boom node's underside: locates the
+    pylon along the boom and in rotation (it had only its glue line). Returns (peg, socket)."""
+    d, h = P.PYLON_PEG
+    lo, hi = max(P.NODE_Y[0], P.BOOM_Y - 8.0), min(P.NODE_Y[1], P.BOOM_Y + 8.0)   # node over pylon
+    yp = side * (lo + hi) / 2
+    zl, _ = bounds_at(w_pts(yp), X_PYLON)
+    peg = cyl(d / 2, (X_PYLON, yp, zl - 2.0), (0, 0, 1), h + 2.0)
+    sock = cyl(d / 2 + P.CLEAR, (X_PYLON, yp, zl - 1.0), (0, 0, 1), h + P.CLEAR + 1.0)
+    return peg, sock
+
+
+# --------------------------------------------------------------------------
+# alignment keys between the glued wing pieces of one half
+# --------------------------------------------------------------------------
+def split_key(y0, y1, side):
+    """Full-span tongue on the front piece's split face (X = CHORD_SPLIT_X) and the groove in
+    the rear piece. SPLIT_TONGUE[0] = 2 skin perimeters, so the 1-perimeter skin prints it solid."""
+    t, d = P.SPLIT_TONGUE
+    xs = P.CHORD_SPLIT_X
+    zs = []
+    for k in range(5):
+        zl, zu = bounds_at(w_pts(side * (y0 + (y1 - y0) * k / 4)), xs)
+        zs.append((zl + zu) / 2)
+    z = sum(zs) / len(zs)
+    ya, yb = sorted((side * y0, side * y1))
+    tongue = box(xs - 0.5, xs + d, ya, yb, z - t / 2, z + t / 2)
+    groove = box(xs - 1.0, xs + d + P.CLEAR, ya - 1, yb + 1, z - t / 2 - P.CLEAR, z + t / 2 + P.CLEAR)
+    return tongue, groove
+
+
+def end_peg(x, y_face, side):
+    """Tube peg on an inner piece's outboard end face (pointing outboard), the bore that
+    carries its wall down into the piece, and the CLEAR socket in the next piece."""
+    zl, zu = bounds_at(w_pts(y_face), x)
+    z = (zl + zu) / 2
+    y_top = y_face + side * P.PEG_H
+    peg = y_cyl(P.PEG_OD / 2, x, z, y_face - side * 0.5, y_top)
+    bore = y_cyl(P.PEG_ID / 2, x, z, y_face - side * P.PEG_BORE, y_top + side)
+    sock = y_cyl(P.PEG_OD / 2 + P.CLEAR, x, z, y_face - side, y_face + side * (P.PEG_H + P.CLEAR))
+    return peg, bore, sock, zu - zl
+
+
+def add_end_keys(pieces, side):
+    """Pegs at every spanwise joint of one half: two per front piece (PEG_X_A) and two per
+    rear piece (PEG_X_B), each from the inner piece into the outer one. pieces: name ->
+    [shape, y0, y1, x_min, x_max]. Returns the thinnest section at a peg (mm)."""
+    y0s = {v[1] for v in pieces.values()}
+    thinnest = 1e9
+    for yj in sorted({v[2] for v in pieces.values()} & y0s):
+        for x in P.PEG_X_A + P.PEG_X_B:
+            inner = [n for n, v in pieces.items() if v[2] == yj and v[3] <= x < v[4]]
+            outer = [n for n, v in pieces.items() if v[1] == yj and v[3] <= x < v[4]]
+            if not (inner and outer):
+                continue
+            peg, bore, sock, t = end_peg(x, side * yj, side)
+            pieces[inner[0]][0] = pieces[inner[0]][0].fuse(peg)
+            if not inner[0].startswith("boom_node"):      # the PETG node prints its pegs solid
+                pieces[inner[0]][0] = pieces[inner[0]][0].cut(bore)
+            pieces[outer[0]][0] = pieces[outer[0]][0].cut(sock)
+            thinnest = min(thinnest, t)
+    return thinnest
 
 
 # --------------------------------------------------------------------------
@@ -314,48 +446,94 @@ def _prism_y(pts_xz, y0, y1):
     return cq.Solid.extrudeLinear(cq.Face.makeFromWires(wire), V(0, y1 - y0, 0))
 
 
-def wing_root_solid():
-    """The wing root over the pod as a prism of the root section (the real
-    loft changes < 3 mm over these 164 mm; the prism is the larger of the two,
-    so the saddle opening is conservative)."""
-    return _prism_y([(p.x, p.z) for p in w_pts(0)], -82, 82)
+def _block_prism(x0, x1, half, z_lo, top_off):
+    """Prism |Y| <= half between x0..x1, from z_lo up to the wing root section's upper
+    surface lowered by top_off (the saddle blocks' top is flush with the wing)."""
+    xs = [x0 + (x1 - x0) * k / 16 for k in range(17)]
+    pts = [(x, bounds_at(w_pts(0), x)[1] - top_off) for x in xs] + [(x1, z_lo), (x0, z_lo)]
+    return _prism_y(pts, -half, half)
 
 
-def saddle_layer(t=2.5, half=60.0):
-    """t-mm layer that follows the wing root's lower surface."""
-    pts = [(p.x, p.z) for p in w_pts(0)]
-    i_le = min(range(len(pts)), key=lambda i: pts[i][0])
-    lower = pts[i_le:] + [pts[0]]                 # LE -> TE along the lower surface
-    poly = lower + [(x, z - t) for x, z in reversed(lower)]
-    return _prism_y(poly, -half, half)
+def pod_band(stations):
+    """Pod-shaped loft through (x, off) stations: the surface `off` mm inside the skin,
+    with the offset varying along X (the snap-hook barbs and their lead-in ramps)."""
+    wires = [cq.Wire.makeEllipse(_meridian_offset(x, off, 0), _meridian_offset(x, off, 1),
+                                 V(x, 0, P.POD_ZC), V(1, 0, 0), V(0, 1, 0)) for x, off in stations]
+    return cq.Solid.makeLoft(wires, True)
+
+
+def hook_box(pos, c0, c1, x0, x1):
+    """Box at a hook position; c0..c1 is the circumferential range (Z on the sides, Y at the bottom)."""
+    if pos == "R":
+        return box(x0, x1, 20, 100, c0, c1)
+    if pos == "L":
+        return box(x0, x1, -100, -20, c0, c1)
+    return box(x0, x1, c0, c1, -100, -20)
+
+
+def lip_hooks(xj, d):
+    """Snap hooks in the carrier's sleeve lip at the joint X = xj (the lip runs from xj in
+    direction d). Each hook is a strip of the lip cut free by two slots: a cantilever
+    rooted at the joint plane, POD_HOOK_X long to its barb. The barb's 90 deg face looks
+    back at the joint, its ramp faces the lip tip; its top stays CLEAR inside the skin.
+    Returns (slot cutters, barbs) for the carrier and window cutters for the other section."""
+    def xr(v0, v1):
+        return tuple(sorted((xj + d * v0, xj + d * v1)))
+    w, c = P.POD_HOOK_W / 2, P.CLEAR
+    off_top = P.WALL + P.CLEAR - P.POD_HOOK_H
+    off_lip = P.WALL + P.CLEAR
+    ramp = (P.POD_HOOK_H + 0.3) / math.tan(math.radians(P.POD_HOOK_LEAD_DEG))   # ends 0.3 inside the lip
+    v0, v1, v2 = P.POD_HOOK_X, P.POD_HOOK_X + P.POD_HOOK_FLAT, P.POD_HOOK_X + P.POD_HOOK_FLAT + ramp
+    st = sorted([(xj + d * v0, off_top), (xj + d * v1, off_top), (xj + d * v2, off_lip + 0.3)])
+    band = pod_band(st).cut(pod(off_lip + 0.6, st[0][0] - 1, st[-1][0] + 1))
+    slots, barbs, wins = [], [], []
+    for pos in P.POD_HOOKS:
+        barbs.append(band.intersect(hook_box(pos, -w, w, st[0][0] - 1, st[-1][0] + 1)))
+        for c0, c1 in ((w, w + P.POD_HOOK_SLOT), (-w - P.POD_HOOK_SLOT, -w)):
+            slots.append(hook_box(pos, c0, c1, *xr(0.0, P.JOINT_LIP + 1)))
+        wins.append(hook_box(pos, -w - c, w + c, *xr(v0 - c, v2 + c)))
+    return slots, barbs, wins
+
+
+def lip_sleeve(xj, d, lip_in):
+    """Sleeve lip running JOINT_LIP from the joint X = xj in direction d into the next
+    section, CLEAR inside its wall, + a 3 mm collar bonding it to the carrier's wall."""
+    l0, l1 = sorted((xj - d * 1.0, xj + d * P.JOINT_LIP))
+    c0, c1 = sorted((xj - d * 3.5, xj - d * 0.5))
+    sleeve = pod(P.WALL + P.CLEAR, l0, l1).fuse(pod(P.WALL * 0.5, c0, c1))
+    return sleeve.cut(pod(lip_in, min(l0, c0) - 1, max(l1, c1) + 1))
 
 
 def build_pod():
     """Each print section is lofted on its own and only then given its
     features: cutting one big fused pod into sections failed silently in
     OpenCASCADE (empty or untouched results)."""
-    outer = pod(0)
-    wroot = wing_root_solid()
     hx0, hx1 = P.HATCH_X
     nsec = len(P.POD_SECTIONS)
 
     add, cut = [], []
-    # contoured saddle: a 2.5 mm layer under the wing root, inside the pod
-    add.append(saddle_layer().intersect(outer))
-    # wing-bolt bosses from the pod floor up to the wing (M4 heat-set insert, 5.6 mm)
-    for bx, by in P.WING_BOLTS:
-        w, h = pod_wh(bx)
-        z0 = P.POD_ZC - h / 2
-        # inner floor height under the bolt (the floor is curved: at |Y| = 22 it is higher than on the axis)
-        zf = P.POD_ZC - (h / 2 - P.WALL) * math.sqrt(max(0.0, 1 - (by / (w / 2 - P.WALL)) ** 2))
-        for s in (1, -1):
-            # stops inside the wing, so after the saddle cut it ends exactly on the skin
-            boss = cyl(5.5, (bx, s * by, z0), (0, 0, 1), P.Z_WING - z0).cut(wroot)
-            # below the axis keep only what is inside the skin (it used to hang 5 mm out of the belly)
-            boss = boss.cut(box(bx - 6, bx + 6, s * by - 6, s * by + 6, -200, P.POD_ZC).cut(pod(P.WALL * 0.5)))
-            add.append(boss)
-            cut.append(cyl(2.8, (bx, s * by, zf + 3), (0, 0, 1), 200))
-    cut.append(wroot)                                   # open the saddle; the wing closes it
+    # wing saddle blocks on the centreline between the wing roots (they replace the M4 wing
+    # bolts): hollow PLA, top flush with the wing, walls running 4 mm down into the pod
+    t_b, h_b = P.SADDLE_BLOCK_WALL, P.SADDLE_BLOCK_HALF
+    for x0, x1 in SADDLE_BLOCKS.values():
+        add.append(_block_prism(x0, x1, h_b, P.POD_ZC + pod_wh((x0 + x1) / 2)[1] / 2 - P.WALL - 4.0, 0.0))
+    sx0, sx1 = SADDLE_BLOCKS["spar"]
+    # spar block: hollow (open into the pod) around a ring for the joiner; the space over the
+    # ring is where the latch barbs sit, reached through the release slot in the top
+    cut.append(_block_prism(sx0 + t_b, sx1 - t_b, h_b - t_b, 30.0, t_b).cut(
+        y_cyl(R_JOINER_RING, X_SPAR, Z_SPAR, -h_b, h_b)))
+    cut.append(y_cyl(P.JOINER_OD / 2 + P.CLEAR, X_SPAR, Z_SPAR, -h_b - 1, h_b + 1))
+    for s in (1, -1):            # latch windows in the side walls (room for the arm to dip LATCH_HOOK)
+        ya, yb = sorted((s * (h_b - t_b - 0.5), s * (h_b + 0.5)))
+        cut.append(box(X_SPAR - P.LATCH_W / 2 - P.CLEAR, X_SPAR + P.LATCH_W / 2 + P.CLEAR, ya, yb,
+                       Z_ARM0 - P.LATCH_HOOK - P.CLEAR, Z_ARM1 + P.CLEAR))
+    rx, ry = P.LATCH_RELEASE
+    cut.append(box(X_SPAR - rx / 2, X_SPAR + rx / 2, -ry / 2, ry / 2, Z_ARM1, 200))
+    # pin block: hollow below its bore, solid above; the pins plug in from both sides
+    px0, px1 = SADDLE_BLOCKS["pin"]
+    cut.append(box(px0 + t_b, px1 - t_b, -(h_b - t_b), h_b - t_b, 30.0, Z_PIN - R_PIN_RING))
+    cut.append(y_cyl(P.PIN_OD / 2 + P.CLEAR, X_PIN, Z_PIN, -h_b - 1, h_b + 1))
+    outer = pod(0)
     # tail-boom socket
     add.append(cyl(P.TAILBOOM_OD / 2 + 3, (P.TAILBOOM_X[0], 0, P.Z_TAIL), (1, 0, 0),
                    P.POD_X[1] - P.TAILBOOM_X[0]).intersect(outer))
@@ -376,7 +554,7 @@ def build_pod():
     # hatch ledges + magnet blocks (the flat tongue seat is gone: the tongue now follows the skin)
     add.append(pod(P.WALL * 0.5).cut(pod(P.WALL + 2.5)).intersect(box(hx0 + 2, hx1 - 2, -100, 100, 18, 22)))
     mags = []
-    mx = hx1 - 5.5          # magnets aft of the nose->mid sleeve lip (X -20..-10 is the lip's)
+    mx = hx1 - 5.5          # magnets aft of the nose|mid joint (the mid's lip runs forward into the nose)
     for s in (1, -1):
         w, h = pod_wh(mx)
         yi = (w / 2 - P.WALL) * math.sqrt(max(0.0, 1 - (22 / (h / 2 - P.WALL)) ** 2))
@@ -385,21 +563,30 @@ def build_pod():
         cut.append(cyl(2.6, (mx, s * (yi - 4.5), 19.8), (0, 0, 1), 2.4))
         mags.append((mx, s * (yi - 4.5)))
     cut.append(box(hx0 - 0.3, hx1 + 0.3, -100, 100, 22, 100))          # hatch opening
-    for _, j in P.POD_SECTIONS[:-1]:
-        cut.append(cyl(1.6, (j + 5, -100, 0), (0, 1, 0), 200))         # radial M3 joint screws
 
-    LIP_T = 1.6
-    lip_in = P.WALL + P.CLEAR + LIP_T
+    # section joints: the carrier (pod_mid, PLA) has a sleeve lip with snap hooks at each
+    # joint; the other section (LW-PLA) only gets the windows the barbs click into
+    lip_in = P.WALL + P.CLEAR + P.POD_LIP_T
+    car = P.POD_LIP_CARRIER
+    joints = []                       # (X, carrier lip direction, receiving section index)
+    for k in range(nsec - 1):
+        assert car in (k, k + 1), "the lip carrier must be next to every joint"
+        joints.append((P.POD_SECTIONS[k][1], 1 if k == car else -1, k + 1 if k == car else k))
+    hooks = [lip_hooks(xj, d) for xj, d, _ in joints]
     sections = {}
     for k, (a, b) in enumerate(P.POD_SECTIONS):
         i0 = a + P.WALL if k == 0 else a - 1
         i1 = b - P.WALL if k == nsec - 1 else b + 1
         sec = pod(0, a, b).cut(pod(P.WALL, i0, i1))
-        clip = box(a, b, -100, 100, -200, 200)
-        # no internal feature inside the previous section's sleeve lip (X a..a+LIP+CLEAR):
-        # the hatch ledge, magnet blocks and tray edge clashed with the nose lip there
-        if k > 0:
-            clip = box(a + P.JOINT_LIP + P.CLEAR, b, -100, 100, -200, 200)
+        # no internal feature inside the carrier's sleeve lip (it runs JOINT_LIP into this
+        # section): the hatch ledge, magnet blocks and tray edge clashed with a lip there
+        lo, hi = a, b
+        if k != car:
+            if k < car:
+                hi = b - P.JOINT_LIP - P.CLEAR
+            else:
+                lo = a + P.JOINT_LIP + P.CLEAR
+        clip = box(lo, hi, -100, 100, -200, 200)
         for i, f in enumerate(add):
             try:
                 fc = f.intersect(clip)
@@ -407,11 +594,19 @@ def build_pod():
                     sec = sec.fuse(fc)
             except ValueError:       # empty boolean result
                 continue
-        if k < nsec - 1:   # sleeve lip into the next section + a 3 mm collar bonding it to this wall
-            sleeve = pod(P.WALL + P.CLEAR, b - 1, b + P.JOINT_LIP).fuse(pod(P.WALL * 0.5, b - 3.5, b - 0.5))
-            sec = sec.fuse(sleeve.cut(pod(lip_in, b - 5, b + P.JOINT_LIP + 1)))
+        if k == car:
+            for (xj, d, _), (slots, barbs, _) in zip(joints, hooks):
+                sec = sec.fuse(lip_sleeve(xj, d, lip_in))
+                for f in barbs:
+                    sec = sec.fuse(f)
+                for f in slots:
+                    sec = sec.cut(f)
         for f in cut:
             sec = sec.cut(f)
+        for (_, _, kr), (_, _, wins) in zip(joints, hooks):
+            if kr == k:
+                for f in wins:
+                    sec = sec.cut(f)
         sections[f"pod_{['nose', 'mid', 'tail'][k]}"] = sec.clean()
 
     hatch = outer.cut(pod(P.WALL)).intersect(box(hx0, hx1, -100, 100, 22, 100))
@@ -479,7 +674,7 @@ def stab_parts():
         half = c_el.intersect(box(xh, P.X_LE_H + P.C_ROOT_H + 20, 0 if s > 0 else -300,
                                   300 if s > 0 else 0, -60, 80))
         elev[f"elevator_centre_{nm}"] = half
-        fixed[f"stab_tip_{nm}"] = tips[nm].intersect(fwd).cut(fin_keepout(s))
+        fixed[f"stab_tip_{nm}"] = tips[nm].intersect(fwd).cut(fin_keepout(s)).cut(fin_tab(s)[1])
         # the elevator swings, the fin is fixed: end the elevator tip ELEV_GAP inboard of the
         # fin's inboard face at the hinge (the fin is thickest there over the elevator chord)
         y_lo, y_hi = bounds_at(fin_root_pts(s), xh, axis_z=1)
@@ -514,13 +709,53 @@ def fin_keepout(side):
     return cq.Solid.extrudeLinear(cq.Face.makeFromWires(cq.Wire.makePolygon(poly, close=True)), V(0, 0, 140))
 
 
+Z_FIN_ROOT = P.Z_STAB - 2          # the fin's flat root face (it prints on the bed)
+
+
+def fin_tab(side):
+    """Snap-fit fin: a solid tab on the fin root, flush with its root face, reaching
+    FIN_TAB_DEPTH inboard of the fin centre plane into the stab tip, with a detent ridge on
+    top (FIN_DETENT beyond CLEAR). Returns (tab + ridge for the fin, slot + ridge recess
+    cutter for the stab tip; CLEAR all round)."""
+    x0 = P.X_LE_H + P.FIN_TAB_XC[0] * P.C_TIP_H
+    x1 = P.X_LE_H + P.FIN_TAB_XC[1] * P.C_TIP_H
+    z0, z1 = Z_FIN_ROOT, Z_FIN_ROOT + P.FIN_TAB_T
+    c, r = P.CLEAR, P.FIN_DETENT_R
+    yc = side * P.B_H / 2
+    yi = side * (P.B_H / 2 - P.FIN_TAB_DEPTH)
+    tab = box(x0, x1, min(yc, yi), max(yc, yi), z0, z1)
+    yr, zr = side * (P.B_H / 2 - P.FIN_DETENT_IN), z1 + c + P.FIN_DETENT - r
+    ridge = cyl(r, (x0 + 3, yr, zr), (1, 0, 0), x1 - x0 - 6)
+    yd, yo = side * (P.B_H / 2 - P.FIN_TAB_DEPTH - c), side * (P.B_H / 2 + 20)
+    slot = box(x0 - c, x1 + c, min(yd, yo), max(yd, yo), z0 - c, z1 + c)
+    slot = slot.fuse(cyl(r + c, (x0 + 3 - c, yr, zr), (1, 0, 0), x1 - x0 - 6 + 2 * c))
+    return tab.fuse(ridge), slot
+
+
+def fin_tab_walls():
+    """Thinnest stab-tip skin left above / below the fin slot (mm), for the console report."""
+    x0 = P.X_LE_H + P.FIN_TAB_XC[0] * P.C_TIP_H
+    x1 = P.X_LE_H + P.FIN_TAB_XC[1] * P.C_TIP_H
+    z0, z1 = Z_FIN_ROOT - P.CLEAR, Z_FIN_ROOT + P.FIN_TAB_T + P.CLEAR
+    z_rec = z1 + P.FIN_DETENT + P.CLEAR          # top of the ridge recess
+    lo = hi = 1e9
+    for y in (P.B_H / 2 - P.FIN_TAB_DEPTH, P.B_H / 2 - 5):
+        pts = section_pts(AF_TAIL, h_chord(y), P.X_LE_H, y, P.Z_STAB, P.I_TAIL_DEG)
+        for k in range(11):
+            x = x0 + (x1 - x0) * k / 10
+            zl, zu = bounds_at(pts, x)
+            lo = min(lo, z0 - zl)
+            hi = min(hi, zu - (z_rec if x0 + 3 <= x <= x1 - 3 else z1))
+    return lo, hi
+
+
 def fin(side):
     y = side * (P.B_H / 2)
 
     def fw(z, chord, x_le):
         return poly_wire(section_pts(AF_TAIL, chord, x_le, z, y, 0.0, plane="XY"))
     return loft([fw(P.Z_STAB - 2, P.C_ROOT_V, X_LE_FIN_ROOT),
-                 fw(P.Z_STAB + P.B_V, P.C_TIP_V, X_LE_FIN_ROOT + 30)])
+                 fw(P.Z_STAB + P.B_V, P.C_TIP_V, X_LE_FIN_ROOT + 30)]).fuse(fin_tab(side)[0]).clean()
 
 
 # --------------------------------------------------------------------------
@@ -587,6 +822,9 @@ def foot(xm, yb):
 MATERIAL = {"skin": ("LW-PLA", "PLA"), "shell": ("PLA", "PLA"), "solid": ("PETG", "PETG")}
 
 
+KEY_REPORT = {}          # side -> thinnest wing section at an alignment peg (mm)
+
+
 def build_parts():
     parts = {}
 
@@ -594,16 +832,23 @@ def build_parts():
         parts[name] = {"shape": shape, "kind": kind, "count": count}
 
     for s, nm in ((1, "R"), (-1, "L")):
+        pieces = {}          # name -> [shape, y0, y1, x_min, x_max] for the alignment keys
         for k, (y0, y1) in enumerate(P.WING_SEGMENTS, start=1):
             seg = wing_segment(y0, y1, s)
             if w_chord(y0) > P.CHORD_SPLIT_ABOVE:
                 front = box(-100, P.CHORD_SPLIT_X, -700, 700, -100, 200)
-                add(f"wing_{nm}{k}a", seg.intersect(front), "skin")
-                add(f"wing_{nm}{k}b", seg.cut(front), "skin")
+                tongue, groove = split_key(y0, y1, s)
+                pieces[f"wing_{nm}{k}a"] = [seg.intersect(front).fuse(tongue), y0, y1, -1e9, P.CHORD_SPLIT_X]
+                pieces[f"wing_{nm}{k}b"] = [seg.cut(front).cut(groove), y0, y1, P.CHORD_SPLIT_X, 1e9]
             else:
-                add(f"wing_{nm}{k}", seg, "skin")
-        add(f"boom_node_{nm}", boom_node(s), "solid")
-        add(f"boom_pylon_{nm}", boom_pylon(s), "solid")
+                pieces[f"wing_{nm}{k}"] = [seg, y0, y1, -1e9, 1e9]
+        peg, sock = pylon_peg(s)
+        pieces[f"boom_node_{nm}"] = [boom_node(s).cut(sock), *P.NODE_Y, -1e9, 1e9]
+        KEY_REPORT[nm] = add_end_keys(pieces, s)
+        for name, v in pieces.items():
+            add(name, v[0].clean(), "solid" if name.startswith("boom_node") else "skin")
+        add(f"wing_latch_{nm}", wing_latch(s), "solid")
+        add(f"boom_pylon_{nm}", boom_pylon(s).fuse(peg).clean(), "solid")
         add(f"elevon_{nm}1", elevon_piece(P.ELEVON_Y[0], P.ELEVON_SPLIT, s), "skin")
         add(f"elevon_{nm}2", elevon_piece(P.ELEVON_SPLIT, P.ELEVON_Y[1], s), "skin")
         add(f"fin_{nm}", fin(s), "skin")
@@ -648,8 +893,12 @@ def bed_fit(sh):
 
 def carbon_shapes():
     out = {}
-    out["main_spar"] = y_cyl(P.SPAR_OD / 2, X_SPAR, Z_SPAR, -P.SPAR_LEN / 2, P.SPAR_LEN / 2)
-    out["wing_pins"] = y_cyl(P.PIN_OD / 2, X_PIN, Z_PIN, -P.PIN_HALF, P.PIN_HALF)
+    # one spar tube and one pin per half (compounds keep the names of the old one-piece rods)
+    out["main_spar"] = cq.Compound.makeCompound(
+        [y_cyl(P.SPAR_OD / 2, X_SPAR, Z_SPAR, s * Y_ROOT, s * P.SPAR_TIP_Y) for s in (1, -1)])
+    out["spar_joiner"] = y_cyl(P.JOINER_OD / 2, X_SPAR, Z_SPAR, -P.JOINER_LEN / 2, P.JOINER_LEN / 2)
+    out["wing_pins"] = cq.Compound.makeCompound(
+        [y_cyl(P.PIN_OD / 2, X_PIN, Z_PIN, s * (Y_ROOT - P.PIN_INSERT), s * P.PIN_HALF) for s in (1, -1)])
     for s in (1, -1):
         out[f"boom_{'R' if s > 0 else 'L'}"] = cyl(P.BOOM_OD / 2, (P.BOOM_X[0], s * P.BOOM_Y, P.Z_BOOM), (1, 0, 0), P.BOOM_X[1] - P.BOOM_X[0])
         for xm in (P.X_ROTOR_FRONT, P.X_ROTOR_REAR):
@@ -749,8 +998,22 @@ def main() -> None:
     if SPAR_MARGIN < 0 or PIN_MARGIN < 0:
         print("[geom] ERROR: a straight rod leaves the wing skin")
         sys.exit(1)
+    print(f"[mount] joiner {P.JOINER_OD:.0f} mm x {P.JOINER_LEN:.1f} mm ({P.JOINER_INSERT:.0f} mm into each spar "
+          f"tube); spar tube {P.SPAR_HALF_LEN:.1f} mm and pin {P.PIN_LEN_EACH:.1f} mm per half")
+    print(f"[snap] wing latch PETG: L {P.LATCH_L} t {P.LATCH_T} hook {P.LATCH_HOOK} -> strain "
+          f"{100 * 1.5 * P.LATCH_T * P.LATCH_HOOK / P.LATCH_L ** 2:.2f}%")
+    y_hook = P.POD_HOOK_H - P.CLEAR
+    print(f"[snap] pod hooks PLA: L {P.POD_HOOK_X} t {P.POD_LIP_T} deflection {y_hook:.2f} -> strain "
+          f"{100 * 1.5 * P.POD_LIP_T * y_hook / P.POD_HOOK_X ** 2:.2f}%")
+    lo, hi = fin_tab_walls()
+    print(f"[snap] fin slot: stab-tip skin left below {lo:.2f} mm, above {hi:.2f} mm")
     parts = build_parts()
+    print(f"[keys] thinnest wing section at a peg: " + ", ".join(f"{k} {v:.1f} mm" for k, v in KEY_REPORT.items()))
     problems = []
+    if min(lo, hi) < 1.0:
+        problems.append(f"fin slot leaves < 1 mm of stab skin ({lo:.2f} / {hi:.2f})")
+    if min(KEY_REPORT.values()) < P.PEG_OD + 2 * (P.CLEAR + 1.0):
+        problems.append("a wing alignment peg is too close to the skin")
     for name, info in parts.items():
         sh = info["shape"]
         if not sh.isValid():
@@ -770,6 +1033,9 @@ def main() -> None:
                            "spar_margin_mm": round(SPAR_MARGIN, 1),
                            "x_pin": round(X_PIN, 1), "z_pin": round(Z_PIN, 1),
                            "pin_margin_mm": round(PIN_MARGIN, 1),
+                           "spar_tube_per_half_mm": round(P.SPAR_HALF_LEN, 1),
+                           "pin_per_half_mm": round(P.PIN_LEN_EACH, 1),
+                           "joiner_mm": round(P.JOINER_LEN, 1),
                            "x_cg_target": round(P.X_CG_TARGET, 1),
                            "x_cg_limits": [round(v, 1) for v in P.X_CG_LIMITS]},
               "part_dims_mm": {n: i["dims"] for n, i in parts.items()},

@@ -8,7 +8,7 @@ source ~/venv-ardupilot/bin/activate && python build_airframe.py
 ```
 
 Outputs:
-- `print/*.stl`: 44 parts, every one checked against a **220 × 220 × 250 mm** bed.
+- `print/*.stl`: 46 parts, every one checked against a **220 × 220 × 250 mm** bed.
 - `out/coconut_quadplane_build.step`: the assembly, including the carbon parts.
 - `out/mass_properties.json`: per-part mass, CG and inertia.
 
@@ -23,23 +23,71 @@ roughly halves skin weight versus PLA.
 
 | Assembly | Construction | Joints |
 |---|---|---|
-| **Wing** (1.30 m, SD7037, 1° incidence) | Two detachable halves, 4 segments + 1 node per side. The two inboard segments are split chordwise to fit the bed (`a` = front with spar, `b` = rear with pin). | 12 mm carbon **spar**, one piece 1250 mm, at 25% chord. 4 mm carbon **anti-rotation pin**, 604 mm. Segments slide on and are glued (CA/epoxy). The halves are retained by **2 × M4 nylon wing bolts per side** into heat-set inserts in the pod saddle. |
+| **Wing** (1.30 m, SD7037, 1° incidence) | Two **independently removable halves**, 4 segments + 1 node + 1 PETG latch per side. The two inboard segments are split chordwise to fit the bed (`a` = front with spar, `b` = rear with pin). | Each half has its own 12 mm carbon **spar tube** (616.8 mm, root face to Y = 625) at 26% chord and its own 4 mm **anti-rotation pin** (299.8 mm). A 10 mm carbon **joiner** (176.5 mm) crosses the pod's spar block and runs 80 mm into each tube. Each half **clicks onto the pod** with a PETG cantilever latch: no bolts, no tools. Within a half the segments are keyed and glued (CA/epoxy). See [Joints](#joints). |
 | **Boom node** (PETG, ×2) | A 12 mm airfoil rib at Y = ±290–302 with a 60 mm clamp ring under it. | The **VTOL boom loads go straight into the spar** through the node, not through the printed skin. The rear pylon (PETG) braces the boom to the wing near the TE. |
 | **VTOL booms** | 16 mm carbon tubes, 700 mm. | Glued in the node ring and the pylon. |
 | **Motor pods** (PETG, ×4) | Sleeve on the boom end + motor plate (A2212 16/19 mm cross pattern) **tilted 5° tangentially** for yaw authority (see `flight_software/gazebo/README.md` finding 2) + leg socket + ESC tie slot. | 6 mm carbon legs (230 mm) with printed feet. |
-| **Pod** (124 × 108 mm, 462 mm) | 3 sections: nose (LW-PLA), mid (PLA, carries the wing bolts), tail cone (LW-PLA). | 10 mm sleeve lips + radial M3 screws. |
+| **Pod** (124 × 108 mm, 462 mm) | 3 sections: nose (LW-PLA), mid (PLA: carries the two wing saddle blocks and both sleeve lips), tail cone (LW-PLA). | 16 mm sleeve lips on the mid section, each with **3 snap hooks** that click into windows in the nose / tail wall. |
 | **Hatch** (LW-PLA) | Top, ahead of the wing, X −165…0. | A front tongue under the skin + **2 magnets (5 × 2 mm)** at the rear corners on ledge blocks. Battery and FC are reachable without removing the wing. |
 | **Inside the pod** | Battery tray on 6 posts with 2 strap slots: the battery **slides to set the CG**. ESP32-CAM window (30° down) and a VL53L1X port in the nose. | |
-| **Tail** | H-stab: centre with a keel that slides on the **10 mm carbon tail boom** + 2 tips on a 4 mm rod, −1.79° incidence. Twin fins, 170 cm² each (aero fin sizing). **Elevator:** the aft 30% of the stab, hinged 88 mm aft of the stab LE, in 4 printed pieces (centre L/R + tip L/R) on a 2 mm carbon joiner, split around the boom. | The tail boom plugs into the pod's tail socket. The pusher mount sits on the boom end. The elevator is driven by a **9 g servo in the pod's aft bay** through a 1.5 mm carbon pushrod and a horn + clevis (a tail-mounted servo put the CG at 34.6% MAC). |
+| **Tail** | H-stab: centre with a keel that slides on the **10 mm carbon tail boom** + 2 tips on a 4 mm rod, −1.79° incidence. Twin fins, 170 cm² each (aero fin sizing). **Elevator:** the aft 30% of the stab, hinged 88 mm aft of the stab LE, in 4 printed pieces (centre L/R + tip L/R) on a 2 mm carbon joiner, split around the boom. | The tail boom plugs into the pod's tail socket. The pusher mount sits on the boom end. The **fins click into the stab tips** (tab + detent). The elevator is driven by a **9 g servo in the pod's aft bay** through a 1.5 mm carbon pushrod and a horn + clevis (a tail-mounted servo put the CG at 34.6% MAC). |
 | **Ailerons** (were elevons) | 25% chord, two printed pieces per side joined by a 2 mm rod. Tape or CA hinges. MG90S pocket in segment 3. **Roll only:** ArduPilot `SERVO1/2_FUNCTION 4`; the elevator is `SERVO4_FUNCTION 19`. | |
 
 ## Print settings
 
 | Kind | Parts | Settings |
 |---|---|---|
-| skin | wing segments, elevons, stab, fins | LW-PLA, **1 perimeter (0.45 mm), 0 top/bottom, ~3% gyroid**, no supports. The spar/pin bores print as walls. |
-| shell | pod sections, hatch | As modelled (0.8 mm wall). Mid section in PLA, the rest in LW-PLA. |
-| solid | nodes, pylons, motor pods, pusher mount, feet | PETG, 3 perimeters, 25% infill. |
+| skin | wing segments, elevons, stab, fins | LW-PLA, **1 perimeter (0.45 mm), 0 top/bottom, ~3% gyroid**, no supports. The spar/pin bores print as walls. The alignment keys are 0.9 mm walls (2 perimeters) and print solid with these settings. **Fins:** print root-down and add a height-range modifier for the first 3.5 mm (the snap tab) with 100% infill, so the tab prints solid. |
+| shell | pod sections, hatch | As modelled (0.8 mm wall). Mid section in PLA, the rest in LW-PLA. Print pod_mid standing on one end, like the other sections. Its hook arms then bend across the layers, which is why their strain is kept at 0.78%. |
+| solid | nodes, pylons, motor pods, pusher mount, feet, wing latches | PETG, 3 perimeters, 25% infill. **Wing latches:** print standing on the outboard end (sleeve vertical). That needs no supports; only the barb's 1.2 mm ledge overhangs. The arm then bends across its layers, which PETG tolerates at 1.5% strain. If an arm cracks, print it on its side with support under the arm, so the layers run along it. |
+
+## Joints
+
+Every joint is click-together or keyed-and-glued. Screws are used only where a
+bought-in part needs them (the motors on their plates). Flexing snap features
+are PETG or PLA, never LW-PLA; the LW-PLA parts carry the rigid windows and slots.
+
+| Joint | Mechanism | Flexing member | Key dimensions |
+|---|---|---|---|
+| **Wing half → pod, retention** (`wing_latch_L/R` → `pod_mid` spar block) | The latch arm runs inboard through a window in the spar block's side wall. Its barb catches the inside face of that wall. **Release:** press the barb down through the slot in the block top (pen tip), then slide the half outboard. | PETG latch arm | Arm 14 (free) × 6 × 1.6 mm, barb 1.2 mm (0.95 mm engaged), 30° lead-in, 90° retaining face; strain 1.47%. Window 6.5 × 3.3 mm, release slot 7 × 10 mm. |
+| **Wing half → pod, location and bending** (spar tubes ↔ joiner ↔ spar block) | 10 mm solid carbon joiner, glued at its centre in the spar block's 2 mm ring. It slides 80 mm into each half's 12 × 10 spar tube. | — | Joiner Ø10 × 176.5 mm; block bore 10.5 mm. Sand the joiner to a sliding fit. |
+| **Wing half → pod, anti-rotation** (pin ↔ pin block) | Each half's 4 mm pin sticks out 6 mm from its root face into the pin block's through-bore. | — | Bore 4.5 mm; the two pins end 4.5 mm apart. |
+| **Wing root ↔ saddle blocks** | The root of segment 1a/1b is notched around the two hollow PLA blocks (CLEAR all round). The block tops are flush with the wing. | — | Blocks 16 mm wide (Y); spar block X 63.1–80.2, pin block X 153.5–163.8. |
+| **Latch ↔ segment 1a** | The latch sleeve slides over the spar tube's root end into a pocket open on the root face; glue both. | — | Sleeve 12.5 / 16.5 mm × 22 mm. |
+| **Pod nose ↔ mid, mid ↔ tail** | 16 mm sleeve lip on `pod_mid` (alignment), with 3 cantilever hooks per joint (right, left, bottom). The barbs click into windows in the nose / tail wall. Barb tops stay 0.25 mm inside the skin. **Release:** press the 3 barbs in through their windows, then pull apart. | PLA (strips of the `pod_mid` lip, cut free by 1 mm slots) | Arm 13 mm to the barb × 8 × 1.6 mm, barb 0.8 mm (0.55 mm engaged in the 0.8 mm wall), 30° lead-in, 90° retaining face; strain 0.78%. Window 8.5 × 3.4 mm. |
+| **Hatch → pod** | Front tongue under the nose skin + 2 magnets (unchanged). | — | Magnets 5 × 2 mm. |
+| **Fin → stab tip** | A solid tab on the fin root slides into a slot in the stab tip (CLEAR fit). A detent ridge clicks into a recess in the slot roof. Glue optional. | The stab tip's slot roof (0.3 mm interference) | Tab X 546–574 × 3 mm, reaching 12.75 mm into the tip; ridge R 1 mm, 0.55 mm proud; 1.6 mm of stab skin left above and below the slot. |
+| **Segment a ↔ b** (chordwise split of segments 1–3) | Full-span tongue on the front piece, groove in the rear piece; glued. | — | Tongue 0.9 × 2 mm, groove 1.4 × 2.25 mm. |
+| **Segment ↔ segment / node** (spanwise, Y 145, 290, 302, 478) | Tube pegs on each piece's outboard end face into sockets in the next piece: 2 per front piece (X 30, 95), 2 per rear piece (X 130, 145). The node's pegs are solid PETG. Glued. | — | Peg Ø4.8 / 3.0 × 4 mm (its bore runs 6 mm deeper), socket Ø5.3. |
+| **Boom pylon → node** | Ø4 × 3 mm PETG peg on the pylon top into the node underside; glued. It locates the pylon along the boom (it had only a glue line). | — | |
+| Segments ↔ spar tube and pin; booms ↔ node ring and pylon; motor pods ↔ boom ends; tail boom ↔ pod socket; stab tips ↔ stab rod; elevator pieces ↔ joiner rod; pusher mount ↔ tail boom | Bore on carbon, glued (unchanged). Check the motor-pod tilt against the part name before the glue sets. | — | |
+| Stab centre ↔ tail boom | Keel bore, clamped with a shim and glued after the incidence trim (unchanged). | — | |
+| Legs ↔ motor pods, feet | Push fit + glue (unchanged). | — | |
+| Motors ↔ motor plates | M3 screws: the only screws, for the bought-in motors. | — | |
+
+## Carbon parts
+
+| Part | Section | Length | Count | Mass |
+|---|---|---|---|---|
+| Spar tube (one per half) | 12 × 10 mm tube | 616.8 mm | 2 | 66.1 g |
+| Spar joiner | 10 mm solid rod (a 10 × 8 tube would save ~14 g) | 176.5 mm | 1 | 21.5 g |
+| Anti-rotation pin (one per half) | 4 mm rod | 299.8 mm | 2 | 11.7 g |
+| VTOL booms | 16 × 14 mm tube | 674 mm | 2 | 98.5 g |
+| Tail boom | 10 × 8 mm tube | 474 mm | 1 | 20.8 g |
+| Landing legs | 6 mm rod | 230 mm (cut to 214.5, see Open items) | 4 | 40.3 g |
+| Stab rod | 4 mm rod | 500 mm | 1 | 9.7 g |
+| Elevator joiner | 2 mm rod | 300 mm | 1 | 1.5 g |
+| Elevator pushrod | 1.5 mm rod | 446 mm | 1 | 1.2 g |
+| **Total** | | | | **271 g** |
+
+## Snap-fit change (2026-12-06)
+
+- **Wing:** the one-piece spar, the 604 mm pin and the 4 × M4 wing bolts are gone. Each half has its own spar tube
+  and pin; a carbon joiner crosses the pod. A PETG latch per half clicks the half onto the pod.
+- **Pod:** the radial M3 screws are gone. `pod_mid` carries both lips, with 3 snap hooks each.
+- **Fins:** they click into the stab tips.
+- **Keys:** the wing pieces of a half, and the pylon to the node, are now keyed.
+- New parts: `wing_latch_L`, `wing_latch_R`. All other part names are unchanged.
 
 ## Printability fixes (2026-12-05)
 
@@ -47,12 +95,12 @@ Found by `printcheck.py` (before: 6 part clashes, 21 of 44 parts flagged; after:
 
 - **Trailing edges** opened to **0.9 mm** (`P.TE_MIN`, 2 × skin), blended in from 50% chord. A sharp TE printed as nothing over its last ~5 mm.
 - **Fins:** the stab tips are notched 0.25 mm (`P.CLEAR`) around the fin root, and the elevator tips end 1 mm (`P.ELEV_GAP`) short of the fins. The fin used to sit 2300 mm³ inside each stab tip.
-- **Pod joints:** each sleeve lip is one solid with a 3 mm collar bonded to its wall. Internal features start aft of the previous lip, and the hatch magnets moved aft (block X −9.5…−1.5) off the nose lip.
+- **Pod joints:** each sleeve lip is one solid with a 3 mm collar bonded to its wall. Internal features start aft of the previous lip, and the hatch magnets moved aft (block X −9.5…−1.5) off the nose lip. (Since the snap-fit change both lips are on `pod_mid`, and the nose / tail keep their internal features clear of them.)
 - **Hatch tongue:** a 1.2 mm strip that follows the nose skin, tied to the hatch by a web. The flat tongue and its seat are gone.
 - **Pod shell:** a true 0.8 mm offset normal to the skin (it was radial, so 0.3–0.7 mm on the nose and tail cone). Shell STLs are exported at 0.02 mm tolerance.
 - **Aileron joiner:** one straight 2 mm bore per side, parallel to the hinge.
 - **Pusher mount:** the tail-boom bore now runs through. It used to leave a 1 mm cap.
-- **Wing-bolt bosses:** trimmed to the inside of the pod belly (they stuck out ~5 mm). The insert hole starts 3 mm above the curved floor.
+- **Wing-bolt bosses:** trimmed to the inside of the pod belly (they stuck out ~5 mm). (Removed with the wing bolts in the snap-fit change.)
 
 Check after every rebuild (needs `trimesh` + `manifold3d`):
 
@@ -61,22 +109,32 @@ python printcheck.py [out.json]
 ```
 
 It reports watertightness, body count, bed fit, wall thickness per part, and clashes between parts.
-The remaining flags (hatch 0.75%, pod_mid 1.2% below 0.76 mm) are flat cut edges and seams where the ray measurement under-reads.
+
+After the snap-fit change (46 parts): **0 clashes**, every part one watertight body that fits the bed, skin p01 ≥ 0.9 mm.
+The remaining flags (hatch 0.75%, pod_mid 2.2% below 0.76 mm) are the ray measurement under-reading the 0.8 mm shell between STL facets.
+The shell geometry is unchanged, but pod_mid's re-triangulation reads thinner. Exported at 0.01 mm tolerance, pod_mid reads 0.17%.
 
 ## Open items
 
 - **Leg length:** in the CAD the 6 mm carbon legs run 4.4 mm into each motor pod.
   Only 214.5 mm is available vs `P.LEG_LEN` 230 mm. Cut the legs to 214.5 mm or adjust the leg socket / ground geometry.
+- **Wing-root wiring:** with removable halves, the boom (ESC/motor) and aileron-servo leads need a connector at each wing root. No wire pass-through or connector mount is modelled yet (electronics mounts are a separate task).
+- **Release slot:** the 7 × 10 mm slot in the spar block top is on the wing's upper surface at the centreline. Tape over it for flight if wanted.
 
 ## Mass and CG (`out/mass_properties.json`)
 
 | Config | Total | Printed | Carbon | Bought-in | CG with battery in tray |
 |---|---|---|---|---|---|
-| **LW-PLA skins + PLA mid + PETG** (recommended) | **1862 g** | 665 g | 251 g | 946 g | **34.0% MAC** (target 33%, limits 25–40%; accepted). Battery at X = −150 mm, the front of the tray; 33.0% would need it at −163 mm. |
-| All PLA | 2334 g | 1137 g | 251 g | 946 g | 42% MAC. **Out of limits**: needs nose ballast or a heavier battery forward. |
+| **LW-PLA skins + PLA mid + PETG** (recommended) | **1873 g** | 665 g | 271 g | 937 g | **34.3% MAC** (target 33%, limits 25–40%; accepted). Battery at X = −150 mm, the front of the tray; 33.0% would need it at −167.5 mm. |
+| All PLA | 2338 g | 1130 g | 271 g | 937 g | 42.2% MAC. **Out of limits**: needs nose ballast or a heavier battery forward. |
+
+The snap-fit change added 11.6 g:
+- Carbon +20.5 g: the 10 mm joiner (21.5 g) on two spar tubes and two pins of the same total length.
+- Printed +0.4 g: the wing-bolt bosses are gone; the saddle blocks, 16 mm lips, latches and keys are added.
+- Bought-in −9 g: no M4 bolts, inserts or M3 screws.
 
 What this means:
-- The design figure was 1.4 kg. The recommended build is **~0.46 kg over**, mostly in bought-in parts.
+- The design figure was 1.4 kg. The recommended build is **~0.47 kg over**, mostly in bought-in parts.
 - **Wing loading** 6.1 kg/m². Stall is ~8.9 m/s in 35 °C air, so cruise is 13 m/s, `AIRSPEED_MIN` 11 and `Q_ASSIST_SPEED` 9.
 - **Lift motors: A2212 1400KV + 1045 props on 3S** (UIUC-measured APC 10×4.7 data, JSBSim rotor model `flight_software/jsbsim/rotor_model.py`):
   - Hover at about **52% throttle** with the pack sagged to ~9.2 V.
@@ -95,19 +153,28 @@ What this means:
 
 ## Assembly order
 
-1. Glue the wing segments + node onto the spar and pin, one half at a time,
-   on a flat board. Check that the pin slides in both halves.
-2. Glue the booms into the node rings, then the rear pylons.
+1. **Each wing half, on a flat board** (the half is the replaceable unit):
+   - Glue the segments and the node onto the half's spar tube and pin. The keys (split tongues, end pegs) set the
+     alignment, so press each piece fully home.
+   - The spar tube ends flush with the root face (the notch at the spar block). The pin sticks out 6 mm from the
+     root face (the notch at the pin block).
+   - Slide the PETG latch over the spar tube's root end into its pocket in segment 1a, arm up and barb inboard. Glue it.
+2. Glue the booms into the node rings, then the rear pylons (the pylon's peg goes into the node).
 3. Glue the motor pods on the boom ends. Check the tilt direction against
    the part name: FR/RL CCW props, FL/RR CW.
 4. Insert the legs and feet.
-5. Bond the pod sections at the lips, then the M3 screws. Heat-set the M4
-   inserts in the saddle bosses.
-6. Fit the tail: tail boom into the pod socket, stab centre over the boom,
-   tips on the 4 mm rod, fins on the tips, pusher mount on the boom end.
-7. **Balance:** slide the battery until the CG sits 88 mm aft of the wing
+5. **Pod:** glue the 10 mm joiner through the spar block of `pod_mid`, centred (epoxy). Then click the nose and
+   the tail cone onto the mid section's lips: push until the 3 hooks per joint snap into their windows. No glue.
+6. Fit the tail: tail boom into the pod socket, stab centre over the boom, tips on the 4 mm rod, pusher mount on
+   the boom end. **Click the fins on:** slide each fin's tab into its stab tip until the detent clicks. Glue optional.
+7. **Fit each wing half:** connect its leads, then slide it inboard over the joiner. The pin enters the pin block,
+   then the latch clicks in the spar block. Pull outboard to check it is locked.
+   - **To remove or replace a half:** unplug its leads, press its latch barb down through the release slot in the
+     top of the spar block (pen tip), and slide the half 80 mm outboard off the joiner.
+   - The other half stays latched and located.
+8. **Balance:** slide the battery until the CG sits 88 mm aft of the wing
    root LE (33% MAC).
-8. **Trim the stab incidence before the first transition.** Don't glue the
+9. **Trim the stab incidence before the first transition.** Don't glue the
    stab centre to the boom; clamp it with a shim so the incidence can be set
    anywhere from about -1.5 deg to -3.5 deg.
    - The Gazebo runs needed -3.0 deg. At the design -1.79 deg the cruise held
