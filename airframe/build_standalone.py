@@ -53,8 +53,11 @@ new_map = (f'<script type="application/json" id="embedded-parts">{parts}</script
 old_json = "fetch('./parts.json').then((r) => { if (!r.ok) throw new Error(`parts.json: HTTP ${r.status}`); return r.json(); }),"
 new_json = "Promise.resolve(JSON.parse(document.getElementById('embedded-parts').textContent)),"
 old_glb = "fetchWithProgress('./model.glb', (got, total) => {"
-new_glb = ("((onProgress) => fetch('data:model/gltf-binary;base64,' + "
-           "document.getElementById('embedded-glb').textContent.trim()).then((r) => r.arrayBuffer()))"
+# decode with atob rather than fetch(data:), which strict content-security policies block
+new_glb = ("((onProgress) => new Promise((ok) => setTimeout(() => { "
+           "const b = atob(document.getElementById('embedded-glb').textContent.trim()); "
+           "const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); "
+           "ok(u.buffer); })))"
            "((got, total) => {")
 old_err = " Serve this folder over HTTP, e.g. python -m http.server."
 new_err = ""
@@ -65,3 +68,16 @@ for old, new in ((old_map, new_map), (old_json, new_json), (old_glb, new_glb), (
 
 OUT.write_text(html, encoding="utf-8")
 print(f"{OUT}  {OUT.stat().st_size / 1e6:.1f} MB")
+
+# --share DIR: same page, but three.js stays as separate files (for hosts whose security
+# policy blocks data: scripts); copies vendor/ next to it
+import shutil
+import sys
+if len(sys.argv) > 2 and sys.argv[1] == "--share":
+    dst = Path(sys.argv[2]); dst.mkdir(parents=True, exist_ok=True)
+    page = OUT.read_text(encoding="utf-8")
+    start = page.index('<script type="importmap">'); end = page.index("</script>", start) + len("</script>")
+    page = page[:start] + old_map + page[end:]
+    (dst / "index.html").write_text(page, encoding="utf-8")
+    shutil.copytree(VENDOR, dst / "vendor" / "three", dirs_exist_ok=True)
+    print(f"{dst / 'index.html'}  {(dst / 'index.html').stat().st_size / 1e6:.1f} MB (+ vendor/three)")
