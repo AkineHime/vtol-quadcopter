@@ -1,0 +1,4126 @@
+{
+ "meta": {
+  "title": "CoconutQuadplane",
+  "config": "LW-PLA skins + PLA pod + PETG nodes",
+  "mass_g": 1988.1,
+  "cg_pct_mac": 36.8,
+  "printed_g": 694.8,
+  "carbon_g": 271.4,
+  "cots_g": 1022.3,
+  "cg_mm": [
+   97.1,
+   -0.2,
+   29.7
+  ],
+  "units": "mm",
+  "up": "z"
+ },
+ "groups": [
+  {
+   "id": "wing_L",
+   "label": "Left wing half",
+   "explode": [
+    0,
+    -260,
+    0
+   ],
+   "anchor_parts": [
+    "wing_L3a",
+    "wing_L2a",
+    "wing_L2b",
+    "wing_L3b"
+   ]
+  },
+  {
+   "id": "wing_R",
+   "label": "Right wing half",
+   "explode": [
+    0,
+    260,
+    0
+   ],
+   "anchor_parts": [
+    "wing_R3a",
+    "wing_R2a",
+    "wing_R2b",
+    "wing_R3b"
+   ]
+  },
+  {
+   "id": "pod",
+   "label": "Fuselage pod",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "anchor_parts": [
+    "pod_mid",
+    "pod_nose",
+    "pod_tail",
+    "spar_joiner"
+   ]
+  },
+  {
+   "id": "hatch",
+   "label": "Hatch",
+   "explode": [
+    0,
+    0,
+    140
+   ],
+   "anchor_parts": [
+    "hatch"
+   ]
+  },
+  {
+   "id": "tail",
+   "label": "Tail",
+   "explode": [
+    220,
+    0,
+    0
+   ],
+   "anchor_parts": [
+    "stab_centre",
+    "fin_R",
+    "fin_L",
+    "stab_tip_R"
+   ]
+  },
+  {
+   "id": "Electronics",
+   "label": "Electronics",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "anchor_parts": [
+    "battery_3s_4000",
+    "telemetry_radio",
+    "receiver",
+    "power_module_pdb"
+   ]
+  },
+  {
+   "id": "Sensors",
+   "label": "Sensors",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "anchor_parts": [
+    "camera_module",
+    "airspeed_ms4525",
+    "gps_compass",
+    "tof_vl53l1x"
+   ]
+  },
+  {
+   "id": "Motors",
+   "label": "Motors",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "anchor_parts": [
+    "servo_elevator",
+    "motor_lift_RL",
+    "motor_lift_RR",
+    "motor_lift_FL"
+   ]
+  },
+  {
+   "id": "Propellers",
+   "label": "Propellers",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "anchor_parts": [
+    "prop_RL",
+    "prop_RR",
+    "prop_FR",
+    "prop_FL"
+   ]
+  },
+  {
+   "id": "Wiring",
+   "label": "Wiring",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "anchor_parts": [
+    "pwr_pos_trunk_L_pod",
+    "pwr_pos_trunk_R_pod",
+    "pwr_neg_trunk_L_pod",
+    "pwr_neg_trunk_R_pod"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "wing_R1a",
+   "label": "Wing segment 1 (front) — right",
+   "group": "wing_R",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 22.2,
+   "dims_mm": [
+    119.9,
+    149.0,
+    26.8
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Slides onto the half's own 12 mm carbon spar tube and is glued. Within the half the pieces are keyed and glued (CA/epoxy): tube pegs (Ø4.8) on each outboard end face go into Ø5.3 sockets in the next piece, and the chordwise-split pieces join with a full-span tongue and groove. The whole half is removable: it slides onto the pod's 10 mm joiner and clicks on with the PETG wing latch (no bolts).",
+   "desc": "LW-PLA skin segment 1 (root, Y 0–145 mm) of the right wing half, SD7037 section. Front piece of the chordwise split at X 118 mm: carries the 12 mm spar-tube bore, the full-span tongue and the Ø8 wire conduit parallel to the spar. Its root is notched around the pod's three saddle blocks (spar, pin and connector block). The root face has the pocket for the PETG wing latch's sleeve and the pocket for the 8-pin root-connector plug.",
+   "explode": [
+    -6.5,
+    236.5,
+    5.4
+   ],
+   "anchor": [
+    60.0,
+    74.51,
+    81.96
+   ]
+  },
+  {
+   "name": "wing_R1b",
+   "label": "Wing segment 1 (rear) — right",
+   "group": "wing_R",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 22.8,
+   "dims_mm": [
+    170.5,
+    149.0,
+    25.1
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Slides onto the half's own 12 mm carbon spar tube and 4 mm pin and is glued. Within the half the pieces are keyed and glued (CA/epoxy): tube pegs (Ø4.8) on each outboard end face go into Ø5.3 sockets in the next piece, and the chordwise-split pieces join with a full-span tongue and groove. The whole half is removable: it slides onto the pod's 10 mm joiner and clicks on with the PETG wing latch (no bolts).",
+   "desc": "LW-PLA skin segment 1 (root, Y 0–145 mm) of the right wing half, SD7037 section. Rear piece of the chordwise split, with the groove for the front piece's tongue and the 4 mm anti-rotation pin bore. Its root is notched around the pod's three saddle blocks (spar, pin and connector block).",
+   "explode": [
+    8.9,
+    237.2,
+    5.2
+   ],
+   "anchor": [
+    203.31,
+    74.51,
+    72.82
+   ]
+  },
+  {
+   "name": "wing_R2a",
+   "label": "Wing segment 2 (front) — right",
+   "group": "wing_R",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 20.6,
+   "dims_mm": [
+    114.9,
+    149.0,
+    24.4
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Slides onto the half's own 12 mm carbon spar tube and is glued. Within the half the pieces are keyed and glued (CA/epoxy): tube pegs (Ø4.8) on each outboard end face go into Ø5.3 sockets in the next piece, and the chordwise-split pieces join with a full-span tongue and groove.",
+   "desc": "LW-PLA skin segment 2 (inboard, Y 145–290 mm) of the right wing half, SD7037 section. Front piece of the chordwise split at X 118 mm: carries the 12 mm spar-tube bore, the full-span tongue and the Ø8 wire conduit parallel to the spar.",
+   "explode": [
+    -13.9,
+    242.9,
+    11.8
+   ],
+   "anchor": [
+    62.53,
+    219.51,
+    80.36
+   ]
+  },
+  {
+   "name": "wing_R2b",
+   "label": "Wing segment 2 (rear) — right",
+   "group": "wing_R",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 19.2,
+   "dims_mm": [
+    149.8,
+    149.0,
+    22.4
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Slides onto the half's own 12 mm carbon spar tube and 4 mm pin and is glued. Within the half the pieces are keyed and glued (CA/epoxy): tube pegs (Ø4.8) on each outboard end face go into Ø5.3 sockets in the next piece, and the chordwise-split pieces join with a full-span tongue and groove.",
+   "desc": "LW-PLA skin segment 2 (inboard, Y 145–290 mm) of the right wing half, SD7037 section. Rear piece of the chordwise split, with the groove for the front piece's tongue and the 4 mm anti-rotation pin bore.",
+   "explode": [
+    16.3,
+    244.4,
+    10.8
+   ],
+   "anchor": [
+    192.98,
+    219.51,
+    71.36
+   ]
+  },
+  {
+   "name": "wing_R3a",
+   "label": "Wing segment 3 (front) — right",
+   "group": "wing_R",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 21.7,
+   "dims_mm": [
+    109.4,
+    180.0,
+    21.8
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Slides onto the half's own 12 mm carbon spar tube and is glued. Within the half the pieces are keyed and glued (CA/epoxy): tube pegs (Ø4.8) on each outboard end face go into Ø5.3 sockets in the next piece, and the chordwise-split pieces join with a full-span tongue and groove.",
+   "desc": "LW-PLA skin segment 3 (outboard, Y 302–478 mm) of the right wing half, SD7037 section. Front piece of the chordwise split at X 118 mm: carries the 12 mm spar-tube bore, the full-span tongue and the Ø8 wire conduit parallel to the spar. Holds the MG90S aileron servo, inverted (shaft down), its tabs glued in a 33 mm recess 2.9 mm into the lower skin.",
+   "explode": [
+    -10.8,
+    280.4,
+    9.5
+   ],
+   "anchor": [
+    99.59,
+    438.76,
+    77.55
+   ]
+  },
+  {
+   "name": "wing_R3b",
+   "label": "Wing segment 3 (rear) — right",
+   "group": "wing_R",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 11.9,
+   "dims_mm": [
+    127.4,
+    180.0,
+    19.5
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Slides onto the half's own 12 mm carbon spar tube and is glued. Within the half the pieces are keyed and glued (CA/epoxy): tube pegs (Ø4.8) on each outboard end face go into Ø5.3 sockets in the next piece, and the chordwise-split pieces join with a full-span tongue and groove.",
+   "desc": "LW-PLA skin segment 3 (outboard, Y 302–478 mm) of the right wing half, SD7037 section. Rear piece of the chordwise split, with the groove for the front piece's tongue.",
+   "explode": [
+    12.0,
+    279.9,
+    9.2
+   ],
+   "anchor": [
+    169.04,
+    392.01,
+    71.34
+   ]
+  },
+  {
+   "name": "wing_R4",
+   "label": "Wing segment 4 — right",
+   "group": "wing_R",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 24.4,
+   "dims_mm": [
+    179.7,
+    172.0,
+    18.9
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Slides onto the half's own 12 mm carbon spar tube and is glued. Within the half the pieces are keyed and glued (CA/epoxy): tube pegs (Ø4.8) on each outboard end face go into Ø5.3 sockets in the next piece, and the chordwise-split pieces join with a full-span tongue and groove.",
+   "desc": "LW-PLA skin segment 4 (tip, Y 478–650 mm) of the right wing half, SD7037 section. One piece (the chord fits the bed); carries the spar-tube bore up to the tube end at Y 625.",
+   "explode": [
+    -1.2,
+    284.6,
+    4.2
+   ],
+   "anchor": [
+    106.63,
+    564.01,
+    75.25
+   ]
+  },
+  {
+   "name": "boom_node_R",
+   "label": "Boom node — right",
+   "group": "wing_R",
+   "layer": "airframe",
+   "kind": "solid",
+   "material": "PETG",
+   "mass_g": 33.7,
+   "dims_mm": [
+    236.9,
+    21.9,
+    60.5
+   ],
+   "print": "PETG, 3 perimeters, 25% infill.",
+   "joints": "Slides onto the half's spar tube and pin between segments 2 and 3, keyed by solid PETG pegs into segment 3 and sockets for segment 2's pegs, glued. The 16 mm boom is glued into its ring; the rear pylon's peg locates in its underside.",
+   "desc": "PETG airfoil rib at Y ±290–302 with a 60 mm clamp ring under it: the VTOL boom loads go straight into the spar, not through the printed skin. The Ø8 wire conduit runs through the rib and a vertical Ø8 bore drops the ESC wiring to the underside.",
+   "explode": [
+    7.1,
+    268.3,
+    22.5
+   ],
+   "anchor": [
+    128.7,
+    300.01,
+    77.66
+   ]
+  },
+  {
+   "name": "wing_latch_R",
+   "label": "Wing latch — right",
+   "group": "wing_R",
+   "layer": "airframe",
+   "kind": "solid",
+   "material": "PETG",
+   "mass_g": 1.4,
+   "dims_mm": [
+    16.5,
+    27.0,
+    20.8
+   ],
+   "print": "PETG, 3 perimeters, 25% infill. Print standing on the outboard end (sleeve vertical), no supports; only the barb's 1.2 mm ledge overhangs. If an arm cracks, print it on its side with support under the arm.",
+   "joints": "Sleeve slides over the spar tube's root end into its pocket in segment 1a (arm up, barb inboard), glued to both. The barb clicks through a 6.5 × 3.3 mm window in the spar block; 7 × 10 mm release slot in the block top.",
+   "desc": "PETG cantilever snap that holds the wing half on the pod: a 22 mm sleeve on the spar tube's root end with a 14 mm arm (6 × 1.6 mm) whose barb (1.2 mm, 30° lead-in, 90° retaining face, strain 1.47%) catches the inside of the pod_mid spar block's side wall. To remove the half: press the barb down through the release slot in the block top with a pen tip, then slide the half 80 mm outboard off the joiner. The other half stays latched.",
+   "explode": [
+    -4.3,
+    235.7,
+    4.3
+   ],
+   "anchor": [
+    71.66,
+    16.76,
+    78.66
+   ]
+  },
+  {
+   "name": "boom_pylon_R",
+   "label": "Rear boom pylon — right",
+   "group": "wing_R",
+   "layer": "airframe",
+   "kind": "solid",
+   "material": "PETG",
+   "mass_g": 5.6,
+   "dims_mm": [
+    24.0,
+    20.9,
+    43.3
+   ],
+   "print": "PETG, 3 perimeters, 25% infill.",
+   "joints": "A Ø4 × 3 mm peg on its top locates it in the node underside, glued; the boom is glued through its collar.",
+   "desc": "PETG brace between the VTOL boom and the wing near the trailing edge.",
+   "explode": [
+    24.0,
+    323.2,
+    -33.9
+   ],
+   "anchor": [
+    200.0,
+    300.0,
+    60.28
+   ]
+  },
+  {
+   "name": "elevon_R1",
+   "label": "Aileron, inboard piece — right",
+   "group": "wing_R",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 6.8,
+   "dims_mm": [
+    73.9,
+    165.0,
+    11.4
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Tape or CA hinges on the wing; the two pieces are joined by one straight 2 mm carbon rod parallel to the hinge.",
+   "desc": "25% chord aileron (roll only, Y 312–478 mm), two printed pieces per side. Driven by the MG90S servo in wing segment 3a. Comes off with its wing half.",
+   "explode": [
+    15.2,
+    278.4,
+    7.6
+   ],
+   "anchor": [
+    207.04,
+    395.01,
+    64.81
+   ]
+  },
+  {
+   "name": "elevon_R2",
+   "label": "Aileron, outboard piece — right",
+   "group": "wing_R",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 5.8,
+   "dims_mm": [
+    66.7,
+    166.0,
+    10.0
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Tape or CA hinges on the wing; the two pieces are joined by one straight 2 mm carbon rod parallel to the hinge.",
+   "desc": "25% chord aileron (roll only, Y 478–645 mm), two printed pieces per side. Driven by the MG90S servo in wing segment 3a. Comes off with its wing half.",
+   "explode": [
+    5.9,
+    284.0,
+    3.8
+   ],
+   "anchor": [
+    187.0,
+    561.51,
+    64.48
+   ]
+  },
+  {
+   "name": "fin_R",
+   "label": "Fin — right",
+   "group": "tail",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 12.5,
+   "dims_mm": [
+    116.6,
+    23.2,
+    182.0
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid. Print root-down with a 100% infill height-range modifier for the first 3.5 mm, so the snap tab prints solid.",
+   "joints": "Clicks into the stab tip: the tab slides into a slot in the tip (CLEAR fit) until a detent ridge (R 1 mm, 0.55 mm proud) clicks into a recess in the slot roof. Glue optional.",
+   "desc": "One of the twin fins (170 cm² each, NACA 0009) standing on the stab tip, with a solid snap tab on its root.",
+   "explode": [
+    218.8,
+    23.8,
+    7.4
+   ],
+   "anchor": [
+    593.3,
+    254.42,
+    100.0
+   ]
+  },
+  {
+   "name": "wing_L1a",
+   "label": "Wing segment 1 (front) — left",
+   "group": "wing_L",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 22.2,
+   "dims_mm": [
+    119.9,
+    149.0,
+    26.8
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Slides onto the half's own 12 mm carbon spar tube and is glued. Within the half the pieces are keyed and glued (CA/epoxy): tube pegs (Ø4.8) on each outboard end face go into Ø5.3 sockets in the next piece, and the chordwise-split pieces join with a full-span tongue and groove. The whole half is removable: it slides onto the pod's 10 mm joiner and clicks on with the PETG wing latch (no bolts).",
+   "desc": "LW-PLA skin segment 1 (root, Y 0–145 mm) of the left wing half, SD7037 section. Front piece of the chordwise split at X 118 mm: carries the 12 mm spar-tube bore, the full-span tongue and the Ø8 wire conduit parallel to the spar. Its root is notched around the pod's three saddle blocks (spar, pin and connector block). The root face has the pocket for the PETG wing latch's sleeve and the pocket for the 8-pin root-connector plug.",
+   "explode": [
+    -6.5,
+    -236.5,
+    5.4
+   ],
+   "anchor": [
+    60.0,
+    -74.51,
+    81.96
+   ]
+  },
+  {
+   "name": "wing_L1b",
+   "label": "Wing segment 1 (rear) — left",
+   "group": "wing_L",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 22.8,
+   "dims_mm": [
+    170.5,
+    149.0,
+    25.1
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Slides onto the half's own 12 mm carbon spar tube and 4 mm pin and is glued. Within the half the pieces are keyed and glued (CA/epoxy): tube pegs (Ø4.8) on each outboard end face go into Ø5.3 sockets in the next piece, and the chordwise-split pieces join with a full-span tongue and groove. The whole half is removable: it slides onto the pod's 10 mm joiner and clicks on with the PETG wing latch (no bolts).",
+   "desc": "LW-PLA skin segment 1 (root, Y 0–145 mm) of the left wing half, SD7037 section. Rear piece of the chordwise split, with the groove for the front piece's tongue and the 4 mm anti-rotation pin bore. Its root is notched around the pod's three saddle blocks (spar, pin and connector block).",
+   "explode": [
+    8.9,
+    -237.2,
+    5.2
+   ],
+   "anchor": [
+    203.31,
+    -74.51,
+    72.82
+   ]
+  },
+  {
+   "name": "wing_L2a",
+   "label": "Wing segment 2 (front) — left",
+   "group": "wing_L",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 20.6,
+   "dims_mm": [
+    114.9,
+    149.0,
+    24.4
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Slides onto the half's own 12 mm carbon spar tube and is glued. Within the half the pieces are keyed and glued (CA/epoxy): tube pegs (Ø4.8) on each outboard end face go into Ø5.3 sockets in the next piece, and the chordwise-split pieces join with a full-span tongue and groove.",
+   "desc": "LW-PLA skin segment 2 (inboard, Y 145–290 mm) of the left wing half, SD7037 section. Front piece of the chordwise split at X 118 mm: carries the 12 mm spar-tube bore, the full-span tongue and the Ø8 wire conduit parallel to the spar.",
+   "explode": [
+    -13.9,
+    -242.9,
+    11.8
+   ],
+   "anchor": [
+    62.53,
+    -219.51,
+    80.36
+   ]
+  },
+  {
+   "name": "wing_L2b",
+   "label": "Wing segment 2 (rear) — left",
+   "group": "wing_L",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 19.2,
+   "dims_mm": [
+    149.8,
+    149.0,
+    22.4
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Slides onto the half's own 12 mm carbon spar tube and 4 mm pin and is glued. Within the half the pieces are keyed and glued (CA/epoxy): tube pegs (Ø4.8) on each outboard end face go into Ø5.3 sockets in the next piece, and the chordwise-split pieces join with a full-span tongue and groove.",
+   "desc": "LW-PLA skin segment 2 (inboard, Y 145–290 mm) of the left wing half, SD7037 section. Rear piece of the chordwise split, with the groove for the front piece's tongue and the 4 mm anti-rotation pin bore.",
+   "explode": [
+    16.3,
+    -244.4,
+    10.8
+   ],
+   "anchor": [
+    192.98,
+    -219.51,
+    71.36
+   ]
+  },
+  {
+   "name": "wing_L3a",
+   "label": "Wing segment 3 (front) — left",
+   "group": "wing_L",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 21.7,
+   "dims_mm": [
+    109.4,
+    180.0,
+    21.8
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Slides onto the half's own 12 mm carbon spar tube and is glued. Within the half the pieces are keyed and glued (CA/epoxy): tube pegs (Ø4.8) on each outboard end face go into Ø5.3 sockets in the next piece, and the chordwise-split pieces join with a full-span tongue and groove.",
+   "desc": "LW-PLA skin segment 3 (outboard, Y 302–478 mm) of the left wing half, SD7037 section. Front piece of the chordwise split at X 118 mm: carries the 12 mm spar-tube bore, the full-span tongue and the Ø8 wire conduit parallel to the spar. Holds the MG90S aileron servo, inverted (shaft down), its tabs glued in a 33 mm recess 2.9 mm into the lower skin.",
+   "explode": [
+    -10.8,
+    -280.4,
+    9.5
+   ],
+   "anchor": [
+    99.59,
+    -438.76,
+    77.55
+   ]
+  },
+  {
+   "name": "wing_L3b",
+   "label": "Wing segment 3 (rear) — left",
+   "group": "wing_L",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 11.9,
+   "dims_mm": [
+    127.4,
+    180.0,
+    19.5
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Slides onto the half's own 12 mm carbon spar tube and is glued. Within the half the pieces are keyed and glued (CA/epoxy): tube pegs (Ø4.8) on each outboard end face go into Ø5.3 sockets in the next piece, and the chordwise-split pieces join with a full-span tongue and groove.",
+   "desc": "LW-PLA skin segment 3 (outboard, Y 302–478 mm) of the left wing half, SD7037 section. Rear piece of the chordwise split, with the groove for the front piece's tongue.",
+   "explode": [
+    12.0,
+    -279.9,
+    9.2
+   ],
+   "anchor": [
+    169.04,
+    -392.01,
+    71.34
+   ]
+  },
+  {
+   "name": "wing_L4",
+   "label": "Wing segment 4 — left",
+   "group": "wing_L",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 24.4,
+   "dims_mm": [
+    179.7,
+    172.0,
+    18.9
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Slides onto the half's own 12 mm carbon spar tube and is glued. Within the half the pieces are keyed and glued (CA/epoxy): tube pegs (Ø4.8) on each outboard end face go into Ø5.3 sockets in the next piece, and the chordwise-split pieces join with a full-span tongue and groove.",
+   "desc": "LW-PLA skin segment 4 (tip, Y 478–650 mm) of the left wing half, SD7037 section. One piece (the chord fits the bed); carries the spar-tube bore up to the tube end at Y 625.",
+   "explode": [
+    -1.2,
+    -284.6,
+    4.2
+   ],
+   "anchor": [
+    106.63,
+    -564.01,
+    75.25
+   ]
+  },
+  {
+   "name": "boom_node_L",
+   "label": "Boom node — left",
+   "group": "wing_L",
+   "layer": "airframe",
+   "kind": "solid",
+   "material": "PETG",
+   "mass_g": 33.7,
+   "dims_mm": [
+    236.9,
+    21.9,
+    60.5
+   ],
+   "print": "PETG, 3 perimeters, 25% infill.",
+   "joints": "Slides onto the half's spar tube and pin between segments 2 and 3, keyed by solid PETG pegs into segment 3 and sockets for segment 2's pegs, glued. The 16 mm boom is glued into its ring; the rear pylon's peg locates in its underside.",
+   "desc": "PETG airfoil rib at Y ±290–302 with a 60 mm clamp ring under it: the VTOL boom loads go straight into the spar, not through the printed skin. The Ø8 wire conduit runs through the rib and a vertical Ø8 bore drops the ESC wiring to the underside.",
+   "explode": [
+    7.1,
+    -268.3,
+    22.5
+   ],
+   "anchor": [
+    128.7,
+    -300.01,
+    77.66
+   ]
+  },
+  {
+   "name": "wing_latch_L",
+   "label": "Wing latch — left",
+   "group": "wing_L",
+   "layer": "airframe",
+   "kind": "solid",
+   "material": "PETG",
+   "mass_g": 1.4,
+   "dims_mm": [
+    16.5,
+    27.0,
+    20.8
+   ],
+   "print": "PETG, 3 perimeters, 25% infill. Print standing on the outboard end (sleeve vertical), no supports; only the barb's 1.2 mm ledge overhangs. If an arm cracks, print it on its side with support under the arm.",
+   "joints": "Sleeve slides over the spar tube's root end into its pocket in segment 1a (arm up, barb inboard), glued to both. The barb clicks through a 6.5 × 3.3 mm window in the spar block; 7 × 10 mm release slot in the block top.",
+   "desc": "PETG cantilever snap that holds the wing half on the pod: a 22 mm sleeve on the spar tube's root end with a 14 mm arm (6 × 1.6 mm) whose barb (1.2 mm, 30° lead-in, 90° retaining face, strain 1.47%) catches the inside of the pod_mid spar block's side wall. To remove the half: press the barb down through the release slot in the block top with a pen tip, then slide the half 80 mm outboard off the joiner. The other half stays latched.",
+   "explode": [
+    -4.3,
+    -235.7,
+    4.3
+   ],
+   "anchor": [
+    71.66,
+    -16.76,
+    78.66
+   ]
+  },
+  {
+   "name": "boom_pylon_L",
+   "label": "Rear boom pylon — left",
+   "group": "wing_L",
+   "layer": "airframe",
+   "kind": "solid",
+   "material": "PETG",
+   "mass_g": 5.6,
+   "dims_mm": [
+    24.0,
+    20.9,
+    43.3
+   ],
+   "print": "PETG, 3 perimeters, 25% infill.",
+   "joints": "A Ø4 × 3 mm peg on its top locates it in the node underside, glued; the boom is glued through its collar.",
+   "desc": "PETG brace between the VTOL boom and the wing near the trailing edge.",
+   "explode": [
+    24.0,
+    -323.2,
+    -33.9
+   ],
+   "anchor": [
+    200.0,
+    -300.0,
+    60.28
+   ]
+  },
+  {
+   "name": "elevon_L1",
+   "label": "Aileron, inboard piece — left",
+   "group": "wing_L",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 6.8,
+   "dims_mm": [
+    73.9,
+    165.0,
+    11.4
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Tape or CA hinges on the wing; the two pieces are joined by one straight 2 mm carbon rod parallel to the hinge.",
+   "desc": "25% chord aileron (roll only, Y 312–478 mm), two printed pieces per side. Driven by the MG90S servo in wing segment 3a. Comes off with its wing half.",
+   "explode": [
+    15.2,
+    -278.4,
+    7.6
+   ],
+   "anchor": [
+    207.04,
+    -395.01,
+    64.81
+   ]
+  },
+  {
+   "name": "elevon_L2",
+   "label": "Aileron, outboard piece — left",
+   "group": "wing_L",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 5.8,
+   "dims_mm": [
+    66.7,
+    166.0,
+    10.0
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Tape or CA hinges on the wing; the two pieces are joined by one straight 2 mm carbon rod parallel to the hinge.",
+   "desc": "25% chord aileron (roll only, Y 478–645 mm), two printed pieces per side. Driven by the MG90S servo in wing segment 3a. Comes off with its wing half.",
+   "explode": [
+    5.9,
+    -284.0,
+    3.8
+   ],
+   "anchor": [
+    187.0,
+    -561.51,
+    64.48
+   ]
+  },
+  {
+   "name": "fin_L",
+   "label": "Fin — left",
+   "group": "tail",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 12.5,
+   "dims_mm": [
+    116.6,
+    23.2,
+    182.0
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid. Print root-down with a 100% infill height-range modifier for the first 3.5 mm, so the snap tab prints solid.",
+   "joints": "Clicks into the stab tip: the tab slides into a slot in the tip (CLEAR fit) until a detent ridge (R 1 mm, 0.55 mm proud) clicks into a recess in the slot roof. Glue optional.",
+   "desc": "One of the twin fins (170 cm² each, NACA 0009) standing on the stab tip, with a solid snap tab on its root.",
+   "explode": [
+    218.8,
+    -23.8,
+    7.4
+   ],
+   "anchor": [
+    593.3,
+    -254.42,
+    100.0
+   ]
+  },
+  {
+   "name": "pod_nose",
+   "label": "Pod nose section",
+   "group": "pod",
+   "layer": "airframe",
+   "kind": "shell",
+   "material": "LW-PLA",
+   "mass_g": 39.3,
+   "dims_mm": [
+    180.0,
+    124.0,
+    98.0
+   ],
+   "print": "LW-PLA, printed as modelled (0.8 mm wall), shell STL at 0.01 mm tolerance. Print standing on one end.",
+   "joints": "Clicks onto pod_mid's front 16 mm sleeve lip: 3 PLA snap hooks (right, left, bottom) catch in 8.5 × 3.4 mm windows in its wall. Release: press the 3 barbs in through their windows and pull apart. No screws, no glue.",
+   "desc": "LW-PLA nose. Inside: the battery shelf high on the pod axis (1.2 mm, 2 velcro-strap slots; the pack slides on it to set the CG), 4 camera-module bosses (M2) around a Ø12 belly aperture (the camera looks straight down), 4 Pi Zero 2 W bosses (M2.5) on the nose tray, a Ø6 ToF window through tray and belly, and a Ø4.5 pitot hole in the lower nose.",
+   "explode": [
+    -174.8,
+    -0.0,
+    -3.4
+   ],
+   "anchor": [
+    -110.06,
+    -60.73,
+    -5.05
+   ]
+  },
+  {
+   "name": "pod_mid",
+   "label": "Pod mid section",
+   "group": "pod",
+   "layer": "airframe",
+   "kind": "shell",
+   "material": "PLA",
+   "mass_g": 119.2,
+   "dims_mm": [
+    227.0,
+    124.0,
+    137.3
+   ],
+   "print": "PLA, printed as modelled (0.8 mm wall), shell STL at 0.01 mm tolerance. Print standing on one end; the hook arms then bend across the layers (strain kept at 0.78%).",
+   "joints": "Nose and tail cone click onto its lips (3 PLA hooks per joint, cut free from the lip by 1 mm slots). The 10 mm carbon joiner is glued through its spar block; each wing half slides onto the joiner and its PETG latch clicks into the spar block.",
+   "desc": "PLA centre section. Carries both 16 mm sleeve lips with 3 snap hooks each; the three hollow wing saddle blocks (spar block with the joiner bore, latch window and release slot; pin block; connector block with the two root-connector socket windows); the electronics tray on 8 posts with 4 FC bosses (Ø7 × 6, M3 heat-set inserts, 30.5 mm pattern); the elevator-servo rail plate in the aft bay; and antenna holes (Ø2.0 right, Ø3.3 left).",
+   "explode": [
+    23.7,
+    -0.0,
+    -8.1
+   ],
+   "anchor": [
+    77.5,
+    -60.06,
+    14.78
+   ]
+  },
+  {
+   "name": "pod_tail",
+   "label": "Pod tail cone",
+   "group": "pod",
+   "layer": "airframe",
+   "kind": "shell",
+   "material": "LW-PLA",
+   "mass_g": 12.8,
+   "dims_mm": [
+    87.0,
+    110.0,
+    94.9
+   ],
+   "print": "LW-PLA, printed as modelled (0.8 mm wall), shell STL at 0.01 mm tolerance. Print standing on one end.",
+   "joints": "Clicks onto pod_mid's aft sleeve lip (3 PLA snap hooks into windows in its wall; press the barbs in to release). The tail boom plugs into its socket.",
+   "desc": "LW-PLA tail cone with the socket for the 10 mm carbon tail boom; the pusher motor leads enter the boom's open front end in the socket.",
+   "explode": [
+    154.8,
+    0.0,
+    -3.1
+   ],
+   "anchor": [
+    218.55,
+    -39.58,
+    -0.01
+   ]
+  },
+  {
+   "name": "hatch",
+   "label": "Top hatch",
+   "group": "hatch",
+   "layer": "airframe",
+   "kind": "shell",
+   "material": "LW-PLA",
+   "mass_g": 12.4,
+   "dims_mm": [
+    174.0,
+    113.2,
+    34.5
+   ],
+   "print": "LW-PLA, printed as modelled (0.8 mm wall), shell STL at 0.01 mm tolerance. Print standing on one end.",
+   "joints": "A front tongue under the nose skin plus 2 magnets (5 × 2 mm) on ledge blocks at the rear corners. Unplug the GPS cable at the FC to take the hatch off.",
+   "desc": "LW-PLA hatch ahead of the wing (X −165…0 mm). Carries the GPS + compass on a printed pad (29.5 mm square, flat top, 0.8 mm locating recess, Ø5 cable hole). Battery and flight controller are reachable without removing the wing.",
+   "explode": [
+    0.0,
+    0.0,
+    140.0
+   ],
+   "anchor": [
+    -104.4,
+    0.0,
+    56.2
+   ]
+  },
+  {
+   "name": "stab_centre",
+   "label": "Stabiliser centre",
+   "group": "tail",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 17.3,
+   "dims_mm": [
+    87.7,
+    200.0,
+    26.1
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Clamped on the boom with a shim to trim the incidence (about −1.5° to −3.5°), then glued; the 4 mm stab rod carries the tips.",
+   "desc": "H-stab centre with a keel that slides over the 10 mm tail boom; −1.79° design incidence.",
+   "explode": [
+    200.6,
+    -0.0,
+    -15.7
+   ],
+   "anchor": [
+    581.65,
+    -0.0,
+    18.39
+   ]
+  },
+  {
+   "name": "stab_tip_R",
+   "label": "Stabiliser tip — right",
+   "group": "tail",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 11.0,
+   "dims_mm": [
+    87.7,
+    147.5,
+    12.1
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Slides on the 4 mm stab rod and is glued to the centre piece; the fin clicks into its slot.",
+   "desc": "Outer stab panel on the 4 mm carbon rod. Carries the fin: a slot for the fin's tab with a detent recess in its roof, 1.6 mm of skin left above and below.",
+   "explode": [
+    216.7,
+    24.7,
+    -1.8
+   ],
+   "anchor": [
+    581.66,
+    173.74,
+    17.14
+   ]
+  },
+  {
+   "name": "stab_tip_L",
+   "label": "Stabiliser tip — left",
+   "group": "tail",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 11.0,
+   "dims_mm": [
+    87.7,
+    147.5,
+    12.1
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "Slides on the 4 mm stab rod and is glued to the centre piece; the fin clicks into its slot.",
+   "desc": "Outer stab panel on the 4 mm carbon rod. Carries the fin: a slot for the fin's tab with a detent recess in its roof, 1.6 mm of skin left above and below.",
+   "explode": [
+    216.7,
+    -24.7,
+    -1.8
+   ],
+   "anchor": [
+    581.66,
+    -173.74,
+    17.14
+   ]
+  },
+  {
+   "name": "elevator_centre_R",
+   "label": "Elevator, centre piece — right",
+   "group": "tail",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 3.7,
+   "dims_mm": [
+    58.3,
+    93.0,
+    10.0
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "2 mm carbon joiner rod through all 4 pieces, tape or CA hinge; driven by the MG90S servo in the pod's aft bay through a 1.5 mm carbon pushrod and a horn + clevis.",
+   "desc": "Aft 30% of the stab, hinged 88 mm aft of the stab leading edge, in 4 pieces split at the tips and around the boom.",
+   "explode": [
+    236.9,
+    18.0,
+    -3.9
+   ],
+   "anchor": [
+    655.65,
+    53.51,
+    16.39
+   ]
+  },
+  {
+   "name": "elevator_tip_R",
+   "label": "Elevator, tip piece — right",
+   "group": "tail",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 3.1,
+   "dims_mm": [
+    41.7,
+    146.4,
+    7.6
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "2 mm carbon joiner rod through all 4 pieces, tape or CA hinge; driven by the MG90S servo in the pod's aft bay through a 1.5 mm carbon pushrod and a horn + clevis.",
+   "desc": "Aft 30% of the stab, hinged 88 mm aft of the stab leading edge, in 4 pieces split at the tips and around the boom. The tip piece ends 1 mm short of the fin.",
+   "explode": [
+    225.9,
+    24.2,
+    -1.6
+   ],
+   "anchor": [
+    647.39,
+    173.21,
+    15.16
+   ]
+  },
+  {
+   "name": "elevator_centre_L",
+   "label": "Elevator, centre piece — left",
+   "group": "tail",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 3.7,
+   "dims_mm": [
+    58.3,
+    93.0,
+    10.0
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "2 mm carbon joiner rod through all 4 pieces, tape or CA hinge; driven by the MG90S servo in the pod's aft bay through a 1.5 mm carbon pushrod and a horn + clevis.",
+   "desc": "Aft 30% of the stab, hinged 88 mm aft of the stab leading edge, in 4 pieces split at the tips and around the boom.",
+   "explode": [
+    236.9,
+    -18.0,
+    -3.9
+   ],
+   "anchor": [
+    655.65,
+    -53.51,
+    16.39
+   ]
+  },
+  {
+   "name": "elevator_tip_L",
+   "label": "Elevator, tip piece — left",
+   "group": "tail",
+   "layer": "airframe",
+   "kind": "skin",
+   "material": "LW-PLA",
+   "mass_g": 3.1,
+   "dims_mm": [
+    41.7,
+    146.4,
+    7.6
+   ],
+   "print": "LW-PLA, 1 perimeter (0.45 mm), 0 top/bottom layers, ~3% gyroid, no supports. The spar and pin bores print as walls; the 0.9 mm alignment keys print solid.",
+   "joints": "2 mm carbon joiner rod through all 4 pieces, tape or CA hinge; driven by the MG90S servo in the pod's aft bay through a 1.5 mm carbon pushrod and a horn + clevis.",
+   "desc": "Aft 30% of the stab, hinged 88 mm aft of the stab leading edge, in 4 pieces split at the tips and around the boom. The tip piece ends 1 mm short of the fin.",
+   "explode": [
+    225.9,
+    -24.2,
+    -1.6
+   ],
+   "anchor": [
+    647.39,
+    -173.22,
+    15.16
+   ]
+  },
+  {
+   "name": "motor_pod_FR",
+   "label": "Motor pod — front right",
+   "group": "wing_R",
+   "layer": "airframe",
+   "kind": "solid",
+   "material": "PETG",
+   "mass_g": 8.7,
+   "dims_mm": [
+    50.0,
+    34.1,
+    53.5
+   ],
+   "print": "PETG, 3 perimeters, 25% infill.",
+   "joints": "Glued on the boom end (check the tilt against the part name first); the motor is screwed on with 4 × M3; the 6 mm carbon leg plugs into its socket.",
+   "desc": "PETG sleeve on the boom end with the A2212 motor plate tilted 5° tangentially for yaw authority, a leg socket and an ESC tie slot. CCW prop.",
+   "explode": [
+    -25.0,
+    320.8,
+    -39.7
+   ],
+   "anchor": [
+    -223.85,
+    300.12,
+    47.0
+   ]
+  },
+  {
+   "name": "foot_FR",
+   "label": "Landing foot — front right",
+   "group": "wing_R",
+   "layer": "airframe",
+   "kind": "solid",
+   "material": "PETG",
+   "mass_g": 0.7,
+   "dims_mm": [
+    14.0,
+    14.0,
+    18.0
+   ],
+   "print": "PETG, 3 perimeters, 25% infill.",
+   "joints": "Push fit on the leg end, glued.",
+   "desc": "Printed PETG foot on the end of the 6 mm carbon landing leg.",
+   "explode": [
+    -21.3,
+    320.7,
+    -53.1
+   ],
+   "anchor": [
+    -223.85,
+    305.49,
+    -191.0
+   ]
+  },
+  {
+   "name": "motor_pod_RL",
+   "label": "Motor pod — rear left",
+   "group": "wing_L",
+   "layer": "airframe",
+   "kind": "solid",
+   "material": "PETG",
+   "mass_g": 8.7,
+   "dims_mm": [
+    50.0,
+    34.1,
+    53.5
+   ],
+   "print": "PETG, 3 perimeters, 25% infill.",
+   "joints": "Glued on the boom end (check the tilt against the part name first); the motor is screwed on with 4 × M3; the 6 mm carbon leg plugs into its socket.",
+   "desc": "PETG sleeve on the boom end with the A2212 motor plate tilted 5° tangentially for yaw authority, a leg socket and an ESC tie slot. CCW prop.",
+   "explode": [
+    25.0,
+    -321.0,
+    -39.7
+   ],
+   "anchor": [
+    400.15,
+    -300.11,
+    47.0
+   ]
+  },
+  {
+   "name": "foot_RL",
+   "label": "Landing foot — rear left",
+   "group": "wing_L",
+   "layer": "airframe",
+   "kind": "solid",
+   "material": "PETG",
+   "mass_g": 0.7,
+   "dims_mm": [
+    14.0,
+    14.0,
+    18.0
+   ],
+   "print": "PETG, 3 perimeters, 25% infill.",
+   "joints": "Push fit on the leg end, glued.",
+   "desc": "Printed PETG foot on the end of the 6 mm carbon landing leg.",
+   "explode": [
+    19.9,
+    -320.8,
+    -55.1
+   ],
+   "anchor": [
+    400.15,
+    -305.49,
+    -191.0
+   ]
+  },
+  {
+   "name": "motor_pod_FL",
+   "label": "Motor pod — front left",
+   "group": "wing_L",
+   "layer": "airframe",
+   "kind": "solid",
+   "material": "PETG",
+   "mass_g": 8.7,
+   "dims_mm": [
+    50.0,
+    34.1,
+    53.5
+   ],
+   "print": "PETG, 3 perimeters, 25% infill.",
+   "joints": "Glued on the boom end (check the tilt against the part name first); the motor is screwed on with 4 × M3; the 6 mm carbon leg plugs into its socket.",
+   "desc": "PETG sleeve on the boom end with the A2212 motor plate tilted 5° tangentially for yaw authority, a leg socket and an ESC tie slot. CW prop.",
+   "explode": [
+    -25.0,
+    -320.8,
+    -39.7
+   ],
+   "anchor": [
+    -223.85,
+    -300.12,
+    47.0
+   ]
+  },
+  {
+   "name": "foot_FL",
+   "label": "Landing foot — front left",
+   "group": "wing_L",
+   "layer": "airframe",
+   "kind": "solid",
+   "material": "PETG",
+   "mass_g": 0.7,
+   "dims_mm": [
+    14.0,
+    14.0,
+    18.0
+   ],
+   "print": "PETG, 3 perimeters, 25% infill.",
+   "joints": "Push fit on the leg end, glued.",
+   "desc": "Printed PETG foot on the end of the 6 mm carbon landing leg.",
+   "explode": [
+    -21.3,
+    -320.7,
+    -53.1
+   ],
+   "anchor": [
+    -223.85,
+    -305.49,
+    -191.0
+   ]
+  },
+  {
+   "name": "motor_pod_RR",
+   "label": "Motor pod — rear right",
+   "group": "wing_R",
+   "layer": "airframe",
+   "kind": "solid",
+   "material": "PETG",
+   "mass_g": 8.7,
+   "dims_mm": [
+    50.0,
+    34.1,
+    53.5
+   ],
+   "print": "PETG, 3 perimeters, 25% infill.",
+   "joints": "Glued on the boom end (check the tilt against the part name first); the motor is screwed on with 4 × M3; the 6 mm carbon leg plugs into its socket.",
+   "desc": "PETG sleeve on the boom end with the A2212 motor plate tilted 5° tangentially for yaw authority, a leg socket and an ESC tie slot. CW prop.",
+   "explode": [
+    25.0,
+    321.0,
+    -39.7
+   ],
+   "anchor": [
+    400.15,
+    300.11,
+    47.0
+   ]
+  },
+  {
+   "name": "foot_RR",
+   "label": "Landing foot — rear right",
+   "group": "wing_R",
+   "layer": "airframe",
+   "kind": "solid",
+   "material": "PETG",
+   "mass_g": 0.7,
+   "dims_mm": [
+    14.0,
+    14.0,
+    18.0
+   ],
+   "print": "PETG, 3 perimeters, 25% infill.",
+   "joints": "Push fit on the leg end, glued.",
+   "desc": "Printed PETG foot on the end of the 6 mm carbon landing leg.",
+   "explode": [
+    19.9,
+    320.8,
+    -55.1
+   ],
+   "anchor": [
+    400.15,
+    305.49,
+    -191.0
+   ]
+  },
+  {
+   "name": "pusher_mount",
+   "label": "Pusher motor mount",
+   "group": "tail",
+   "layer": "airframe",
+   "kind": "solid",
+   "material": "PETG",
+   "mass_g": 3.4,
+   "dims_mm": [
+    34.0,
+    33.9,
+    34.0
+   ],
+   "print": "PETG, 3 perimeters, 25% infill.",
+   "joints": "Glued on the tail-boom end (the bore runs through); motor on 4 × M3.",
+   "desc": "PETG sleeve and motor plate on the aft end of the tail boom for the pusher motor; the motor leads come out of the boom through the plate's centre hole.",
+   "explode": [
+    243.9,
+    -0.0,
+    -7.4
+   ],
+   "anchor": [
+    683.04,
+    -0.02,
+    8.0
+   ]
+  },
+  {
+   "name": "main_spar_R",
+   "label": "Spar tube — right (12 mm carbon)",
+   "group": "wing_R",
+   "layer": "carbon",
+   "kind": "carbon",
+   "material": "CF",
+   "mass_g": 33.0,
+   "dims_mm": [
+    12.0,
+    616.8,
+    12.0
+   ],
+   "print": "Bought-in carbon, cut to length (not printed).",
+   "joints": "Segments, node and latch sleeve are glued on; it ends flush with the root face. Slides over the joiner when the half is fitted, so it comes off with its half.",
+   "desc": "12 × 10 mm carbon tube, 616.8 mm, at 26% chord from the root face to Y 625: the right half's own spar. Carries the wing bending and, through the node, the VTOL boom loads. The pod's 10 mm joiner slides 80 mm into its root end.",
+   "explode": [
+    -16.7,
+    269.5,
+    16.0
+   ],
+   "anchor": [
+    71.69,
+    316.62,
+    73.31
+   ]
+  },
+  {
+   "name": "main_spar_L",
+   "label": "Spar tube — left (12 mm carbon)",
+   "group": "wing_L",
+   "layer": "carbon",
+   "kind": "carbon",
+   "material": "CF",
+   "mass_g": 33.0,
+   "dims_mm": [
+    12.0,
+    616.8,
+    12.0
+   ],
+   "print": "Bought-in carbon, cut to length (not printed).",
+   "joints": "Segments, node and latch sleeve are glued on; it ends flush with the root face. Slides over the joiner when the half is fitted, so it comes off with its half.",
+   "desc": "12 × 10 mm carbon tube, 616.8 mm, at 26% chord from the root face to Y 625: the left half's own spar. Carries the wing bending and, through the node, the VTOL boom loads. The pod's 10 mm joiner slides 80 mm into its root end.",
+   "explode": [
+    -16.7,
+    -269.5,
+    16.0
+   ],
+   "anchor": [
+    71.69,
+    -316.62,
+    73.31
+   ]
+  },
+  {
+   "name": "spar_joiner",
+   "label": "Spar joiner (10 mm carbon)",
+   "group": "pod",
+   "layer": "carbon",
+   "kind": "carbon",
+   "material": "CF",
+   "mass_g": 21.5,
+   "dims_mm": [
+    10.0,
+    176.5,
+    10.0
+   ],
+   "print": "Bought-in carbon, cut to length (not printed).",
+   "joints": "Glued at its centre in the spar block's 2 mm ring (epoxy). Sanded to a sliding fit in the spar tubes, so either wing half slides off on its own.",
+   "desc": "Solid 10 mm carbon rod, 176.5 mm, across the pod's spar block. It runs 80 mm into each half's spar tube and carries the wing bending across the pod (a 10 × 8 tube would save ~14 g).",
+   "explode": [
+    3.8,
+    -0.0,
+    24.7
+   ],
+   "anchor": [
+    71.66,
+    -88.75,
+    66.81
+   ]
+  },
+  {
+   "name": "wing_pin_R",
+   "label": "Anti-rotation pin — right (4 mm carbon)",
+   "group": "wing_R",
+   "layer": "carbon",
+   "kind": "carbon",
+   "material": "CF",
+   "mass_g": 5.8,
+   "dims_mm": [
+    4.0,
+    299.8,
+    4.0
+   ],
+   "print": "Bought-in carbon, cut to length (not printed).",
+   "joints": "Glued in the half's pin bores; slides in and out of the pin block with the half.",
+   "desc": "4 mm carbon rod, 299.8 mm, through segments 1b, 2b and the node. It sticks out 6 mm from the root face into the pod's pin block (Ø4.5 bore), so the half cannot rotate on the joiner.",
+   "explode": [
+    6.5,
+    237.1,
+    7.6
+   ],
+   "anchor": [
+    158.71,
+    152.12,
+    69.13
+   ]
+  },
+  {
+   "name": "wing_pin_L",
+   "label": "Anti-rotation pin — left (4 mm carbon)",
+   "group": "wing_L",
+   "layer": "carbon",
+   "kind": "carbon",
+   "material": "CF",
+   "mass_g": 5.8,
+   "dims_mm": [
+    4.0,
+    299.8,
+    4.0
+   ],
+   "print": "Bought-in carbon, cut to length (not printed).",
+   "joints": "Glued in the half's pin bores; slides in and out of the pin block with the half.",
+   "desc": "4 mm carbon rod, 299.8 mm, through segments 1b, 2b and the node. It sticks out 6 mm from the root face into the pod's pin block (Ø4.5 bore), so the half cannot rotate on the joiner.",
+   "explode": [
+    6.5,
+    -237.1,
+    7.6
+   ],
+   "anchor": [
+    158.71,
+    -152.12,
+    69.13
+   ]
+  },
+  {
+   "name": "boom_R",
+   "label": "VTOL boom — right (16 mm carbon)",
+   "group": "wing_R",
+   "layer": "carbon",
+   "kind": "carbon",
+   "material": "CF",
+   "mass_g": 49.2,
+   "dims_mm": [
+    674.0,
+    16.0,
+    16.0
+   ],
+   "print": "Bought-in carbon, cut to length (not printed).",
+   "joints": "Glued in the boom-node ring and the rear pylon; motor pods glued on the ends.",
+   "desc": "674 mm, 16/14 mm carbon tube carrying the front and rear lift motors; the two lift ESCs are zip-tied on top of it.",
+   "explode": [
+    -22.8,
+    327.6,
+    -33.3
+   ],
+   "anchor": [
+    88.15,
+    299.96,
+    38.5
+   ]
+  },
+  {
+   "name": "leg_1_-223",
+   "label": "Landing leg — front right (6 mm carbon)",
+   "group": "wing_R",
+   "layer": "carbon",
+   "kind": "carbon",
+   "material": "CF",
+   "mass_g": 10.1,
+   "dims_mm": [
+    6.0,
+    6.0,
+    230.0
+   ],
+   "print": "Bought-in carbon, cut to length (not printed).",
+   "joints": "Push fit into the motor pod's leg socket, glued; printed foot glued on the end.",
+   "desc": "6 mm carbon rod, 230 mm nominal. Open item: only ~214.5 mm fits between the motor pod socket and the ground; cut to length.",
+   "explode": [
+    -23.9,
+    320.7,
+    -47.2
+   ],
+   "anchor": [
+    -223.85,
+    303.49,
+    -82.0
+   ]
+  },
+  {
+   "name": "leg_1_400",
+   "label": "Landing leg — rear right (6 mm carbon)",
+   "group": "wing_R",
+   "layer": "carbon",
+   "kind": "carbon",
+   "material": "CF",
+   "mass_g": 10.1,
+   "dims_mm": [
+    6.0,
+    6.0,
+    230.0
+   ],
+   "print": "Bought-in carbon, cut to length (not printed).",
+   "joints": "Push fit into the motor pod's leg socket, glued; printed foot glued on the end.",
+   "desc": "6 mm carbon rod, 230 mm nominal. Open item: only ~214.5 mm fits between the motor pod socket and the ground; cut to length.",
+   "explode": [
+    23.5,
+    320.9,
+    -48.6
+   ],
+   "anchor": [
+    400.15,
+    303.49,
+    -82.0
+   ]
+  },
+  {
+   "name": "boom_L",
+   "label": "VTOL boom — left (16 mm carbon)",
+   "group": "wing_L",
+   "layer": "carbon",
+   "kind": "carbon",
+   "material": "CF",
+   "mass_g": 49.2,
+   "dims_mm": [
+    674.0,
+    16.0,
+    16.0
+   ],
+   "print": "Bought-in carbon, cut to length (not printed).",
+   "joints": "Glued in the boom-node ring and the rear pylon; motor pods glued on the ends.",
+   "desc": "674 mm, 16/14 mm carbon tube carrying the front and rear lift motors; the two lift ESCs are zip-tied on top of it.",
+   "explode": [
+    -22.8,
+    -327.6,
+    -33.3
+   ],
+   "anchor": [
+    88.15,
+    -300.04,
+    38.5
+   ]
+  },
+  {
+   "name": "leg_-1_-223",
+   "label": "Landing leg — front left (6 mm carbon)",
+   "group": "wing_L",
+   "layer": "carbon",
+   "kind": "carbon",
+   "material": "CF",
+   "mass_g": 10.1,
+   "dims_mm": [
+    6.0,
+    6.0,
+    230.0
+   ],
+   "print": "Bought-in carbon, cut to length (not printed).",
+   "joints": "Push fit into the motor pod's leg socket, glued; printed foot glued on the end.",
+   "desc": "6 mm carbon rod, 230 mm nominal. Open item: only ~214.5 mm fits between the motor pod socket and the ground; cut to length.",
+   "explode": [
+    -23.9,
+    -320.7,
+    -47.2
+   ],
+   "anchor": [
+    -223.85,
+    -303.49,
+    -82.0
+   ]
+  },
+  {
+   "name": "leg_-1_400",
+   "label": "Landing leg — rear left (6 mm carbon)",
+   "group": "wing_L",
+   "layer": "carbon",
+   "kind": "carbon",
+   "material": "CF",
+   "mass_g": 10.1,
+   "dims_mm": [
+    6.0,
+    6.0,
+    230.0
+   ],
+   "print": "Bought-in carbon, cut to length (not printed).",
+   "joints": "Push fit into the motor pod's leg socket, glued; printed foot glued on the end.",
+   "desc": "6 mm carbon rod, 230 mm nominal. Open item: only ~214.5 mm fits between the motor pod socket and the ground; cut to length.",
+   "explode": [
+    23.5,
+    -320.9,
+    -48.6
+   ],
+   "anchor": [
+    400.15,
+    -303.49,
+    -82.0
+   ]
+  },
+  {
+   "name": "tailboom",
+   "label": "Tail boom (10 mm carbon)",
+   "group": "tail",
+   "layer": "carbon",
+   "kind": "carbon",
+   "material": "CF",
+   "mass_g": 20.8,
+   "dims_mm": [
+    474.0,
+    10.0,
+    10.0
+   ],
+   "print": "Bought-in carbon, cut to length (not printed).",
+   "joints": "Plugs into the pod's tail socket, glued; stab centre and pusher mount slide on.",
+   "desc": "10/8 mm carbon tube, 474 mm, from the pod tail cone to the pusher mount; carries the stab and fins. The pusher motor leads run inside it.",
+   "explode": [
+    195.3,
+    -0.0,
+    -4.1
+   ],
+   "anchor": [
+    459.02,
+    -0.04,
+    5.5
+   ]
+  },
+  {
+   "name": "stab_spar",
+   "label": "Stab rod (4 mm carbon)",
+   "group": "tail",
+   "layer": "carbon",
+   "kind": "carbon",
+   "material": "CF",
+   "mass_g": 9.7,
+   "dims_mm": [
+    4.0,
+    480.0,
+    4.0
+   ],
+   "print": "Bought-in carbon, cut to length (not printed).",
+   "joints": "Through the stab centre and both tips, glued.",
+   "desc": "4 mm rod at 30% stab chord joining the stab centre and tips.",
+   "explode": [
+    198.3,
+    -0.0,
+    -12.4
+   ],
+   "anchor": [
+    582.31,
+    0.0,
+    13.5
+   ]
+  },
+  {
+   "name": "battery_3s_4000",
+   "label": "Battery, 3S 4000 mAh LiPo",
+   "group": "Electronics",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "battery",
+   "mass_g": 320.0,
+   "dims_mm": [
+    138.0,
+    46.0,
+    30.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "138 x 46 x 30 mm on the nose battery shelf, velcro strap; centre X -123.0 (slides -123 .. -105 to trim the CG)",
+   "explode": [
+    -184.8,
+    0.1,
+    -3.0
+   ],
+   "anchor": [
+    -123.0,
+    0.0,
+    14.5
+   ]
+  },
+  {
+   "name": "flight_controller",
+   "label": "Flight controller, Darkmatter Brahma F4",
+   "group": "Electronics",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "pcb",
+   "mass_g": 10.0,
+   "dims_mm": [
+    36.0,
+    36.0,
+    7.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "36 x 36 mm, 4 x M3 into heat-set inserts in 6 mm tray bosses (30.5 mm pattern)",
+   "explode": [
+    21.9,
+    0.4,
+    -17.9
+   ],
+   "anchor": [
+    30.0,
+    0.0,
+    -36.65
+   ]
+  },
+  {
+   "name": "power_module_pdb",
+   "label": "Power module / PDB with XT60",
+   "group": "Electronics",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "pcb",
+   "mass_g": 15.0,
+   "dims_mm": [
+    30.0,
+    40.0,
+    12.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "40 x 30 x 12 mm on the tray ahead of the FC (velcro); feeds both wing trunks and the pusher ESC",
+   "explode": [
+    16.0,
+    0.2,
+    -14.5
+   ],
+   "anchor": [
+    -4.5,
+    0.0,
+    -41.2
+   ]
+  },
+  {
+   "name": "receiver",
+   "label": "RC receiver",
+   "group": "Electronics",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "pcb",
+   "mass_g": 4.0,
+   "dims_mm": [
+    30.0,
+    90.0,
+    8.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "30 x 20 x 8 mm on the tray (velcro), antenna out through a hole in the pod_mid right wall",
+   "explode": [
+    27.8,
+    7.6,
+    -13.1
+   ],
+   "anchor": [
+    64.04,
+    52.0,
+    -40.7
+   ]
+  },
+  {
+   "name": "telemetry_radio",
+   "label": "Telemetry radio",
+   "group": "Electronics",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "pcb",
+   "mass_g": 8.0,
+   "dims_mm": [
+    30.0,
+    115.0,
+    8.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "30 x 20 x 8 mm on the tray (velcro), antenna out through a hole in the pod_mid left wall",
+   "explode": [
+    27.4,
+    -8.1,
+    -12.6
+   ],
+   "anchor": [
+    64.04,
+    -64.5,
+    -40.05
+   ]
+  },
+  {
+   "name": "esc_lift_FR",
+   "label": "Lift ESC 30 A — front right",
+   "group": "Electronics",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "pcb",
+   "mass_g": 25.0,
+   "dims_mm": [
+    45.0,
+    25.0,
+    8.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "45 x 25 x 8 mm, zip-tied on top of the boom between the node and the motor",
+   "explode": [
+    -29.0,
+    329.8,
+    -38.2
+   ],
+   "anchor": [
+    -99.85,
+    300.0,
+    46.7
+   ]
+  },
+  {
+   "name": "esc_lift_RR",
+   "label": "Lift ESC 30 A — rear right",
+   "group": "Electronics",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "pcb",
+   "mass_g": 25.0,
+   "dims_mm": [
+    45.0,
+    25.0,
+    8.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "45 x 25 x 8 mm, zip-tied on top of the boom between the node and the motor",
+   "explode": [
+    30.2,
+    330.9,
+    -32.6
+   ],
+   "anchor": [
+    276.15,
+    300.0,
+    46.7
+   ]
+  },
+  {
+   "name": "esc_lift_FL",
+   "label": "Lift ESC 30 A — front left",
+   "group": "Electronics",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "pcb",
+   "mass_g": 25.0,
+   "dims_mm": [
+    45.0,
+    25.0,
+    8.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "45 x 25 x 8 mm, zip-tied on top of the boom between the node and the motor",
+   "explode": [
+    -29.1,
+    -329.8,
+    -38.2
+   ],
+   "anchor": [
+    -99.85,
+    -300.0,
+    46.7
+   ]
+  },
+  {
+   "name": "esc_lift_RL",
+   "label": "Lift ESC 30 A — rear left",
+   "group": "Electronics",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "pcb",
+   "mass_g": 25.0,
+   "dims_mm": [
+    45.0,
+    25.0,
+    8.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "45 x 25 x 8 mm, zip-tied on top of the boom between the node and the motor",
+   "explode": [
+    30.2,
+    -330.9,
+    -32.6
+   ],
+   "anchor": [
+    276.15,
+    -300.0,
+    46.7
+   ]
+  },
+  {
+   "name": "esc_pusher",
+   "label": "Pusher ESC 30 A",
+   "group": "Electronics",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "pcb",
+   "mass_g": 25.0,
+   "dims_mm": [
+    45.0,
+    25.0,
+    8.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "On the tray in the aft bay (velcro); motor leads run inside the tail boom",
+   "explode": [
+    32.6,
+    0.1,
+    -12.7
+   ],
+   "anchor": [
+    102.5,
+    0.0,
+    -37.3
+   ]
+  },
+  {
+   "name": "wing_conn_R_socket",
+   "label": "Wing-root connector socket — right",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "pcb",
+   "mass_g": 3.0,
+   "dims_mm": [
+    20.0,
+    5.0,
+    10.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "8-pin MPX-style, glued in the side window of the connector block on pod_mid",
+   "explode": [
+    9.5,
+    1.0,
+    32.9
+   ],
+   "anchor": [
+    103.0,
+    5.5,
+    74.0
+   ]
+  },
+  {
+   "name": "wing_conn_R_plug",
+   "label": "Wing-root connector plug — right",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "pcb",
+   "mass_g": 3.0,
+   "dims_mm": [
+    20.0,
+    7.0,
+    10.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "Glued in the pocket in segment 1a's root; mates when the half slides on",
+   "explode": [
+    1.3,
+    237.8,
+    12.3
+   ],
+   "anchor": [
+    103.0,
+    11.75,
+    74.0
+   ]
+  },
+  {
+   "name": "wing_conn_L_socket",
+   "label": "Wing-root connector socket — left",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "pcb",
+   "mass_g": 3.0,
+   "dims_mm": [
+    20.0,
+    5.0,
+    10.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "8-pin MPX-style, glued in the side window of the connector block on pod_mid",
+   "explode": [
+    9.5,
+    -1.0,
+    32.9
+   ],
+   "anchor": [
+    103.0,
+    -5.5,
+    74.0
+   ]
+  },
+  {
+   "name": "wing_conn_L_plug",
+   "label": "Wing-root connector plug — left",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "pcb",
+   "mass_g": 3.0,
+   "dims_mm": [
+    20.0,
+    7.0,
+    10.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "Glued in the pocket in segment 1a's root; mates when the half slides on",
+   "explode": [
+    1.3,
+    -237.8,
+    12.3
+   ],
+   "anchor": [
+    103.0,
+    -11.75,
+    74.0
+   ]
+  },
+  {
+   "name": "gps_compass",
+   "label": "GPS + compass",
+   "group": "Sensors",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "sensor",
+   "mass_g": 25.0,
+   "dims_mm": [
+    25.0,
+    25.0,
+    8.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "25 x 25 x 8 mm in the recess of the printed pad on the hatch (foam tape); cable down through the pad",
+   "explode": [
+    6.3,
+    0.0,
+    147.8
+   ],
+   "anchor": [
+    -95.0,
+    0.0,
+    64.25
+   ]
+  },
+  {
+   "name": "camera_module",
+   "label": "Camera, Raspberry Pi Camera Module 3",
+   "group": "Sensors",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "sensor",
+   "mass_g": 4.0,
+   "dims_mm": [
+    25.0,
+    24.0,
+    11.5
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "25 x 24 x 11.5 mm, looking straight down through the 12 mm belly aperture of pod_nose; 4 x M2 into the nose bosses",
+   "explode": [
+    -180.0,
+    0.0,
+    -12.0
+   ],
+   "anchor": [
+    -167.0,
+    0.0,
+    -29.05
+   ]
+  },
+  {
+   "name": "companion_pi_zero2w",
+   "label": "Companion computer, Raspberry Pi Zero 2 W",
+   "group": "Electronics",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "pcb",
+   "mass_g": 10.0,
+   "dims_mm": [
+    65.0,
+    30.0,
+    4.8
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "65 x 30 mm, 4 x M2.5 into bosses on the nose tray under the battery shelf",
+   "explode": [
+    -184.5,
+    0.1,
+    -5.9
+   ],
+   "anchor": [
+    -97.5,
+    0.0,
+    -39.75
+   ]
+  },
+  {
+   "name": "tof_vl53l1x",
+   "label": "ToF rangefinder, VL53L1X",
+   "group": "Sensors",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "sensor",
+   "mass_g": 3.0,
+   "dims_mm": [
+    13.0,
+    18.0,
+    2.6
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "13 x 18 mm board on the nose tray (tape), sensor down through a 6 mm window in tray and belly",
+   "explode": [
+    -172.4,
+    0.0,
+    -13.1
+   ],
+   "anchor": [
+    -143.5,
+    0.0,
+    -44.4
+   ]
+  },
+  {
+   "name": "airspeed_ms4525",
+   "label": "Airspeed sensor, MS4525DO + pitot probe",
+   "group": "Sensors",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "sensor",
+   "mass_g": 8.0,
+   "dims_mm": [
+    83.0,
+    18.0,
+    8.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "Board taped under the battery shelf; 4 mm pitot-static probe out of the lower nose",
+   "explode": [
+    -184.6,
+    0.0,
+    -5.5
+   ],
+   "anchor": [
+    -203.5,
+    -0.04,
+    -19.5
+   ]
+  },
+  {
+   "name": "motor_lift_FR",
+   "label": "Lift motor FR, A2212",
+   "group": "Motors",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "motor",
+   "mass_g": 50.0,
+   "dims_mm": [
+    29.1,
+    29.1,
+    43.3
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "27.5 mm can, 4 x M3 on the printed motor plate (5 deg yaw tilt)",
+   "explode": [
+    -33.0,
+    326.8,
+    -39.3
+   ],
+   "anchor": [
+    -222.58,
+    301.32,
+    92.12
+   ]
+  },
+  {
+   "name": "prop_FR",
+   "label": "Lift prop FR, 1045",
+   "group": "Propellers",
+   "layer": "systems",
+   "kind": "prop",
+   "material": "propeller",
+   "mass_g": 10.0,
+   "dims_mm": [
+    253.6,
+    20.1,
+    17.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "254 mm, flat-blade model",
+   "explode": [
+    -33.2,
+    326.5,
+    -39.4
+   ],
+   "anchor": [
+    -221.43,
+    302.52,
+    88.96
+   ]
+  },
+  {
+   "name": "motor_lift_RL",
+   "label": "Lift motor RL, A2212",
+   "group": "Motors",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "motor",
+   "mass_g": 50.0,
+   "dims_mm": [
+    29.1,
+    29.1,
+    43.3
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "27.5 mm can, 4 x M3 on the printed motor plate (5 deg yaw tilt)",
+   "explode": [
+    30.9,
+    -329.0,
+    -39.2
+   ],
+   "anchor": [
+    398.88,
+    -301.32,
+    92.12
+   ]
+  },
+  {
+   "name": "prop_RL",
+   "label": "Lift prop RL, 1045",
+   "group": "Propellers",
+   "layer": "systems",
+   "kind": "prop",
+   "material": "propeller",
+   "mass_g": 10.0,
+   "dims_mm": [
+    253.6,
+    20.1,
+    17.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "254 mm, flat-blade model",
+   "explode": [
+    30.1,
+    -329.6,
+    -39.2
+   ],
+   "anchor": [
+    397.73,
+    -302.52,
+    88.96
+   ]
+  },
+  {
+   "name": "motor_lift_FL",
+   "label": "Lift motor FL, A2212",
+   "group": "Motors",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "motor",
+   "mass_g": 50.0,
+   "dims_mm": [
+    29.1,
+    29.1,
+    43.3
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "27.5 mm can, 4 x M3 on the printed motor plate (5 deg yaw tilt)",
+   "explode": [
+    -33.0,
+    -326.8,
+    -39.3
+   ],
+   "anchor": [
+    -222.58,
+    -301.32,
+    92.12
+   ]
+  },
+  {
+   "name": "prop_FL",
+   "label": "Lift prop FL, 1045",
+   "group": "Propellers",
+   "layer": "systems",
+   "kind": "prop",
+   "material": "propeller",
+   "mass_g": 10.0,
+   "dims_mm": [
+    253.6,
+    20.1,
+    17.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "254 mm, flat-blade model",
+   "explode": [
+    -33.2,
+    -326.5,
+    -39.4
+   ],
+   "anchor": [
+    -221.43,
+    -302.52,
+    88.96
+   ]
+  },
+  {
+   "name": "motor_lift_RR",
+   "label": "Lift motor RR, A2212",
+   "group": "Motors",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "motor",
+   "mass_g": 50.0,
+   "dims_mm": [
+    29.1,
+    29.1,
+    43.3
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "27.5 mm can, 4 x M3 on the printed motor plate (5 deg yaw tilt)",
+   "explode": [
+    30.9,
+    329.1,
+    -39.2
+   ],
+   "anchor": [
+    398.88,
+    301.32,
+    92.12
+   ]
+  },
+  {
+   "name": "prop_RR",
+   "label": "Lift prop RR, 1045",
+   "group": "Propellers",
+   "layer": "systems",
+   "kind": "prop",
+   "material": "propeller",
+   "mass_g": 10.0,
+   "dims_mm": [
+    253.6,
+    20.1,
+    17.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "254 mm, flat-blade model",
+   "explode": [
+    30.1,
+    329.6,
+    -39.2
+   ],
+   "anchor": [
+    397.73,
+    302.52,
+    88.96
+   ]
+  },
+  {
+   "name": "motor_pusher",
+   "label": "Pusher motor, A2212",
+   "group": "Motors",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "motor",
+   "mass_g": 50.0,
+   "dims_mm": [
+    42.0,
+    27.4,
+    27.5
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "On the pusher mount at the tail-boom end",
+   "explode": [
+    253.9,
+    0.0,
+    -8.3
+   ],
+   "anchor": [
+    721.14,
+    -0.04,
+    14.25
+   ]
+  },
+  {
+   "name": "prop_pusher",
+   "label": "Pusher prop, 1045",
+   "group": "Propellers",
+   "layer": "systems",
+   "kind": "prop",
+   "material": "propeller",
+   "mass_g": 10.0,
+   "dims_mm": [
+    7.0,
+    20.0,
+    254.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "254 mm, flat-blade model",
+   "explode": [
+    253.8,
+    0.0,
+    -8.7
+   ],
+   "anchor": [
+    735.64,
+    0.0,
+    127.5
+   ]
+  },
+  {
+   "name": "servo_aileron_R",
+   "label": "Aileron servo — right, MG90S",
+   "group": "Motors",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "motor",
+   "mass_g": 13.4,
+   "dims_mm": [
+    12.2,
+    32.2,
+    29.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "Inverted in the segment 3 pocket (shaft down), tabs glued in their recess",
+   "explode": [
+    -18.8,
+    279.3,
+    16.3
+   ],
+   "anchor": [
+    103.06,
+    342.0,
+    77.33
+   ]
+  },
+  {
+   "name": "servo_aileron_L",
+   "label": "Aileron servo — left, MG90S",
+   "group": "Motors",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "motor",
+   "mass_g": 13.4,
+   "dims_mm": [
+    12.2,
+    32.2,
+    29.0
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "Inverted in the segment 3 pocket (shaft down), tabs glued in their recess",
+   "explode": [
+    -18.9,
+    -279.3,
+    16.3
+   ],
+   "anchor": [
+    103.06,
+    -342.0,
+    77.33
+   ]
+  },
+  {
+   "name": "servo_elevator",
+   "label": "Elevator servo, MG90S",
+   "group": "Motors",
+   "layer": "systems",
+   "kind": "cots",
+   "material": "motor",
+   "mass_g": 13.4,
+   "dims_mm": [
+    32.2,
+    30.3,
+    19.6
+   ],
+   "print": "Bought-in part (not printed).",
+   "joints": "",
+   "desc": "Tabs screwed (M2) to the rail plate in pod_mid's aft bay; horn on the 1.5 mm carbon pushrod",
+   "explode": [
+    18.3,
+    -2.1,
+    -16.3
+   ],
+   "anchor": [
+    144.6,
+    -14.7,
+    2.6
+   ]
+  },
+  {
+   "name": "pwr_pos_battery",
+   "label": "Battery lead +",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_pos",
+   "mass_g": 1.4,
+   "dims_mm": [
+    42.5,
+    4.5,
+    39.7
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Battery -> XT60 on the power module 64 mm, 3.5 mm",
+   "explode": [
+    -184.1,
+    0.4,
+    -7.1
+   ],
+   "anchor": [
+    -34.66,
+    4.39,
+    0.93
+   ]
+  },
+  {
+   "name": "pwr_neg_battery",
+   "label": "Battery lead -",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_neg",
+   "mass_g": 1.4,
+   "dims_mm": [
+    42.5,
+    4.5,
+    39.7
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Battery -> XT60 on the power module 64 mm, 3.5 mm",
+   "explode": [
+    -184.1,
+    -0.4,
+    -7.1
+   ],
+   "anchor": [
+    -34.66,
+    -4.39,
+    0.93
+   ]
+  },
+  {
+   "name": "pwr_pos_trunk_R_pod",
+   "label": "Wing power trunk + — right, pod side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_pos",
+   "mass_g": 3.4,
+   "dims_mm": [
+    97.5,
+    10.9,
+    110.1
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Power module -> root connector socket 154 mm, 3.5 mm",
+   "explode": [
+    15.5,
+    3.0,
+    -12.9
+   ],
+   "anchor": [
+    58.58,
+    7.84,
+    13.35
+   ]
+  },
+  {
+   "name": "pwr_pos_trunk_R_wing",
+   "label": "Wing power trunk + — right, wing side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_pos",
+   "mass_g": 6.8,
+   "dims_mm": [
+    11.4,
+    290.3,
+    20.2
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Root plug -> conduit along the spar -> down through the node 311 mm, 3.5 mm",
+   "explode": [
+    8.3,
+    246.7,
+    9.9
+   ],
+   "anchor": [
+    102.77,
+    152.61,
+    69.21
+   ]
+  },
+  {
+   "name": "pwr_pos_esc_FR",
+   "label": "ESC power + — front right",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_pos",
+   "mass_g": 2.7,
+   "dims_mm": [
+    189.6,
+    15.1,
+    9.4
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Split under the node -> along the boom -> lift ESC 199 mm, 3.5 mm",
+   "explode": [
+    -18.6,
+    279.3,
+    16.8
+   ],
+   "anchor": [
+    11.83,
+    307.36,
+    49.43
+   ]
+  },
+  {
+   "name": "pwr_pos_esc_RR",
+   "label": "ESC power + — rear right",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_pos",
+   "mass_g": 2.4,
+   "dims_mm": [
+    157.0,
+    21.0,
+    9.4
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Split under the node -> along the boom -> lift ESC 176 mm, 3.5 mm",
+   "explode": [
+    27.3,
+    332.6,
+    -33.2
+   ],
+   "anchor": [
+    180.59,
+    314.52,
+    50.1
+   ]
+  },
+  {
+   "name": "pwr_neg_trunk_R_pod",
+   "label": "Wing power trunk - — right, pod side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_neg",
+   "mass_g": 3.6,
+   "dims_mm": [
+    107.5,
+    14.9,
+    110.1
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Power module -> root connector socket 163 mm, 3.5 mm",
+   "explode": [
+    15.5,
+    3.6,
+    -12.7
+   ],
+   "anchor": [
+    58.44,
+    11.58,
+    15.0
+   ]
+  },
+  {
+   "name": "pwr_neg_trunk_R_wing",
+   "label": "Wing power trunk - — right, wing side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_neg",
+   "mass_g": 6.7,
+   "dims_mm": [
+    4.5,
+    289.1,
+    20.2
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Root plug -> conduit along the spar -> down through the node 305 mm, 3.5 mm",
+   "explode": [
+    8.3,
+    246.7,
+    9.9
+   ],
+   "anchor": [
+    100.43,
+    153.18,
+    70.64
+   ]
+  },
+  {
+   "name": "pwr_neg_esc_FR",
+   "label": "ESC power - — front right",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_neg",
+   "mass_g": 2.7,
+   "dims_mm": [
+    186.0,
+    15.5,
+    12.9
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Split under the node -> along the boom -> lift ESC 198 mm, 3.5 mm",
+   "explode": [
+    -18.7,
+    279.3,
+    16.7
+   ],
+   "anchor": [
+    10.96,
+    307.27,
+    45.54
+   ]
+  },
+  {
+   "name": "pwr_neg_esc_RR",
+   "label": "ESC power - — rear right",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_neg",
+   "mass_g": 2.4,
+   "dims_mm": [
+    159.1,
+    21.3,
+    13.1
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Split under the node -> along the boom -> lift ESC 177 mm, 3.5 mm",
+   "explode": [
+    27.3,
+    332.6,
+    -33.2
+   ],
+   "anchor": [
+    178.93,
+    314.51,
+    46.29
+   ]
+  },
+  {
+   "name": "sig_esc_FR_pod",
+   "label": "ESC signal — front right, pod side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 0.7,
+   "dims_mm": [
+    66.0,
+    2.1,
+    104.7
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "FC -> root connector 131 mm, 1.5 mm",
+   "explode": [
+    24.1,
+    3.8,
+    -17.3
+   ],
+   "anchor": [
+    71.92,
+    4.34,
+    19.11
+   ]
+  },
+  {
+   "name": "sig_esc_FR_wing",
+   "label": "ESC signal — front right, wing side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 1.6,
+   "dims_mm": [
+    3.8,
+    290.8,
+    21.8
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Root plug -> conduit -> node drop 312 mm, 1.5 mm",
+   "explode": [
+    8.4,
+    246.6,
+    9.9
+   ],
+   "anchor": [
+    102.76,
+    153.96,
+    72.16
+   ]
+  },
+  {
+   "name": "sig_esc_FR_boom",
+   "label": "ESC signal — front right, boom run",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 1.0,
+   "dims_mm": [
+    187.0,
+    14.2,
+    9.5
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Under the wing to the lift ESC 202 mm, 1.5 mm",
+   "explode": [
+    -18.7,
+    279.3,
+    16.7
+   ],
+   "anchor": [
+    9.98,
+    310.68,
+    46.55
+   ]
+  },
+  {
+   "name": "sig_esc_RR_pod",
+   "label": "ESC signal — rear right, pod side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 0.7,
+   "dims_mm": [
+    66.5,
+    2.9,
+    104.7
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "FC -> root connector 131 mm, 1.5 mm",
+   "explode": [
+    25.9,
+    4.4,
+    -16.8
+   ],
+   "anchor": [
+    74.18,
+    5.18,
+    19.13
+   ]
+  },
+  {
+   "name": "sig_esc_RR_wing",
+   "label": "ESC signal — rear right, wing side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 1.6,
+   "dims_mm": [
+    4.5,
+    290.8,
+    21.8
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Root plug -> conduit -> node drop 312 mm, 1.5 mm",
+   "explode": [
+    8.6,
+    246.6,
+    9.9
+   ],
+   "anchor": [
+    104.89,
+    153.94,
+    71.86
+   ]
+  },
+  {
+   "name": "sig_esc_RR_boom",
+   "label": "ESC signal — rear right, boom run",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 0.8,
+   "dims_mm": [
+    153.8,
+    15.7,
+    9.1
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Under the wing to the lift ESC 171 mm, 1.5 mm",
+   "explode": [
+    27.3,
+    332.6,
+    -33.2
+   ],
+   "anchor": [
+    240.79,
+    309.51,
+    46.39
+   ]
+  },
+  {
+   "name": "sig_aileron_R_pod",
+   "label": "Aileron servo lead — right, pod side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 0.7,
+   "dims_mm": [
+    67.0,
+    4.9,
+    104.7
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "FC -> root connector 131 mm, 1.5 mm",
+   "explode": [
+    27.4,
+    4.8,
+    -16.0
+   ],
+   "anchor": [
+    76.46,
+    6.04,
+    19.03
+   ]
+  },
+  {
+   "name": "sig_aileron_R_wing",
+   "label": "Aileron servo lead — right, wing side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 1.6,
+   "dims_mm": [
+    7.7,
+    325.2,
+    4.1
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Root plug -> conduit -> servo pocket 328 mm, 1.5 mm",
+   "explode": [
+    8.4,
+    246.6,
+    10.0
+   ],
+   "anchor": [
+    103.01,
+    171.0,
+    67.15
+   ]
+  },
+  {
+   "name": "phase_FR",
+   "label": "Motor leads — lift front right",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "motor_phase",
+   "mass_g": 2.5,
+   "dims_mm": [
+    90.8,
+    4.0,
+    16.8
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "3-wire bundle, ESC -> motor 94 mm, 4.0 mm",
+   "explode": [
+    -31.2,
+    328.6,
+    -39.1
+   ],
+   "anchor": [
+    -165.18,
+    299.96,
+    46.23
+   ]
+  },
+  {
+   "name": "phase_RR",
+   "label": "Motor leads — lift rear right",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "motor_phase",
+   "mass_g": 2.5,
+   "dims_mm": [
+    90.8,
+    4.0,
+    16.8
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "3-wire bundle, ESC -> motor 94 mm, 4.0 mm",
+   "explode": [
+    31.7,
+    328.4,
+    -39.1
+   ],
+   "anchor": [
+    341.47,
+    300.04,
+    46.21
+   ]
+  },
+  {
+   "name": "pwr_pos_trunk_L_pod",
+   "label": "Wing power trunk + — left, pod side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_pos",
+   "mass_g": 3.4,
+   "dims_mm": [
+    97.5,
+    10.9,
+    110.1
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Power module -> root connector socket 154 mm, 3.5 mm",
+   "explode": [
+    15.5,
+    -3.0,
+    -12.9
+   ],
+   "anchor": [
+    58.58,
+    -7.84,
+    13.35
+   ]
+  },
+  {
+   "name": "pwr_pos_trunk_L_wing",
+   "label": "Wing power trunk + — left, wing side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_pos",
+   "mass_g": 6.8,
+   "dims_mm": [
+    11.4,
+    290.3,
+    20.2
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Root plug -> conduit along the spar -> down through the node 311 mm, 3.5 mm",
+   "explode": [
+    8.3,
+    -246.7,
+    9.9
+   ],
+   "anchor": [
+    102.77,
+    -152.61,
+    69.21
+   ]
+  },
+  {
+   "name": "pwr_pos_esc_FL",
+   "label": "ESC power + — front left",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_pos",
+   "mass_g": 2.7,
+   "dims_mm": [
+    189.6,
+    15.1,
+    9.4
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Split under the node -> along the boom -> lift ESC 199 mm, 3.5 mm",
+   "explode": [
+    -18.6,
+    -279.3,
+    16.8
+   ],
+   "anchor": [
+    11.83,
+    -307.36,
+    49.43
+   ]
+  },
+  {
+   "name": "pwr_pos_esc_RL",
+   "label": "ESC power + — rear left",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_pos",
+   "mass_g": 2.4,
+   "dims_mm": [
+    157.0,
+    21.0,
+    9.4
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Split under the node -> along the boom -> lift ESC 176 mm, 3.5 mm",
+   "explode": [
+    27.3,
+    -332.6,
+    -33.2
+   ],
+   "anchor": [
+    180.59,
+    -314.52,
+    50.1
+   ]
+  },
+  {
+   "name": "pwr_neg_trunk_L_pod",
+   "label": "Wing power trunk - — left, pod side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_neg",
+   "mass_g": 3.6,
+   "dims_mm": [
+    107.5,
+    14.9,
+    110.1
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Power module -> root connector socket 163 mm, 3.5 mm",
+   "explode": [
+    15.5,
+    -3.5,
+    -12.7
+   ],
+   "anchor": [
+    58.44,
+    -11.58,
+    15.0
+   ]
+  },
+  {
+   "name": "pwr_neg_trunk_L_wing",
+   "label": "Wing power trunk - — left, wing side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_neg",
+   "mass_g": 6.7,
+   "dims_mm": [
+    4.5,
+    289.1,
+    20.2
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Root plug -> conduit along the spar -> down through the node 305 mm, 3.5 mm",
+   "explode": [
+    8.3,
+    -246.7,
+    9.9
+   ],
+   "anchor": [
+    100.43,
+    -153.18,
+    70.64
+   ]
+  },
+  {
+   "name": "pwr_neg_esc_FL",
+   "label": "ESC power - — front left",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_neg",
+   "mass_g": 2.7,
+   "dims_mm": [
+    186.0,
+    15.5,
+    12.9
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Split under the node -> along the boom -> lift ESC 198 mm, 3.5 mm",
+   "explode": [
+    -18.7,
+    -279.3,
+    16.7
+   ],
+   "anchor": [
+    10.96,
+    -307.27,
+    45.54
+   ]
+  },
+  {
+   "name": "pwr_neg_esc_RL",
+   "label": "ESC power - — rear left",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_neg",
+   "mass_g": 2.4,
+   "dims_mm": [
+    159.1,
+    21.3,
+    13.1
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Split under the node -> along the boom -> lift ESC 177 mm, 3.5 mm",
+   "explode": [
+    27.3,
+    -332.6,
+    -33.2
+   ],
+   "anchor": [
+    178.93,
+    -314.51,
+    46.29
+   ]
+  },
+  {
+   "name": "sig_esc_FL_pod",
+   "label": "ESC signal — front left, pod side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 0.7,
+   "dims_mm": [
+    66.0,
+    2.1,
+    104.7
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "FC -> root connector 131 mm, 1.5 mm",
+   "explode": [
+    24.1,
+    -3.7,
+    -17.4
+   ],
+   "anchor": [
+    71.92,
+    -4.34,
+    19.11
+   ]
+  },
+  {
+   "name": "sig_esc_FL_wing",
+   "label": "ESC signal — front left, wing side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 1.6,
+   "dims_mm": [
+    3.8,
+    290.8,
+    21.8
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Root plug -> conduit -> node drop 312 mm, 1.5 mm",
+   "explode": [
+    8.5,
+    -246.6,
+    9.9
+   ],
+   "anchor": [
+    102.76,
+    -153.96,
+    72.16
+   ]
+  },
+  {
+   "name": "sig_esc_FL_boom",
+   "label": "ESC signal — front left, boom run",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 1.0,
+   "dims_mm": [
+    187.0,
+    14.2,
+    9.5
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Under the wing to the lift ESC 202 mm, 1.5 mm",
+   "explode": [
+    -18.7,
+    -279.3,
+    16.7
+   ],
+   "anchor": [
+    9.98,
+    -310.68,
+    46.55
+   ]
+  },
+  {
+   "name": "sig_esc_RL_pod",
+   "label": "ESC signal — rear left, pod side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 0.7,
+   "dims_mm": [
+    66.5,
+    2.9,
+    104.7
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "FC -> root connector 131 mm, 1.5 mm",
+   "explode": [
+    26.0,
+    -4.3,
+    -16.8
+   ],
+   "anchor": [
+    74.18,
+    -5.18,
+    19.13
+   ]
+  },
+  {
+   "name": "sig_esc_RL_wing",
+   "label": "ESC signal — rear left, wing side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 1.6,
+   "dims_mm": [
+    4.5,
+    290.8,
+    21.8
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Root plug -> conduit -> node drop 312 mm, 1.5 mm",
+   "explode": [
+    8.6,
+    -246.6,
+    9.9
+   ],
+   "anchor": [
+    104.89,
+    -153.94,
+    71.86
+   ]
+  },
+  {
+   "name": "sig_esc_RL_boom",
+   "label": "ESC signal — rear left, boom run",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 0.8,
+   "dims_mm": [
+    153.8,
+    15.7,
+    9.1
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Under the wing to the lift ESC 171 mm, 1.5 mm",
+   "explode": [
+    27.3,
+    -332.6,
+    -33.2
+   ],
+   "anchor": [
+    240.79,
+    -309.51,
+    46.39
+   ]
+  },
+  {
+   "name": "sig_aileron_L_pod",
+   "label": "Aileron servo lead — left, pod side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 0.7,
+   "dims_mm": [
+    67.0,
+    4.9,
+    104.7
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "FC -> root connector 131 mm, 1.5 mm",
+   "explode": [
+    27.5,
+    -4.7,
+    -16.1
+   ],
+   "anchor": [
+    76.46,
+    -6.04,
+    19.03
+   ]
+  },
+  {
+   "name": "sig_aileron_L_wing",
+   "label": "Aileron servo lead — left, wing side",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 1.6,
+   "dims_mm": [
+    7.7,
+    325.2,
+    4.1
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Root plug -> conduit -> servo pocket 328 mm, 1.5 mm",
+   "explode": [
+    8.4,
+    -246.6,
+    10.0
+   ],
+   "anchor": [
+    103.01,
+    -171.0,
+    67.15
+   ]
+  },
+  {
+   "name": "phase_FL",
+   "label": "Motor leads — lift front left",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "motor_phase",
+   "mass_g": 2.5,
+   "dims_mm": [
+    90.8,
+    4.0,
+    16.8
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "3-wire bundle, ESC -> motor 94 mm, 4.0 mm",
+   "explode": [
+    -31.2,
+    -328.6,
+    -39.1
+   ],
+   "anchor": [
+    -165.18,
+    -300.04,
+    46.23
+   ]
+  },
+  {
+   "name": "phase_RL",
+   "label": "Motor leads — lift rear left",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "motor_phase",
+   "mass_g": 2.5,
+   "dims_mm": [
+    90.8,
+    4.0,
+    16.8
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "3-wire bundle, ESC -> motor 94 mm, 4.0 mm",
+   "explode": [
+    31.7,
+    -328.4,
+    -39.1
+   ],
+   "anchor": [
+    341.47,
+    -299.96,
+    46.21
+   ]
+  },
+  {
+   "name": "pwr_pos_esc_pusher",
+   "label": "Pusher ESC power +",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_pos",
+   "mass_g": 1.0,
+   "dims_mm": [
+    77.1,
+    3.5,
+    5.6
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Power module -> pusher ESC, along the tray 77 mm, 3.5 mm",
+   "explode": [
+    20.2,
+    0.6,
+    -17.4
+   ],
+   "anchor": [
+    46.53,
+    3.96,
+    -41.75
+   ]
+  },
+  {
+   "name": "pwr_neg_esc_pusher",
+   "label": "Pusher ESC power -",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "power_neg",
+   "mass_g": 1.0,
+   "dims_mm": [
+    77.1,
+    3.5,
+    5.6
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Power module -> pusher ESC, along the tray 77 mm, 3.5 mm",
+   "explode": [
+    20.2,
+    -0.5,
+    -17.4
+   ],
+   "anchor": [
+    46.53,
+    -4.04,
+    -41.75
+   ]
+  },
+  {
+   "name": "phase_pusher",
+   "label": "Motor leads — pusher",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "motor_phase",
+   "mass_g": 16.0,
+   "dims_mm": [
+    581.1,
+    8.0,
+    45.8
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "3-wire bundle, pusher ESC -> inside the 10 mm tail boom -> through the pusher plate's centre hole 593 mm, 4.0 mm",
+   "explode": [
+    205.2,
+    0.1,
+    -5.4
+   ],
+   "anchor": [
+    412.57,
+    1.51,
+    1.98
+   ]
+  },
+  {
+   "name": "sig_esc_pusher",
+   "label": "ESC signal — pusher",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 0.2,
+   "dims_mm": [
+    45.5,
+    1.5,
+    6.1
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "FC -> pusher ESC 49 mm, 1.5 mm",
+   "explode": [
+    22.2,
+    0.0,
+    -18.0
+   ],
+   "anchor": [
+    62.02,
+    0.04,
+    -43.25
+   ]
+  },
+  {
+   "name": "pwr_fc",
+   "label": "FC power lead",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 0.1,
+   "dims_mm": [
+    21.7,
+    1.5,
+    6.1
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Power module 5 V / Vbat sense -> FC 23 mm, 1.5 mm",
+   "explode": [
+    17.1,
+    -0.9,
+    -15.5
+   ],
+   "anchor": [
+    13.59,
+    -7.96,
+    -40.75
+   ]
+  },
+  {
+   "name": "sig_elevator",
+   "label": "Elevator servo lead",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 0.5,
+   "dims_mm": [
+    95.0,
+    7.4,
+    34.3
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "FC -> elevator servo 104 mm, 1.5 mm",
+   "explode": [
+    27.5,
+    -1.4,
+    -17.2
+   ],
+   "anchor": [
+    90.99,
+    -6.57,
+    -23.51
+   ]
+  },
+  {
+   "name": "sig_receiver",
+   "label": "Receiver lead",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 0.1,
+   "dims_mm": [
+    12.4,
+    3.5,
+    7.9
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "FC UART -> radio 18 mm, 1.5 mm",
+   "explode": [
+    20.4,
+    2.2,
+    -17.3
+   ],
+   "anchor": [
+    49.52,
+    14.8,
+    -34.04
+   ]
+  },
+  {
+   "name": "sig_telemetry_radio",
+   "label": "Telemetry lead",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 0.1,
+   "dims_mm": [
+    12.4,
+    3.5,
+    7.9
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "FC UART -> radio 18 mm, 1.5 mm",
+   "explode": [
+    20.4,
+    -2.2,
+    -17.3
+   ],
+   "anchor": [
+    49.52,
+    -14.8,
+    -34.04
+   ]
+  },
+  {
+   "name": "sig_gps",
+   "label": "GPS + compass cable",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 0.8,
+   "dims_mm": [
+    107.5,
+    7.5,
+    96.9
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "FC -> up through the hatch and the pad (unplug at the FC to take the hatch off) 171 mm, 1.5 mm",
+   "explode": [
+    -9.9,
+    -0.3,
+    138.6
+   ],
+   "anchor": [
+    -22.07,
+    -1.9,
+    13.41
+   ]
+  },
+  {
+   "name": "sig_companion",
+   "label": "Companion UART",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 0.5,
+   "dims_mm": [
+    85.0,
+    5.5,
+    15.7
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "FC <-> Pi Zero 2 W (MAVLink) 97 mm, 1.5 mm",
+   "explode": [
+    -183.3,
+    0.9,
+    -8.5
+   ],
+   "anchor": [
+    -17.27,
+    10.34,
+    -26.88
+   ]
+  },
+  {
+   "name": "sig_camera",
+   "label": "Camera CSI cable",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 0.2,
+   "dims_mm": [
+    29.5,
+    1.5,
+    14.8
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "Pi Zero 2 W -> camera module 33 mm, 1.5 mm",
+   "explode": [
+    -184.4,
+    0.0,
+    -6.1
+   ],
+   "anchor": [
+    -142.11,
+    0.04,
+    -32.87
+   ]
+  },
+  {
+   "name": "sig_tof",
+   "label": "ToF I2C lead",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 0.9,
+   "dims_mm": [
+    157.8,
+    17.3,
+    18.6
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "FC -> VL53L1X 176 mm, 1.5 mm",
+   "explode": [
+    -183.9,
+    -0.9,
+    -7.5
+   ],
+   "anchor": [
+    -14.78,
+    -17.66,
+    -26.78
+   ]
+  },
+  {
+   "name": "sig_airspeed",
+   "label": "Airspeed I2C lead",
+   "group": "Wiring",
+   "layer": "systems",
+   "kind": "wire",
+   "material": "signal",
+   "mass_g": 1.0,
+   "dims_mm": [
+    182.3,
+    19.2,
+    21.5
+   ],
+   "print": "Wire run, cut to length (not printed).",
+   "joints": "",
+   "desc": "FC -> MS4525DO 201 mm, 1.5 mm",
+   "explode": [
+    -184.2,
+    1.0,
+    -6.8
+   ],
+   "anchor": [
+    -72.41,
+    22.5,
+    -24.33
+   ]
+  }
+ ],
+ "animations": {
+  "hatch": {
+   "part": "hatch",
+   "parts": [
+    "hatch",
+    "gps_compass",
+    "sig_gps"
+   ],
+   "pivot": [
+    -165.0,
+    0.0,
+    44.4
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle_deg": -100
+  },
+  "wing_L": {
+   "parts": [
+    "wing_L1a",
+    "wing_L1b",
+    "wing_L2a",
+    "wing_L2b",
+    "wing_L3a",
+    "wing_L3b",
+    "wing_L4",
+    "boom_node_L",
+    "wing_latch_L",
+    "boom_pylon_L",
+    "elevon_L1",
+    "elevon_L2",
+    "motor_pod_RL",
+    "foot_RL",
+    "motor_pod_FL",
+    "foot_FL",
+    "main_spar_L",
+    "wing_pin_L",
+    "boom_L",
+    "leg_-1_-223",
+    "leg_-1_400",
+    "esc_lift_FL",
+    "esc_lift_RL",
+    "wing_conn_L_plug",
+    "motor_lift_RL",
+    "prop_RL",
+    "motor_lift_FL",
+    "prop_FL",
+    "servo_aileron_L",
+    "pwr_pos_trunk_L_wing",
+    "pwr_pos_esc_FL",
+    "pwr_pos_esc_RL",
+    "pwr_neg_trunk_L_wing",
+    "pwr_neg_esc_FL",
+    "pwr_neg_esc_RL",
+    "sig_esc_FL_wing",
+    "sig_esc_FL_boom",
+    "sig_esc_RL_wing",
+    "sig_esc_RL_boom",
+    "sig_aileron_L_wing",
+    "phase_FL",
+    "phase_RL"
+   ],
+   "translate": [
+    0,
+    -260,
+    0
+   ]
+  },
+  "wing_R": {
+   "parts": [
+    "wing_R1a",
+    "wing_R1b",
+    "wing_R2a",
+    "wing_R2b",
+    "wing_R3a",
+    "wing_R3b",
+    "wing_R4",
+    "boom_node_R",
+    "wing_latch_R",
+    "boom_pylon_R",
+    "elevon_R1",
+    "elevon_R2",
+    "motor_pod_FR",
+    "foot_FR",
+    "motor_pod_RR",
+    "foot_RR",
+    "main_spar_R",
+    "wing_pin_R",
+    "boom_R",
+    "leg_1_-223",
+    "leg_1_400",
+    "esc_lift_FR",
+    "esc_lift_RR",
+    "wing_conn_R_plug",
+    "motor_lift_FR",
+    "prop_FR",
+    "motor_lift_RR",
+    "prop_RR",
+    "servo_aileron_R",
+    "pwr_pos_trunk_R_wing",
+    "pwr_pos_esc_FR",
+    "pwr_pos_esc_RR",
+    "pwr_neg_trunk_R_wing",
+    "pwr_neg_esc_FR",
+    "pwr_neg_esc_RR",
+    "sig_esc_FR_wing",
+    "sig_esc_FR_boom",
+    "sig_esc_RR_wing",
+    "sig_esc_RR_boom",
+    "sig_aileron_R_wing",
+    "phase_FR",
+    "phase_RR"
+   ],
+   "translate": [
+    0,
+    260,
+    0
+   ]
+  }
+ }
+}

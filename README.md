@@ -14,14 +14,14 @@ no hardware has been bought or flown yet.
 > **New to the project? Start with [`documents/TEAM_GUIDE.md`](documents/TEAM_GUIDE.md)** (how to run everything, results, open items).
 > **Setting up a demo laptop?** Use [`setup/demo_laptop/CHECKLIST.md`](setup/demo_laptop/CHECKLIST.md) (double-click scripts; dashboard in ~20–30 min).
 
-## Status snapshot (2026-11-10)
+## Status snapshot (2026-12-06)
 
 | Area | State | Where |
 |---|---|---|
 | Real airfoil aerodynamics (SD7037 wing / NACA0009 tail) | Done: trim, fin sizing, control authority all computed | `aero/` |
 | Full CAD solid model (patent-reference quality) | Done (FreeCAD, frozen: FreeCAD is no longer installed; new CAD work is CadQuery in `airframe/`) | `models/freecad/` |
 | Patent-style line drawings | Done, first pass (3 orthographic views, no reference-numeral callouts yet) | `models/patent_drawings/` |
-| **Print-ready airframe** | Done (CadQuery). 44 parts for a 220 mm bed, detachable wing halves on a carbon spar, openable hatch. **Tail elevator added** (30% chord, pod servo) after JSBSim showed the wing elevons reverse pitch; the wing surfaces are now ailerons. 1858 g, CG 33.9% MAC | `airframe/BUILD_NOTES.md`, `airframe/print/` |
+| **Print-ready airframe** | Done (CadQuery). 46 parts for a 220 mm bed, click-together (snap-fit) joints instead of screws: independently removable wing halves (own spar tube each, carbon joiner, PETG latch), snap-hook pod sections, click-in fins, openable hatch. **Tail elevator added** (30% chord, pod servo) after JSBSim showed the wing elevons reverse pitch; the wing surfaces are now ailerons. Printability pass (TE, fin/stab and pod-joint clashes, true 0.8 mm shell) checked by `airframe/printcheck.py`: 0 clashes. **Systems model** (`build_systems.py`: electronics, sensors, motors, props, wire runs) with printed mounts, wire conduits and auto-mating wing-root connectors: 0 clashes with the structure. 1988 g, CG 36.8% MAC. **3D build viewer**: one offline HTML file with labelled parts, explode, open hatch, detachable wing halves, x-ray and electronics/wiring layers | `airframe/BUILD_NOTES.md`, `airframe/print/`, `airframe/viewer/quadplane_viewer.html` |
 | ArduPilot SITL + **JSBSim** (real aero in the loop) | Done and the **default simulator**. 1000 Hz bridge with a measured A2212 1400 KV / APC 10×4.7 rotor model, battery sag and spool lag; the bridge reports battery voltage/current, so ArduPilot's battery % drains (hover check: 12% vs 11.7% from the energy model). The 22-stop database mission flew 2.76 km in 555 s on 32.4 Wh vs 34.6 Wh estimated | `flight_software/jsbsim/`, `documents/sim_results.md` |
 | Gazebo visual demo | Done earlier (first prototype); superseded by JSBSim for missions and the review video. Still runs: `bash flight_software/gazebo/run_demo.sh` | `flight_software/gazebo/README.md` |
 | Route planner + sim study | Done. Strategies fw_sweep, vtol_sweep, hover, hybrid; racetrack sweep from the lane nearest the dock (dock anywhere), fixed-wing U-turn into the stops. Batch runner, flight analysis, disturbance scenarios, week-of-operations Monte-Carlo | `flight_software/route_planner.py`, `sim_runner.py`, `analysis.py`, `documents/sim_results.md` |
@@ -44,7 +44,8 @@ no hardware has been bought or flown yet.
 | `flight_software/` | ArduPilot SITL setup, ground-station script, mission verification. Has its own detailed `README.md` — start there. |
 | `flight_software/gazebo/` | The visual demo: Gazebo model/world generators, param overlay, one-command `run_demo.sh`, WSL setup script. Its `README.md` lists what's real vs simplified and the design findings from bring-up (motor yaw-tilt, elevon modelling, weathervaning, assist speed). |
 | `flight_software/demo/` | The 1 ha plantation (`trees.csv`, `layout.json`, `make_plantation.py`), disturbance `scenarios/`, `run_batch.sh`, and per-run results in `runs/` (summaries and contact sheets; logs and videos are git-ignored). |
-| `airframe/` | Print-ready airframe (CadQuery): `params.py` (all dimensions), `build_airframe.py`, `BUILD_NOTES.md`, the STLs in `print/`. |
+| `airframe/` | Print-ready airframe (CadQuery): `params.py` (all dimensions), `build_airframe.py`, `build_systems.py` (electronics and wiring + clash check), `BUILD_NOTES.md`, the STLs in `print/`. |
+| `airframe/viewer/` | 3D build viewer. **`quadplane_viewer.html` opens by double-click and works offline** (model, part data and three.js are inside the file; on GitHub use "Download raw file"). `index.html`, `model.glb`, `parts.json` and `vendor/three/` are its sources (serve the folder with `python -m http.server` to use them directly). |
 | `flight_software/jsbsim/` | The JSBSim aircraft model (real aero) and the bridge that connects it to ArduPilot. `BRIDGE.md` explains the bridge design, `BRIDGE_RESULTS.md` has the test results and exactly what's still wrong, `PROPULSION_NOTES.md` covers the motor/prop modeling gap. |
 | `report/` | Review 2 report source (`build_report.py`, `content.py`, a Word template) and the built `.docx`/`.pdf`. |
 | `flight_software/render/` | Review video: `extract_track.py` (flight log → track), `blender_replay.py`, `assemble_video.py` (HUD, captions, cards). |
@@ -69,12 +70,19 @@ supposed to hold — check the printed output against the tables in
 "E:/proggramming/Freecad/bin/freecadcmd.exe" models/patent_drawings/generate_patent_sheet.py
 ```
 
-**Aero pipeline** (WSL2 Ubuntu, venv already set up on this machine):
+**Airframe, STLs and the 3D viewer** (Python 3.12 with `cadquery`, `trimesh`,
+`manifold3d`, `rtree`, `scipy`), from `airframe/`:
 ```
-wsl -d Ubuntu-24.04
-source ~/venv-ardupilot/bin/activate
-cd "/mnt/e/proggramming/semester proj/aero"
-python analyze.py
+python build_airframe.py      # STLs in print/, STEP + mass/CG in out/
+python printcheck.py          # watertight, bed fit, wall thickness, clashes
+python build_systems.py       # electronics/wiring model + clash check
+python export_viewer.py       # viewer/model.glb + viewer/parts.json
+python build_standalone.py    # viewer/quadplane_viewer.html (offline, one file)
+```
+
+**Aero pipeline** (WSL2 Ubuntu, venv `~/venv-ardupilot`), from the repo root:
+```
+cd aero && python analyze.py
 ```
 
 **ArduPilot SITL** and **JSBSim bridge**: see `flight_software/README.md` §3
@@ -103,8 +111,7 @@ the dashboard reconnects by itself and closes the old flight after 30 s.
 - **`uv`** (Python package runner) — used for any one-off Python script that
   isn't part of the WSL venv, e.g. `uv run --with matplotlib --with numpy
   --with numpy-stl python script.py`.
-- `.mcp.json` at the repo root wires up a FreeCAD MCP server for Claude Code;
-  irrelevant if you're not using Claude Code against this repo.
+- **Python 3.12** with `cadquery` and `trimesh` for `airframe/` (no FreeCAD needed).
 
 ## For whoever writes up the report
 
