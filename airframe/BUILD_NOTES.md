@@ -14,8 +14,7 @@ Outputs:
 - `build_systems.py`: the systems model (electronics, sensors, motors, props, wire runs) placed in
   the airframe; `python build_systems.py` checks it against the printed parts and the carbon. See
   [Electronics and wiring](#electronics-and-wiring).
-- `viewer/`: 3D build viewer — regenerate with `python export_viewer.py`, open with `python -m http.server`
-  from `airframe/viewer`.
+- `viewer/`: 3D build viewer. `viewer/quadplane_viewer.html` opens offline by double-click; rebuild with `python export_viewer.py` then `python build_standalone.py`
 
 ## Why fully printed
 

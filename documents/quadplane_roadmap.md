@@ -40,10 +40,12 @@ Two-tier "scout-then-confirm" architecture:
 - Pod/body: ~40–50cm.
 - Wing: ~1.2–1.5m span (target ~1.3m), EPP or EPO foam (not rigid EPS —
   needed for crash-resistance/reusability), reinforced with a carbon spar.
-- **Open decision, not yet resolved: tailed vs. tailless (flying wing)
-  configuration.** This determines airfoil choice (a tailless layout needs a
-  reflexed airfoil, e.g. Eppler 186 or MH45, for pitch stability — a normal
-  airfoil will not be stable without a tail).
+- **Resolved: tailed configuration, with a fixed (non-moving) horizontal
+  tail for passive pitch stabilization** — elevons remain the active
+  pitch/roll control. A normal cambered airfoil is fine (no reflex needed,
+  since the tail — not wing reflex — provides pitch stability). Still open:
+  the tail's incidence angle relative to the wing (needs XFLR5, not a
+  guess), and whether a fixed vertical fin is included for yaw stability.
 
 ### Propulsion
 | Part | Spec |

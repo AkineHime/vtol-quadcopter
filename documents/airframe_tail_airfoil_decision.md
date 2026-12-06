@@ -24,7 +24,7 @@ tail-incidence / V_V ≈ 0.02 placeholders previously in this file.
 
 The aircraft is **tailed** — a main wing plus a separate fixed horizontal
 stabiliser and twin vertical fins at the end of the tail booms. This was the
-lean in `quadplane_roadmap_2.md` and is now confirmed.
+lean in `quadplane_roadmap.md` and is now confirmed.
 
 **Why tailed, not a flying wing:**
 
