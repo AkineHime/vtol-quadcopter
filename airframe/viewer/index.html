@@ -74,6 +74,9 @@ button, input { font: inherit; color: inherit; }
 #actions { position: fixed; top: 38px; right: 44px; z-index: 3; display: flex; gap: 10px; align-items: center; }
 .pill { border: 0; border-radius: 999px; padding: 10px 20px; font-weight: 600; font-size: var(--fs-small); cursor: pointer; background: var(--accent); color: var(--accent-ink); box-shadow: 0 4px 14px rgba(91, 80, 232, .35); }
 .pill:hover { background: #4c41dc; }
+.pill.ghost { background: var(--card); color: var(--ink, #17162b); box-shadow: var(--lift); }
+.pill.ghost:hover, .pill.ghost[aria-pressed=true] { background: var(--accent-soft); }
+.pill .short { display: none; }
 .round { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--card); box-shadow: var(--lift); cursor: pointer; display: grid; place-items: center; }
 .round svg { width: 18px; height: 18px; }
 #toast { position: fixed; top: 92px; right: 44px; z-index: 6; background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 12px; font-size: var(--fs-small); }
@@ -162,9 +165,34 @@ button, input { font: inherit; color: inherit; }
 #card dt { color: var(--muted); }
 #card dd { margin: 0; }
 #card p { font-size: var(--fs-small); margin: 12px 0 0; color: #3b3a55; }
-#card .acts { display: flex; gap: 8px; margin-top: 14px; }
+#card .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 #card .acts .btn { flex: 1; text-align: center; }
 #card-close { flex: none; }
+#card .acts a.btn { text-decoration: none; color: inherit; }
+#c-buy { flex-basis: 100% !important; background: var(--accent); color: var(--accent-ink) !important; }
+#c-buy:hover { background: #4c41dc; }
+
+/* shopping list (replaces the stat cards while open) */
+#side.shopping .stat { display: none; }
+#shop { background: var(--card); border-radius: var(--r); box-shadow: var(--lift); padding: 14px 16px 16px; flex: 1 1 auto; min-height: 240px; overflow-y: auto; scrollbar-width: thin; }
+#shop .top { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+#shop h2 { font-size: 17px; font-weight: 700; margin: 0; }
+#shop .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+#shop h3 { font-size: 12px; font-weight: 600; color: var(--muted); margin: 14px 0 2px; }
+.buyrow { padding: 8px 0; border-top: 1px solid var(--line); font-size: var(--fs-small); }
+.buyrow:first-of-type { border-top: 0; }
+.buyrow .hd { display: flex; gap: 8px; align-items: baseline; }
+.buyrow .q { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 46px; }
+.buyrow a.nm { color: var(--ink, #17162b); font-weight: 600; text-decoration: none; }
+.buyrow a.nm:hover { color: var(--accent); text-decoration: underline; }
+.buyrow a.nm::after { content: " \2197"; color: var(--accent); }
+.buyrow .use { color: var(--muted); font-size: 12px; margin: 2px 0 0 54px; }
+.buyrow .note { color: #8a5a1c; background: #fff4e6; border-radius: 8px; font-size: 12px; margin: 5px 0 0 54px; padding: 5px 8px; }
+.buyrow .acts { display: flex; gap: 6px; margin: 5px 0 0 54px; align-items: center; }
+.buyrow .store { font-size: 11px; color: var(--muted); }
+.buyrow button { border: 0; background: var(--panel-2); border-radius: 8px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
+.buyrow button:hover { background: var(--accent-soft); }
+.buyrow.hit { background: var(--accent-soft); border-radius: 10px; }
 
 /* callout labels */
 .callout {
@@ -183,7 +211,8 @@ button, input { font: inherit; color: inherit; }
 /* small screens: presets as chips, panel and card as bottom sheets */
 @media (max-width: 719px) {
   #frame { inset: 0; border-radius: 0; }
-  #head { top: 12px; left: 14px; right: 110px; }
+  #head { top: 12px; left: 14px; right: 170px; }
+  .pill .long { display: none; } .pill .short { display: inline; }
   #stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .logo { width: 34px; height: 34px; }
   #head h1 { font-size: 17px; }
@@ -210,6 +239,10 @@ button, input { font: inherit; color: inherit; }
   #card {
     position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 55vh; overflow-y: auto; z-index: 5;
     border-radius: 22px 22px 0 0; outline: 0; box-shadow: 0 -6px 24px rgba(40, 30, 120, .18);
+  }
+  #shop {
+    position: fixed; top: 20vh; left: 0; right: 0; bottom: 0; overflow-y: auto; z-index: 6;
+    border-radius: 22px 22px 0 0; box-shadow: 0 -6px 24px rgba(40, 30, 120, .18);
   }
   .callout { font-size: 11px; padding: 4px 8px; }
 }
@@ -244,6 +277,7 @@ button, input { font: inherit; color: inherit; }
   </div>
 </header>
 <div id="actions">
+  <button class="pill ghost" id="shop-btn" type="button" aria-pressed="false" aria-controls="shop"><span class="long">Parts to buy</span><span class="short">Buy</span></button>
   <button class="pill" id="share" type="button">Share</button>
 </div>
 <div id="toast" role="status" aria-live="polite" hidden></div>
@@ -275,7 +309,7 @@ button, input { font: inherit; color: inherit; }
         <button class="sw" id="t-labels" aria-pressed="true">Labels</button>
       </div>
       <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="t-reset">Reset view</button></div>
-      <p class="keys">Keys: E explode, H hatch, L labels, X x-ray, Esc deselect</p>
+      <p class="keys">Keys: E explode, H hatch, L labels, X x-ray, Esc close or deselect</p>
     </section>
     <section class="sec">
       <h2>Layers</h2>
@@ -308,7 +342,15 @@ button, input { font: inherit; color: inherit; }
     <div class="acts">
       <button class="btn" id="c-isolate" aria-pressed="false">Isolate</button>
       <button class="btn" id="c-focus">Focus</button>
+      <a class="btn" id="c-buy" target="_blank" rel="noopener" hidden>Buy</a>
     </div>
+  </section>
+  <section id="shop" hidden aria-label="Parts to buy">
+    <div class="top">
+      <div><h2>Parts to buy</h2><div class="sub" id="shop-sub"></div></div>
+      <button class="btn" id="shop-close">Close</button>
+    </div>
+    <div id="shop-list"></div>
   </section>
   <section class="stat">
     <h2>Take-off mass</h2>
@@ -553,6 +595,7 @@ function setup(gltf) {
   buildLayers();
   buildPartList();
   buildStats();
+  buildShop();
   resetCamera(true);
   applyLook();
 }
@@ -1032,6 +1075,11 @@ function showCard() {
   $('c-dims').textContent = d.dims_mm ? `${d.dims_mm.map((v) => Math.round(v)).join(' × ')} mm` : '—';
   $('c-joints').textContent = d.joints || '—';
   $('c-desc').textContent = d.desc || '';
+  const it = d.buy && shopById.get(d.buy);
+  const cb = $('c-buy');
+  cb.hidden = !it;
+  if (it) { cb.href = it.url; cb.textContent = `Buy · ${it.store} ↗`; cb.title = `${it.name} (${it.qty} for the build)`; }
+  requestAnimationFrame(markShopRow);
   $('c-isolate').setAttribute('aria-pressed', String(state.isolate));
   $('c-isolate').textContent = state.isolate ? 'Show all' : 'Isolate';
   $('card').hidden = false;
@@ -1112,6 +1160,57 @@ $('share').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(url); toast('Link copied'); }
   catch (e) { toast(url); }
 });
+
+// ---------------------------------------------------------------- shopping list
+const shopById = new Map();
+function buildShop() {
+  const sh = data.shopping;
+  $('shop-btn').hidden = !sh;
+  if (!sh) return;
+  for (const it of sh.items) shopById.set(it.id, it);
+  const d = new Date(sh.checked + 'T00:00:00');
+  $('shop-sub').textContent = `${sh.items.length} items for one aircraft. Links checked ${d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}; check price and stock before ordering.`;
+  const box = $('shop-list'); box.textContent = '';
+  let sec = null;
+  for (const it of sh.items) {
+    if (it.section !== sec) {
+      sec = it.section; const h = document.createElement('h3'); h.textContent = sec; box.appendChild(h);
+    }
+    const row = document.createElement('div'); row.className = 'buyrow'; row.dataset.id = it.id;
+    const hd = document.createElement('div'); hd.className = 'hd';
+    const q = document.createElement('span'); q.className = 'q'; q.textContent = it.qty.includes(' ') ? it.qty : `${it.qty} ×`;
+    const a = document.createElement('a'); a.className = 'nm'; a.href = it.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = it.name;
+    hd.append(q, a); row.appendChild(hd);
+    const u = document.createElement('div'); u.className = 'use'; u.textContent = it.use; row.appendChild(u);
+    if (it.note) { const n = document.createElement('div'); n.className = 'note'; n.textContent = it.note; row.appendChild(n); }
+    const acts = document.createElement('div'); acts.className = 'acts';
+    const st = document.createElement('span'); st.className = 'store'; st.textContent = it.store;
+    acts.appendChild(st);
+    const first = data.parts.find((p) => p.buy === it.id);
+    if (first) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Show in model';
+      b.addEventListener('click', () => { if (innerWidth < 720) setShop(false); select(first.name); focusPart(first.name); });
+      acts.appendChild(b);
+    }
+    row.appendChild(acts); box.appendChild(row);
+  }
+}
+function setShop(on) {
+  $('shop').hidden = !on;
+  $('side').classList.toggle('shopping', on);
+  $('shop-btn').setAttribute('aria-pressed', String(on));
+  if (on) { markShopRow(); if (innerWidth < 720) setSheet(false); }
+  updateViewOffset();
+}
+function markShopRow() {
+  if ($('shop').hidden) return;
+  for (const r of document.querySelectorAll('.buyrow')) r.classList.remove('hit');
+  const cur = state.selected && parts.get(state.selected).def.buy;
+  const r = cur && document.querySelector(`.buyrow[data-id="${cur}"]`);
+  if (r) { r.classList.add('hit'); r.scrollIntoView({ block: 'nearest' }); }
+}
+$('shop-btn').addEventListener('click', () => setShop($('shop').hidden));
+$('shop-close').addEventListener('click', () => setShop(false));
 
 function buildStats() {
   const m = data.meta;
@@ -1249,7 +1348,7 @@ addEventListener('keydown', (e) => {
   else if (k === 'h') toggleHatch();
   else if (k === 'l') toggleLabels();
   else if (k === 'x') toggleXray();
-  else if (k === 'escape') { deselect(); if ($('panel').classList.contains('open')) setSheet(false); }
+  else if (k === 'escape') { if (!$('shop').hidden) { setShop(false); return; } deselect(); if ($('panel').classList.contains('open')) setSheet(false); }
 });
 
 // ---------------------------------------------------------------- loop

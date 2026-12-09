@@ -190,7 +190,8 @@
     60.0,
     74.51,
     81.96
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "wing_R1b",
@@ -217,7 +218,8 @@
     203.31,
     74.51,
     72.82
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "wing_R2a",
@@ -244,7 +246,8 @@
     62.53,
     219.51,
     80.36
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "wing_R2b",
@@ -271,7 +274,8 @@
     192.98,
     219.51,
     71.36
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "wing_R3a",
@@ -298,7 +302,8 @@
     99.59,
     438.76,
     77.55
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "wing_R3b",
@@ -325,7 +330,8 @@
     169.04,
     392.01,
     71.34
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "wing_R4",
@@ -352,7 +358,8 @@
     106.63,
     564.01,
     75.25
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "boom_node_R",
@@ -379,7 +386,8 @@
     128.7,
     300.01,
     77.66
-   ]
+   ],
+   "buy": "cf16"
   },
   {
    "name": "wing_latch_R",
@@ -406,7 +414,8 @@
     71.66,
     16.76,
     78.66
-   ]
+   ],
+   "buy": "petg"
   },
   {
    "name": "boom_pylon_R",
@@ -433,7 +442,8 @@
     200.0,
     300.0,
     60.28
-   ]
+   ],
+   "buy": "cf16"
   },
   {
    "name": "elevon_R1",
@@ -460,7 +470,8 @@
     207.04,
     395.01,
     64.81
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "elevon_R2",
@@ -487,7 +498,8 @@
     187.0,
     561.51,
     64.48
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "fin_R",
@@ -514,7 +526,8 @@
     593.3,
     254.42,
     100.0
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "wing_L1a",
@@ -541,7 +554,8 @@
     60.0,
     -74.51,
     81.96
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "wing_L1b",
@@ -568,7 +582,8 @@
     203.31,
     -74.51,
     72.82
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "wing_L2a",
@@ -595,7 +610,8 @@
     62.53,
     -219.51,
     80.36
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "wing_L2b",
@@ -622,7 +638,8 @@
     192.98,
     -219.51,
     71.36
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "wing_L3a",
@@ -649,7 +666,8 @@
     99.59,
     -438.76,
     77.55
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "wing_L3b",
@@ -676,7 +694,8 @@
     169.04,
     -392.01,
     71.34
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "wing_L4",
@@ -703,7 +722,8 @@
     106.63,
     -564.01,
     75.25
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "boom_node_L",
@@ -730,7 +750,8 @@
     128.7,
     -300.01,
     77.66
-   ]
+   ],
+   "buy": "cf16"
   },
   {
    "name": "wing_latch_L",
@@ -757,7 +778,8 @@
     71.66,
     -16.76,
     78.66
-   ]
+   ],
+   "buy": "petg"
   },
   {
    "name": "boom_pylon_L",
@@ -784,7 +806,8 @@
     200.0,
     -300.0,
     60.28
-   ]
+   ],
+   "buy": "cf16"
   },
   {
    "name": "elevon_L1",
@@ -811,7 +834,8 @@
     207.04,
     -395.01,
     64.81
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "elevon_L2",
@@ -838,7 +862,8 @@
     187.0,
     -561.51,
     64.48
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "fin_L",
@@ -865,7 +890,8 @@
     593.3,
     -254.42,
     100.0
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "pod_nose",
@@ -892,7 +918,8 @@
     -110.06,
     -60.73,
     -5.05
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "pod_mid",
@@ -919,7 +946,8 @@
     77.5,
     -60.06,
     14.78
-   ]
+   ],
+   "buy": "pla"
   },
   {
    "name": "pod_tail",
@@ -946,7 +974,8 @@
     218.55,
     -39.58,
     -0.01
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "hatch",
@@ -973,7 +1002,8 @@
     -104.4,
     0.0,
     56.2
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "stab_centre",
@@ -1000,7 +1030,8 @@
     581.65,
     -0.0,
     18.39
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "stab_tip_R",
@@ -1027,7 +1058,8 @@
     581.66,
     173.74,
     17.14
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "stab_tip_L",
@@ -1054,7 +1086,8 @@
     581.66,
     -173.74,
     17.14
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "elevator_centre_R",
@@ -1081,7 +1114,8 @@
     655.65,
     53.51,
     16.39
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "elevator_tip_R",
@@ -1108,7 +1142,8 @@
     647.39,
     173.21,
     15.16
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "elevator_centre_L",
@@ -1135,7 +1170,8 @@
     655.65,
     -53.51,
     16.39
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "elevator_tip_L",
@@ -1162,7 +1198,8 @@
     647.39,
     -173.22,
     15.16
-   ]
+   ],
+   "buy": "lwpla"
   },
   {
    "name": "motor_pod_FR",
@@ -1189,7 +1226,8 @@
     -223.85,
     300.12,
     47.0
-   ]
+   ],
+   "buy": "petg"
   },
   {
    "name": "foot_FR",
@@ -1216,7 +1254,8 @@
     -223.85,
     305.49,
     -191.0
-   ]
+   ],
+   "buy": "petg"
   },
   {
    "name": "motor_pod_RL",
@@ -1243,7 +1282,8 @@
     400.15,
     -300.11,
     47.0
-   ]
+   ],
+   "buy": "petg"
   },
   {
    "name": "foot_RL",
@@ -1270,7 +1310,8 @@
     400.15,
     -305.49,
     -191.0
-   ]
+   ],
+   "buy": "petg"
   },
   {
    "name": "motor_pod_FL",
@@ -1297,7 +1338,8 @@
     -223.85,
     -300.12,
     47.0
-   ]
+   ],
+   "buy": "petg"
   },
   {
    "name": "foot_FL",
@@ -1324,7 +1366,8 @@
     -223.85,
     -305.49,
     -191.0
-   ]
+   ],
+   "buy": "petg"
   },
   {
    "name": "motor_pod_RR",
@@ -1351,7 +1394,8 @@
     400.15,
     300.11,
     47.0
-   ]
+   ],
+   "buy": "petg"
   },
   {
    "name": "foot_RR",
@@ -1378,7 +1422,8 @@
     400.15,
     305.49,
     -191.0
-   ]
+   ],
+   "buy": "petg"
   },
   {
    "name": "pusher_mount",
@@ -1405,7 +1450,8 @@
     683.04,
     -0.02,
     8.0
-   ]
+   ],
+   "buy": "petg"
   },
   {
    "name": "main_spar_R",
@@ -1432,7 +1478,8 @@
     71.69,
     316.62,
     73.31
-   ]
+   ],
+   "buy": "cf12"
   },
   {
    "name": "main_spar_L",
@@ -1459,7 +1506,8 @@
     71.69,
     -316.62,
     73.31
-   ]
+   ],
+   "buy": "cf12"
   },
   {
    "name": "spar_joiner",
@@ -1486,7 +1534,8 @@
     71.66,
     -88.75,
     66.81
-   ]
+   ],
+   "buy": "rod10"
   },
   {
    "name": "wing_pin_R",
@@ -1513,7 +1562,8 @@
     158.71,
     152.12,
     69.13
-   ]
+   ],
+   "buy": "rod4"
   },
   {
    "name": "wing_pin_L",
@@ -1540,7 +1590,8 @@
     158.71,
     -152.12,
     69.13
-   ]
+   ],
+   "buy": "rod4"
   },
   {
    "name": "boom_R",
@@ -1567,7 +1618,8 @@
     88.15,
     299.96,
     38.5
-   ]
+   ],
+   "buy": "cf16"
   },
   {
    "name": "leg_1_-223",
@@ -1594,7 +1646,8 @@
     -223.85,
     303.49,
     -82.0
-   ]
+   ],
+   "buy": "rod6"
   },
   {
    "name": "leg_1_400",
@@ -1621,7 +1674,8 @@
     400.15,
     303.49,
     -82.0
-   ]
+   ],
+   "buy": "rod6"
   },
   {
    "name": "boom_L",
@@ -1648,7 +1702,8 @@
     88.15,
     -300.04,
     38.5
-   ]
+   ],
+   "buy": "cf16"
   },
   {
    "name": "leg_-1_-223",
@@ -1675,7 +1730,8 @@
     -223.85,
     -303.49,
     -82.0
-   ]
+   ],
+   "buy": "rod6"
   },
   {
    "name": "leg_-1_400",
@@ -1702,7 +1758,8 @@
     400.15,
     -303.49,
     -82.0
-   ]
+   ],
+   "buy": "rod6"
   },
   {
    "name": "tailboom",
@@ -1729,7 +1786,8 @@
     459.02,
     -0.04,
     5.5
-   ]
+   ],
+   "buy": "cf10"
   },
   {
    "name": "stab_spar",
@@ -1756,7 +1814,8 @@
     582.31,
     0.0,
     13.5
-   ]
+   ],
+   "buy": "rod4"
   },
   {
    "name": "battery_3s_4000",
@@ -1783,7 +1842,8 @@
     -123.0,
     0.0,
     14.5
-   ]
+   ],
+   "buy": "battery"
   },
   {
    "name": "flight_controller",
@@ -1810,7 +1870,8 @@
     30.0,
     0.0,
     -36.65
-   ]
+   ],
+   "buy": "fc"
   },
   {
    "name": "power_module_pdb",
@@ -1837,7 +1898,8 @@
     -4.5,
     0.0,
     -41.2
-   ]
+   ],
+   "buy": "pdb"
   },
   {
    "name": "receiver",
@@ -1864,7 +1926,8 @@
     64.04,
     52.0,
     -40.7
-   ]
+   ],
+   "buy": "radio"
   },
   {
    "name": "telemetry_radio",
@@ -1891,7 +1954,8 @@
     64.04,
     -64.5,
     -40.05
-   ]
+   ],
+   "buy": "telem"
   },
   {
    "name": "esc_lift_FR",
@@ -1918,7 +1982,8 @@
     -99.85,
     300.0,
     46.7
-   ]
+   ],
+   "buy": "esc"
   },
   {
    "name": "esc_lift_RR",
@@ -1945,7 +2010,8 @@
     276.15,
     300.0,
     46.7
-   ]
+   ],
+   "buy": "esc"
   },
   {
    "name": "esc_lift_FL",
@@ -1972,7 +2038,8 @@
     -99.85,
     -300.0,
     46.7
-   ]
+   ],
+   "buy": "esc"
   },
   {
    "name": "esc_lift_RL",
@@ -1999,7 +2066,8 @@
     276.15,
     -300.0,
     46.7
-   ]
+   ],
+   "buy": "esc"
   },
   {
    "name": "esc_pusher",
@@ -2026,7 +2094,8 @@
     102.5,
     0.0,
     -37.3
-   ]
+   ],
+   "buy": "esc"
   },
   {
    "name": "wing_conn_R_socket",
@@ -2053,7 +2122,8 @@
     103.0,
     5.5,
     74.0
-   ]
+   ],
+   "buy": "wingconn"
   },
   {
    "name": "wing_conn_R_plug",
@@ -2080,7 +2150,8 @@
     103.0,
     11.75,
     74.0
-   ]
+   ],
+   "buy": "wingconn"
   },
   {
    "name": "wing_conn_L_socket",
@@ -2107,7 +2178,8 @@
     103.0,
     -5.5,
     74.0
-   ]
+   ],
+   "buy": "wingconn"
   },
   {
    "name": "wing_conn_L_plug",
@@ -2134,7 +2206,8 @@
     103.0,
     -11.75,
     74.0
-   ]
+   ],
+   "buy": "wingconn"
   },
   {
    "name": "gps_compass",
@@ -2161,7 +2234,8 @@
     -95.0,
     0.0,
     64.25
-   ]
+   ],
+   "buy": "gps"
   },
   {
    "name": "camera_module",
@@ -2188,7 +2262,8 @@
     -167.0,
     0.0,
     -29.05
-   ]
+   ],
+   "buy": "cam"
   },
   {
    "name": "companion_pi_zero2w",
@@ -2215,7 +2290,8 @@
     -97.5,
     0.0,
     -39.75
-   ]
+   ],
+   "buy": "pi"
   },
   {
    "name": "tof_vl53l1x",
@@ -2242,7 +2318,8 @@
     -143.5,
     0.0,
     -44.4
-   ]
+   ],
+   "buy": "tof"
   },
   {
    "name": "airspeed_ms4525",
@@ -2269,7 +2346,8 @@
     -203.5,
     -0.04,
     -19.5
-   ]
+   ],
+   "buy": "airspeed"
   },
   {
    "name": "motor_lift_FR",
@@ -2296,7 +2374,8 @@
     -222.58,
     301.32,
     92.12
-   ]
+   ],
+   "buy": "motor"
   },
   {
    "name": "prop_FR",
@@ -2323,7 +2402,8 @@
     -221.43,
     302.52,
     88.96
-   ]
+   ],
+   "buy": "props"
   },
   {
    "name": "motor_lift_RL",
@@ -2350,7 +2430,8 @@
     398.88,
     -301.32,
     92.12
-   ]
+   ],
+   "buy": "motor"
   },
   {
    "name": "prop_RL",
@@ -2377,7 +2458,8 @@
     397.73,
     -302.52,
     88.96
-   ]
+   ],
+   "buy": "props"
   },
   {
    "name": "motor_lift_FL",
@@ -2404,7 +2486,8 @@
     -222.58,
     -301.32,
     92.12
-   ]
+   ],
+   "buy": "motor"
   },
   {
    "name": "prop_FL",
@@ -2431,7 +2514,8 @@
     -221.43,
     -302.52,
     88.96
-   ]
+   ],
+   "buy": "props"
   },
   {
    "name": "motor_lift_RR",
@@ -2458,7 +2542,8 @@
     398.88,
     301.32,
     92.12
-   ]
+   ],
+   "buy": "motor"
   },
   {
    "name": "prop_RR",
@@ -2485,7 +2570,8 @@
     397.73,
     302.52,
     88.96
-   ]
+   ],
+   "buy": "props"
   },
   {
    "name": "motor_pusher",
@@ -2512,7 +2598,8 @@
     721.14,
     -0.04,
     14.25
-   ]
+   ],
+   "buy": "motor"
   },
   {
    "name": "prop_pusher",
@@ -2539,7 +2626,8 @@
     735.64,
     0.0,
     127.5
-   ]
+   ],
+   "buy": "props"
   },
   {
    "name": "servo_aileron_R",
@@ -2566,7 +2654,8 @@
     103.06,
     342.0,
     77.33
-   ]
+   ],
+   "buy": "servo"
   },
   {
    "name": "servo_aileron_L",
@@ -2593,7 +2682,8 @@
     103.06,
     -342.0,
     77.33
-   ]
+   ],
+   "buy": "servo"
   },
   {
    "name": "servo_elevator",
@@ -2620,7 +2710,8 @@
     144.6,
     -14.7,
     2.6
-   ]
+   ],
+   "buy": "servo"
   },
   {
    "name": "pwr_pos_battery",
@@ -4122,5 +4213,290 @@
     0
    ]
   }
+ },
+ "shopping": {
+  "checked": "2026-12-09",
+  "items": [
+   {
+    "id": "motor",
+    "section": "Motors and props",
+    "name": "A2212 6T 2200KV brushless motor",
+    "qty": "5",
+    "use": "4 lift motors + 1 pusher",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/a2212-10t-13t-2200kv-brushless-motor-with-soldered-connector/",
+    "note": ""
+   },
+   {
+    "id": "esc",
+    "section": "Motors and props",
+    "name": "SimonK 30A ESC with connectors",
+    "qty": "5",
+    "use": "One per motor",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/30a-bldc-esc-electronic-speed-controller/",
+    "note": ""
+   },
+   {
+    "id": "props",
+    "section": "Motors and props",
+    "name": "1045 (10 x 4.5) propellers, 1 CW + 1 CCW pair",
+    "qty": "3 pairs",
+    "use": "4 lift props (2 CW, 2 CCW) + pusher, one spare",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/orange-hd-propellers-104510x4-5-abs-1cw1ccw-1pair-orange/",
+    "note": "Out of stock when checked; the Holybro 1045 2-pair set is the alternative."
+   },
+   {
+    "id": "props_alt",
+    "section": "Motors and props",
+    "name": "Holybro 1045 propellers, 2 pairs CW + CCW (alternative)",
+    "qty": "2 sets",
+    "use": "Same use as the pairs above",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/holybro-1045-propeller-2-pair-cwccw-black/",
+    "note": "Buy this or the pairs above, not both."
+   },
+   {
+    "id": "servo",
+    "section": "Motors and props",
+    "name": "TowerPro MG90S metal-gear digital servo, 180 deg",
+    "qty": "3",
+    "use": "2 ailerons + elevator",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/towardpro-mg90s-mini-digital-servo-2-2kg-0-08sec-13g/",
+    "note": "Take the 180 deg version, not the 360 deg continuous one."
+   },
+   {
+    "id": "battery",
+    "section": "Electronics",
+    "name": "3S 11.1 V 4200 mAh 35C LiPo (Pro-Range)",
+    "qty": "1",
+    "use": "Flight battery",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/pro-range-4200mah-3s-35c-11-1-v-lithium-polymer-battery-pack-lipo/",
+    "note": "The model uses a 3S 4000 mAh, 138 x 46 x 30 mm, 320 g pack. Check this pack's size and weight against the nose shelf before buying."
+   },
+   {
+    "id": "fc",
+    "section": "Electronics",
+    "name": "Darkmatter Brahma F4 MK-III flight controller",
+    "qty": "1",
+    "use": "Runs ArduPilot QuadPlane",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/darkmatters-brahma-f4-mk-ii-stm32f405-flight-controller-made-in-india/",
+    "note": ""
+   },
+   {
+    "id": "pdb",
+    "section": "Electronics",
+    "name": "PDB-XT60 power board with 5 V and 12 V BEC",
+    "qty": "1",
+    "use": "Splits battery power to the ESCs, powers the electronics",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/pdb-xt60-w-bec-5v-12v/",
+    "note": ""
+   },
+   {
+    "id": "xt60",
+    "section": "Electronics",
+    "name": "Amass XT60 connector pair",
+    "qty": "2",
+    "use": "Battery lead and spare",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/amass-xt60-gold-plated-bullet-battery-connector-pair-xt60-fgy-and-xt60-mgy/",
+    "note": ""
+   },
+   {
+    "id": "radio",
+    "section": "Electronics",
+    "name": "FlySky FS-i6X transmitter + FS-iA10B receiver",
+    "qty": "1",
+    "use": "Safety-pilot radio for test flights",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/flysky-fs-i6x-2-4ghz-10ch-afhds-2a-rc-transmitter-with-fs-ia10b-2-4ghz-10ch-receiver/",
+    "note": "Suggested set. The iA10B is bigger than the 30 x 20 mm receiver in the model; any receiver with SBUS or iBUS out works."
+   },
+   {
+    "id": "telem",
+    "section": "Electronics",
+    "name": "Holybro SiK telemetry radio V3, 100 mW, 433 MHz (pair)",
+    "qty": "1",
+    "use": "Link to the ground-station laptop",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/holybro-sik-telemetry-radio-v3-100-mw-433-mhz/",
+    "note": ""
+   },
+   {
+    "id": "wingconn",
+    "section": "Electronics",
+    "name": "8-pin MPM connector",
+    "qty": "2",
+    "use": "Wing-root plug and socket, one per wing half",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/mpm-connecter-for-8-pin/",
+    "note": "Check the size against the 8-pin MPX-style window in pod_mid before buying several."
+   },
+   {
+    "id": "gps",
+    "section": "Sensors and camera",
+    "name": "Holybro Micro M10 GPS with compass, with case",
+    "qty": "1",
+    "use": "Position and heading, on the hatch",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/holybro-micro-m10-gps-with-case/",
+    "note": ""
+   },
+   {
+    "id": "airspeed",
+    "section": "Sensors and camera",
+    "name": "MS4525DO airspeed sensor + pitot tube set",
+    "qty": "1",
+    "use": "Airspeed for the fixed-wing phase",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/air-speed-sensor-and-pitot-tube-set-pixhawk/",
+    "note": ""
+   },
+   {
+    "id": "tof",
+    "section": "Sensors and camera",
+    "name": "Waveshare VL53L1X ToF distance sensor (4 m)",
+    "qty": "1",
+    "use": "Height above canopy / ground, looking down",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/waveshare-vl53l1x-tof-distance-ranging-sensor-ranging-up-to-4m/",
+    "note": ""
+   },
+   {
+    "id": "pi",
+    "section": "Sensors and camera",
+    "name": "Raspberry Pi Zero 2 W with header",
+    "qty": "1",
+    "use": "Companion computer: records the camera",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/raspberry-pi-zero-2-w-with-header/",
+    "note": ""
+   },
+   {
+    "id": "cam",
+    "section": "Sensors and camera",
+    "name": "Raspberry Pi Camera Module 3",
+    "qty": "1",
+    "use": "Downward camera for the detection footage",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/raspberry-pi-camera-module-3/",
+    "note": ""
+   },
+   {
+    "id": "camcable",
+    "section": "Sensors and camera",
+    "name": "Official Raspberry Pi Zero camera cable",
+    "qty": "1",
+    "use": "The Pi Zero needs this narrower cable for the camera",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/raspberry-pi-zero-v1-3-camera-cable/",
+    "note": ""
+   },
+   {
+    "id": "cf16",
+    "section": "Carbon tubes and rods",
+    "name": "Carbon tube 16 x 14 mm, 1000 mm (3K roll-wrapped)",
+    "qty": "2",
+    "use": "VTOL booms, 674 mm each",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/3k-roll-wrapped-carbon-fibre-tube-hollow-16mmod-14mmid-1000mml/",
+    "note": ""
+   },
+   {
+    "id": "cf12",
+    "section": "Carbon tubes and rods",
+    "name": "Carbon tube 12 x 10 mm, 1000 mm (3K roll-wrapped)",
+    "qty": "2",
+    "use": "Main wing spars, 617 mm each",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/3k-roll-wrapped-carbon-fibre-tube-hollow-12mmod10mmid1000mml/",
+    "note": ""
+   },
+   {
+    "id": "cf10",
+    "section": "Carbon tubes and rods",
+    "name": "Carbon tube 10 x 8 mm, 1000 mm (3K roll-wrapped)",
+    "qty": "1",
+    "use": "Tail boom, 474 mm",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/3k-roll-wrapped-carbon-fibre-tube-hollow-10mmod-8mmid-1000mml/",
+    "note": ""
+   },
+   {
+    "id": "rod10",
+    "section": "Carbon tubes and rods",
+    "name": "Solid carbon rod 10 mm, at least 180 mm",
+    "qty": "1",
+    "use": "Spar joiner through the pod",
+    "store": "Robu.in search",
+    "url": "https://robu.in/?s=carbon+fiber+rod&post_type=product",
+    "note": "Robu.in had no 10 mm solid rod when checked. It must slide inside the 12 x 10 mm spar tube, so buy it from another seller."
+   },
+   {
+    "id": "rod6",
+    "section": "Carbon tubes and rods",
+    "name": "Solid carbon rod 6 mm, 1000 mm (pack of 2)",
+    "qty": "1",
+    "use": "4 landing legs, 230 mm each",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/pultruded-carbon-fiber-rod-solid-6mm-1000mm-pack-of-2/",
+    "note": ""
+   },
+   {
+    "id": "rod4",
+    "section": "Carbon tubes and rods",
+    "name": "Solid carbon rod 4 mm, 1000 mm (pack of 2)",
+    "qty": "1",
+    "use": "Wing pins (2 x 300 mm) and stab spar",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/pultruded-carbon-fiber-rod-solid-4mm-1000mm-pack-of-2/",
+    "note": ""
+   },
+   {
+    "id": "rod15",
+    "section": "Carbon tubes and rods",
+    "name": "Solid carbon rod 1.5 mm, 1000 mm (pack of 2)",
+    "qty": "1",
+    "use": "Elevator pushrod",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/pultruded-carbon-fibre-rod-solid-1-5mm-1000mm/",
+    "note": ""
+   },
+   {
+    "id": "lwpla",
+    "section": "Filament",
+    "name": "Polymaker PolyLite LW-PLA, 1.75 mm",
+    "qty": "1 kg",
+    "use": "Wing skins, pod nose and tail, hatch, tail surfaces (about 450 g)",
+    "store": "Polymaker",
+    "url": "https://shop.polymaker.com/products/polylite-lw-pla",
+    "note": "Robu.in lists eSUN PLA-LW but its product page showed a different item when checked; Polymaker's own store ships it."
+   },
+   {
+    "id": "pla",
+    "section": "Filament",
+    "name": "Pro-Range Hyper PLA+ 1.75 mm, 1 kg",
+    "qty": "1 kg",
+    "use": "Pod centre section (about 120 g)",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/pro-range-hyper-pla-filament-175-mm-1kg-spool-white/",
+    "note": ""
+   },
+   {
+    "id": "petg",
+    "section": "Filament",
+    "name": "Pro-Range Hyper PETG 1.75 mm, 1 kg",
+    "qty": "1 kg",
+    "use": "Nodes, motor sleeves, latches, feet (about 120 g)",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/pro-range-hyper-petg-filament-175-mm-1kg-spool-white/",
+    "note": ""
+   }
+  ]
  }
 }

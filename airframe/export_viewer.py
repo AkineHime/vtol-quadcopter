@@ -33,6 +33,7 @@ sys.path.insert(0, str(HERE))
 
 import build_airframe as BA  # noqa: E402
 import params as P  # noqa: E402
+import shopping  # noqa: E402
 
 TOL, ANG_TOL = 0.3, 0.3          # tessellation: linear (mm) / angular (rad)
 SPREAD_MM = 25.0                  # per-part spread from its group centroid at 100% explode
@@ -623,6 +624,7 @@ def main(argv=None) -> None:
     used = {p["group"] for p in parts}
     doc = {"meta": meta, "groups": [g for g in groups if g["id"] in used],
            "parts": parts, "animations": anims}
+    shopping.attach(doc)                  # shopping list + per-part "buy" keys
     (out / "parts.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False), encoding="utf-8")
 
     # ---- GLB: one node per part, named exactly the part name
