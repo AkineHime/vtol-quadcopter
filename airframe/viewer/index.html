@@ -165,6 +165,12 @@ button, input { font: inherit; color: inherit; }
 #card dt { color: var(--muted); }
 #card dd { margin: 0; }
 #card p { font-size: var(--fs-small); margin: 12px 0 0; color: #3b3a55; }
+#card .others { margin-top: 14px; }
+#card .others > span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; background: var(--panel-2); border-radius: 12px; padding: 3px; }
+.seg button { border: 0; background: none; border-radius: 9px; padding: 7px 2px; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--ink); }
+.seg button:hover { background: var(--accent-soft); }
+.seg button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
 #card .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 #card .acts .btn { flex: 1; text-align: center; }
 #card-close { flex: none; }
@@ -309,7 +315,7 @@ button, input { font: inherit; color: inherit; }
         <button class="sw" id="t-labels" aria-pressed="true">Labels</button>
       </div>
       <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="t-reset">Reset view</button></div>
-      <p class="keys">Keys: E explode, H hatch, L labels, X x-ray, Esc close or deselect</p>
+      <p class="keys">Keys: E explode, H hatch, L labels, X x-ray, O rest of aircraft (selected part), Esc close or deselect</p>
     </section>
     <section class="sec">
       <h2>Layers</h2>
@@ -339,8 +345,16 @@ button, input { font: inherit; color: inherit; }
       <dt>How it attaches</dt><dd id="c-joints"></dd>
     </dl>
     <p id="c-desc"></p>
+    <div class="others" role="group" aria-labelledby="others-lbl">
+      <span id="others-lbl">Rest of the aircraft</span>
+      <div class="seg" id="c-others">
+        <button type="button" data-mode="solid" aria-pressed="false" title="Show the rest of the aircraft normally">Solid</button>
+        <button type="button" data-mode="ghost" aria-pressed="true" title="Make the rest see-through">See-through</button>
+        <button type="button" data-mode="skeleton" aria-pressed="false" title="Show the rest as a wireframe">Skeleton</button>
+        <button type="button" data-mode="hidden" aria-pressed="false" title="Hide everything else">Hidden</button>
+      </div>
+    </div>
     <div class="acts">
-      <button class="btn" id="c-isolate" aria-pressed="false">Isolate</button>
       <button class="btn" id="c-focus">Focus</button>
       <a class="btn" id="c-buy" target="_blank" rel="noopener" hidden>Buy</a>
     </div>
@@ -397,6 +411,7 @@ const LOOKS = {               // material name -> look
 };
 const SYSTEM_LAYER_NAMES = { electronics: 'Electronics', wiring: 'Wiring', propellers: 'Propellers', motors: 'Motors' };
 const ACCENT = new THREE.Color('#5b50e8');
+const SKELETON = new THREE.Color('#4a4870');
 const LABEL_GAP = [60, 80];  // px beyond the projected silhouette (min, max)
 const FIT = { narrow: [0.9, 0.85], wide: [0.7, 0.75] };   // reset-view fit: fraction of free width, height
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -423,7 +438,7 @@ const fmtMass = (g) => g == null ? '' : (g >= 1000 ? `${(g / 1000).toFixed(2)} k
 // ---------------------------------------------------------------- state
 const state = {
   explode: 0, explodeT: 0, hatch: 0, hatchT: 0, wing_L: 0, wing_LT: 0, wing_R: 0, wing_RT: 0,
-  xray: false, labels: true, selected: null, hovered: null, isolate: false,
+  xray: false, labels: true, selected: null, hovered: null, others: 'ghost',
   layers: {},               // layer key -> visible
 };
 try { if (localStorage.getItem('qpv-labels') === '0') state.labels = false; } catch (e) { /* storage blocked */ }
@@ -605,7 +620,7 @@ function partVisible(p) {
   const d = p.def;
   const layerKey = d.layer === 'systems' ? `sys:${d.group}` : d.layer;
   if (state.layers[layerKey] === false) return false;
-  if (state.isolate && state.selected && d.name !== state.selected) return false;
+  if (state.others === 'hidden' && state.selected && d.name !== state.selected) return false;
   return true;
 }
 function isXray(p) { return state.xray && (p.def.kind === 'skin' || p.def.kind === 'shell') && p.def.name !== state.selected; }
@@ -615,15 +630,20 @@ function applyLook() {
     p.mesh.visible = partVisible(p);
     let opacity = look.opacity ?? 1;
     if (isXray(p)) opacity = Math.min(opacity, 0.25);
-    const dimmed = state.selected && def.name !== state.selected;
-    if (dimmed) opacity = Math.min(opacity, 0.35);
+    const other = state.selected && def.name !== state.selected;
+    const dimmed = other && state.others !== 'solid';
+    const skeleton = other && state.others === 'skeleton';
+    if (other && state.others === 'ghost') opacity = Math.min(opacity, 0.16);
+    if (skeleton) opacity = Math.min(opacity, 0.5);
     if (def.name === state.selected) opacity = 1;
+    mat.wireframe = skeleton;
     mat.opacity = opacity;
     mat.transparent = opacity < 1;
     mat.depthWrite = opacity >= 1 || (look.opacity != null && !dimmed && !isXray(p));
     // selection: yellow tint (albedo pulled towards the accent + a little emissive glow)
     const tint = def.name === state.selected ? 0.55 : def.name === state.hovered ? 0.25 : 0;
     mat.color.copy(p.baseColor).lerp(ACCENT, tint);
+    if (skeleton) mat.color.lerp(SKELETON, 0.6);
     mat.emissive.copy(ACCENT);
     mat.emissiveIntensity = tint * 0.35;
     mat.needsUpdate = true;
@@ -1059,9 +1079,8 @@ function select(name) {
 }
 function deselect() {
   if (!state.selected) return;
-  state.selected = null; state.isolate = false;
+  state.selected = null;
   $('card').hidden = true;
-  $('c-isolate').setAttribute('aria-pressed', 'false'); $('c-isolate').textContent = 'Isolate';
   applyLook(); markListRow(); updateViewOffset();
 }
 function showCard() {
@@ -1080,19 +1099,23 @@ function showCard() {
   cb.hidden = !it;
   if (it) { cb.href = it.url; cb.textContent = `Buy · ${it.store} ↗`; cb.title = `${it.name} (${it.qty} for the build)`; }
   requestAnimationFrame(markShopRow);
-  $('c-isolate').setAttribute('aria-pressed', String(state.isolate));
-  $('c-isolate').textContent = state.isolate ? 'Show all' : 'Isolate';
+  markOthers();
   $('card').hidden = false;
   if (innerWidth < 720) setSheet(false);
   updateViewOffset();
 }
 $('card-close').addEventListener('click', deselect);
-$('c-isolate').addEventListener('click', () => {
-  state.isolate = !state.isolate;
-  $('c-isolate').setAttribute('aria-pressed', String(state.isolate));
-  $('c-isolate').textContent = state.isolate ? 'Show all' : 'Isolate';
-  applyLook();
-});
+function markOthers() {
+  for (const b of $('c-others').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.mode === state.others));
+}
+const OTHER_MODES = ['solid', 'ghost', 'skeleton', 'hidden'];
+function setOthers(mode) {
+  state.others = mode; markOthers(); applyLook();
+  try { localStorage.setItem('qpv-others', mode); } catch (e) { /* storage blocked */ }
+}
+try { const m = localStorage.getItem('qpv-others'); if (OTHER_MODES.includes(m)) state.others = m; } catch (e) { /* storage blocked */ }
+markOthers();
+for (const b of $('c-others').querySelectorAll('button')) b.addEventListener('click', () => setOthers(b.dataset.mode));
 $('c-focus').addEventListener('click', () => state.selected && focusPart(state.selected));
 
 // ---------------------------------------------------------------- panel UI
@@ -1348,6 +1371,7 @@ addEventListener('keydown', (e) => {
   else if (k === 'h') toggleHatch();
   else if (k === 'l') toggleLabels();
   else if (k === 'x') toggleXray();
+  else if (k === 'o' && state.selected) setOthers(OTHER_MODES[(OTHER_MODES.indexOf(state.others) + 1) % OTHER_MODES.length]);
   else if (k === 'escape') { if (!$('shop').hidden) { setShop(false); return; } deselect(); if ($('panel').classList.contains('open')) setSheet(false); }
 });
 
