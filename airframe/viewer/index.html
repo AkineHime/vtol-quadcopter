@@ -211,7 +211,45 @@ button, input { font: inherit; color: inherit; }
 .callout.active .m { color: #dcd9ff; }
 .callout.off { opacity: 0; pointer-events: none; }
 
+/* flight replay panel */
+#fly { position: fixed; left: 446px; right: 372px; bottom: 40px; z-index: 4; background: var(--card); border-radius: var(--r);
+  box-shadow: var(--lift); padding: 12px 16px 14px; display: grid; grid-template-columns: 132px 1fr; gap: 6px 16px; }
+#fly[hidden] { display: none; }
+#fly .head { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; }
+#fly .head h2 { font-size: var(--fs-h); font-weight: 700; margin: 0; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#fly .head .ph { color: var(--accent); }
+#fly .ctl { display: flex; gap: 6px; align-items: center; }
+#fly .ctl button, #fly .ctl select { border: 0; background: var(--panel-2); border-radius: 10px; padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+#fly .ctl button:hover { background: var(--accent-soft); }
+#fly-play { min-width: 64px; }
+#fly-time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+#fly-scrub { grid-column: 1 / -1; width: 100%; margin: 2px 0 0; accent-color: var(--accent); }
+#fly-ticks { grid-column: 1 / -1; position: relative; height: 6px; margin-top: -6px; }
+#fly-ticks i { position: absolute; top: 0; width: 2px; height: 6px; border-radius: 1px; background: #ff9933; }
+#fly-map { width: 132px; height: 132px; border-radius: 12px; background: #eef4e9; grid-row: span 2; }
+.fgrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px 12px; }
+.fgrid div { min-width: 0; }
+.fgrid b { display: block; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.fgrid span { font-size: 11px; color: var(--muted); }
+.fbars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) 1.4fr; gap: 10px; align-items: end; }
+.fbar span { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; gap: 4px; }
+.fbar em { font-style: normal; font-variant-numeric: tabular-nums; }
+.fbar .t { height: 8px; border-radius: 4px; background: var(--panel-2); overflow: hidden; margin-top: 3px; }
+.fbar .t i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 4px; }
+.fbar.push .t i { background: #ff9933; }
+#fly-work { font-size: 12px; display: flex; flex-direction: column; gap: 3px; }
+#fly-work button { border: 0; background: var(--accent); color: var(--accent-ink); border-radius: 9px; padding: 5px 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
+#fly .src { grid-column: 1 / -1; font-size: 11px; color: var(--muted); margin: 2px 0 0; }
+/* idle tour caption */
+#tour { position: fixed; left: 50%; bottom: 52px; transform: translateX(-50%); z-index: 5; background: var(--navy); color: #fff;
+  padding: 10px 16px; border-radius: 14px; font-size: var(--fs-small); max-width: min(560px, 80vw); box-shadow: 0 8px 24px rgba(30, 27, 59, .3); }
+#tour b { color: #ffb366; font-weight: 700; margin-right: 6px; }
+#tour[hidden] { display: none; }
 @media (max-width: 1180px) {
+  #fly { right: 40px; }
+  #fly .fgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #fly .fbars { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #fly-work { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
   #side .stat { display: none; }
 }
 /* small screens: presets as chips, panel and card as bottom sheets */
@@ -250,6 +288,17 @@ button, input { font: inherit; color: inherit; }
     position: fixed; top: 20vh; left: 0; right: 0; bottom: 0; overflow-y: auto; z-index: 6;
     border-radius: 22px 22px 0 0; box-shadow: 0 -6px 24px rgba(40, 30, 120, .18);
   }
+  #fly { left: 0; right: 0; bottom: 0; border-radius: 22px 22px 0 0; grid-template-columns: 96px 1fr; padding: 12px 12px 14px; box-shadow: 0 -6px 24px rgba(40, 30, 120, .18); z-index: 5; }
+  #fly .head h2 { font-size: 14px; }
+  #fly-time { display: none; }
+  #fly-map { width: 96px; height: 96px; }
+  .fgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fgrid b { font-size: 15px; }
+  .fbars { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #fly-work { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
+  #fly .src { display: none; }
+  .fbar em { display: none; }
+  #tour { bottom: 70px; }
   .callout { font-size: 11px; padding: 4px 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -294,7 +343,40 @@ button, input { font: inherit; color: inherit; }
   <button class="rb" data-preset="inside" aria-pressed="false"><i><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></i>Inside</button>
   <button class="rb" data-preset="wings" aria-pressed="false"><i><svg viewBox="0 0 24 24"><path d="M10 12H2M22 12h-8M10 9v6M14 9v6M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg></i>Wings off</button>
   <button class="rb" data-preset="wiring" aria-pressed="false"><i><svg viewBox="0 0 24 24"><path d="M4 18c4 0 4-12 8-12s4 12 8 12"/><circle cx="4" cy="18" r="1.6"/><circle cx="20" cy="18" r="1.6"/></svg></i>Systems</button>
+  <button class="rb" data-preset="fly" aria-pressed="false"><i><svg viewBox="0 0 24 24"><path d="M2 13h20M8 13l-2 5M16 13l2 5M12 8v5"/><path d="M3 9h4M17 9h4"/></svg></i>Fly</button>
 </nav>
+<div id="tour" role="status" aria-live="polite" hidden></div>
+<section id="fly" hidden aria-label="Flight replay">
+  <div class="head">
+    <h2>Flight replay · <span class="ph" id="fly-phase">–</span></h2>
+    <div class="ctl">
+      <button type="button" id="fly-play">Pause</button>
+      <select id="fly-rate" aria-label="Replay speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="16">16×</option></select>
+      <span id="fly-time">0:00 / 0:00</span>
+      <button type="button" id="fly-close">Close</button>
+    </div>
+  </div>
+  <input type="range" id="fly-scrub" min="0" max="1000" value="0" aria-label="Replay position">
+  <div id="fly-ticks" aria-hidden="true"></div>
+  <canvas id="fly-map" width="264" height="264" aria-label="Map of the 1 ha plantation with the flight track"></canvas>
+  <div class="fgrid">
+    <div><b id="f-alt">–</b><span>Height, m</span></div>
+    <div><b id="f-spd">–</b><span>Speed, m/s</span></div>
+    <div><b id="f-hdg">–</b><span>Heading</span></div>
+    <div><b id="f-roll">–</b><span>Roll</span></div>
+    <div><b id="f-pitch">–</b><span>Pitch</span></div>
+    <div><b id="f-wh">–</b><span>Energy used</span></div>
+  </div>
+  <div class="fbars">
+    <div class="fbar"><span>FL<em id="fl-2"></em></span><div class="t"><i id="fb-2"></i></div></div>
+    <div class="fbar"><span>FR<em id="fl-0"></em></span><div class="t"><i id="fb-0"></i></div></div>
+    <div class="fbar"><span>RL<em id="fl-1"></em></span><div class="t"><i id="fb-1"></i></div></div>
+    <div class="fbar"><span>RR<em id="fl-3"></em></span><div class="t"><i id="fb-3"></i></div></div>
+    <div class="fbar push"><span>Pusher<em id="fl-p"></em></span><div class="t"><i id="fb-p"></i></div></div>
+    <div id="fly-work"><span id="fly-work-t">Working now: –</span><button type="button" id="fly-show">Show it</button></div>
+  </div>
+  <p class="src" id="fly-src"></p>
+</section>
 
 <aside id="panel" aria-label="Viewer controls">
   <button id="sheet-handle" aria-expanded="false" aria-controls="panel-body">Controls and parts</button>
@@ -315,7 +397,7 @@ button, input { font: inherit; color: inherit; }
         <button class="sw" id="t-labels" aria-pressed="true">Labels</button>
       </div>
       <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="t-reset">Reset view</button></div>
-      <p class="keys">Keys: E explode, H hatch, L labels, X x-ray, O rest of aircraft (selected part), Esc close or deselect</p>
+      <p class="keys">Keys: E explode, H hatch, L labels, X x-ray, O rest of aircraft (selected part), Space play/pause replay, Esc close or deselect</p>
     </section>
     <section class="sec">
       <h2>Layers</h2>
@@ -394,20 +476,21 @@ button, input { font: inherit; color: inherit; }
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // ---------------------------------------------------------------- constants
 const LOOKS = {               // material name -> look
-  'LW-PLA': { color: '#f7f7fd', roughness: 0.85, metalness: 0 },
-  'PLA':    { color: '#a9a4f6', roughness: 0.6, metalness: 0 },
-  'PETG':   { color: '#f4a259', roughness: 0.55, metalness: 0 },
-  'CF':     { color: '#2b2940', roughness: 0.4, metalness: 0.2 },
+  'LW-PLA': { color: '#f6f5f0', roughness: 0.93, metalness: 0 },     // foamed: very matte
+  'PLA':    { color: '#138808', roughness: 0.55, metalness: 0 },     // satin
+  'PETG':   { color: '#ff9933', roughness: 0.32, metalness: 0 },     // glossy
+  'CF':     { color: '#202024', roughness: 0.28, metalness: 0.15 },  // resin-gloss carbon
   pcb:      { color: '#3d9a73', roughness: 0.6, metalness: 0.1 },
   battery:  { color: '#5b50e8', roughness: 0.5, metalness: 0 },
   motor:    { color: '#9a9bb0', roughness: 0.35, metalness: 0.6 },
   power:    { color: '#e5484d', roughness: 0.6, metalness: 0 },
   ground:   { color: '#26243a', roughness: 0.6, metalness: 0 },
   signal:   { color: '#f2b72c', roughness: 0.6, metalness: 0 },
-  prop:     { color: '#b9b6e8', roughness: 0.5, metalness: 0, opacity: 0.5 },
+  prop:     { color: '#ff7a1a', roughness: 0.45, metalness: 0, opacity: 0.85 },   // orange 1045 props on the list
 };
 const SYSTEM_LAYER_NAMES = { electronics: 'Electronics', wiring: 'Wiring', propellers: 'Propellers', motors: 'Motors' };
 const ACCENT = new THREE.Color('#5b50e8');
@@ -417,6 +500,33 @@ const FIT = { narrow: [0.9, 0.85], wide: [0.7, 0.75] };   // reset-view fit: fra
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const $ = (id) => document.getElementById(id);
 
+// Printed parts show their layer lines (0.2 mm layers assumed, 0.4 mm nozzle) along the axis they
+// print in (per-part print notes): wing panels, ailerons, stab and elevator stand on their root
+// face (layers stack spanwise), pod sections stand on one end, fins print root-down. The lines
+// fade out once they are finer than a pixel, so they only show when zoomed in.
+const LAYER_MM = 0.2;
+function printAxis(name) {
+  if (/^(wing_[LR]\d|elevon_|stab_|elevator_|wing_latch_)/.test(name)) return [0, 1, 0];
+  if (/^(pod_|hatch)/.test(name)) return [1, 0, 0];
+  return [0, 0, 1];
+}
+function addLayerLines(mat, axis) {
+  const u = { value: new THREE.Vector4(axis[0], axis[1], axis[2], LAYER_MM) };
+  mat.customProgramCacheKey = () => 'layers';
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uLayer = u;
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vObjPos;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObjPos = position;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vObjPos;\nuniform vec4 uLayer;')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        float lc = dot(vObjPos, uLayer.xyz) / uLayer.w;
+        float lfw = fwidth(lc);
+        float lfade = 1.0 - smoothstep(0.12, 0.4, lfw);
+        diffuseColor.rgb *= 1.0 - 0.09 * lfade * (0.5 + 0.5 * cos(6.2831853 * lc));`);
+  };
+}
 function lookFor(part) {
   const m = (part.material || '').toLowerCase();
   if (LOOKS[part.material]) return LOOKS[part.material];
@@ -444,6 +554,7 @@ const state = {
 try { if (localStorage.getItem('qpv-labels') === '0') state.labels = false; } catch (e) { /* storage blocked */ }
 
 let data = null;            // parts.json
+let flightData = null;      // flight.json (recorded flight for the replay), optional
 const parts = new Map();    // name -> { def, mesh, mat, anchor (Vector3, local mm), look, inHatch, wing }
 const groupsById = new Map();
 
@@ -467,7 +578,26 @@ const fill = new THREE.DirectionalLight(0xffffff, 0.7); fill.position.set(3, 1.5
 const root = new THREE.Group();           // Z-up mm -> Y-up metres
 root.rotation.x = -Math.PI / 2;
 root.scale.setScalar(0.001);
-scene.add(root);
+const rig = new THREE.Group();            // flight replay attitude, about the model centre
+rig.add(root);
+scene.add(rig);
+// soft studio environment for reflections (built here from a gradient room: nothing downloaded)
+{
+  const env = new THREE.Scene();
+  const room = new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), new THREE.MeshBasicMaterial({ side: THREE.BackSide, vertexColors: true }));
+  const pos = room.geometry.attributes.position, col = [];
+  const top = new THREE.Color('#ffffff'), bot = new THREE.Color('#bdb8ee'), c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) { c.copy(bot).lerp(top, THREE.MathUtils.smoothstep(pos.getY(i), -6, 8)); col.push(c.r, c.g, c.b); }
+  room.geometry.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  env.add(room);
+  for (const [x, y, z, w, h] of [[-4, 6, 3, 6, 3], [5, 3, -3, 3, 4]]) {
+    const panel = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 3, 3), side: THREE.DoubleSide }));
+    panel.position.set(x, y, z); panel.lookAt(0, 0, 0); env.add(panel);
+  }
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(env, 0.04).texture;
+  scene.environmentIntensity = 0.55;
+}
 const ground = new THREE.Group();
 scene.add(ground);
 
@@ -528,6 +658,7 @@ async function load() {
       }),
     ]);
     data = json;
+    flightData = await fetch('./flight.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
     const gltf = await new Promise((ok, fail) => new GLTFLoader().parse(glbBuf, './', ok, fail));
     setup(gltf);
     loading.hidden = true;
@@ -555,15 +686,20 @@ function setup(gltf) {
     const name = mesh.userData.name || mesh.name;
     const def = defs.get(name);
     if (!def) continue;
-    const geo = mesh.geometry.clone();
+    let geo = mesh.geometry.clone();
     geo.applyMatrix4(mesh.matrixWorld);           // bake any node transform: parts live in assembly mm
-    if (!geo.attributes.normal) geo.computeVertexNormals();
+    // Smooth shading across facets that meet at under 35 deg (airfoils, pod curves, tubes) while
+    // real edges stay sharp, so curved printed surfaces read smooth instead of faceted.
+    geo.deleteAttribute('normal');
+    geo = toCreasedNormals(geo, THREE.MathUtils.degToRad(35));
     geo.computeBoundingBox(); geo.computeBoundingSphere();
-    const look = lookFor(def);
+    const look0 = lookFor(def);
+    const look = def.colour ? { ...look0, color: def.colour.hex } : look0;
     const mat = new THREE.MeshStandardMaterial({
       color: look.color, roughness: look.roughness, metalness: look.metalness,
       transparent: look.opacity != null, opacity: look.opacity ?? 1, side: THREE.DoubleSide,
     });
+    if (def.layer === 'airframe') addLayerLines(mat, printAxis(name));
     const pm = new THREE.Mesh(geo, mat);
     pm.name = name;
     pm.userData.part = name;
@@ -611,6 +747,7 @@ function setup(gltf) {
   buildPartList();
   buildStats();
   buildShop();
+  setupMotion();
   resetCamera(true);
   applyLook();
 }
@@ -663,7 +800,16 @@ function partPose(p, e, h, wl, wr, pos, quat) {
     _v.copy(state.hatchPivot).applyQuaternion(quat);
     pos.add(state.hatchPivot).sub(_v);         // rotate about the pivot
   }
+  if (p.motion && p.motion.angle) {            // prop spin / control-surface deflection about its own line
+    const m = p.motion;
+    _q2.setFromAxisAngle(m.axis, m.angle);
+    _v.copy(m.origin).applyQuaternion(_q2);   // o - R*o, then through the outer pose
+    _v.subVectors(m.origin, _v).applyQuaternion(quat);
+    pos.add(_v);
+    quat.multiply(_q2);
+  }
 }
+const _q2 = new THREE.Quaternion();
 function step(dt) {
   const k = reduceMotion.matches ? 1 : 1 - Math.exp(-dt * 7);
   let moving = false;
@@ -671,10 +817,18 @@ function step(dt) {
     const t = state[key + 'T'], c = state[key];
     if (Math.abs(t - c) > 1e-4) { state[key] = c + (t - c) * k; moving = true; } else state[key] = t;
   }
+  if (fly.on) {
+    flyStep(dt);
+    for (const r of motion.rotors) {          // blades blur as they speed up
+      if (state.selected) continue;
+      const o = (r.p.look.opacity ?? 1) * (1 - 0.65 * Math.min(1, (r.thr || 0) * 1.6));
+      r.p.mat.opacity = o; r.p.mat.transparent = o < 1; r.p.mat.depthWrite = o >= 1;
+    }
+  }
   for (const p of parts.values()) {
     partPose(p, state.explode, state.hatch, state.wing_L, state.wing_R, p.mesh.position, p.mesh.quaternion);
   }
-  if (moving) needsOcclusion = true;
+  if (moving || fly.on) needsOcclusion = true;
   return moving;
 }
 
@@ -803,6 +957,8 @@ function freeArea() {
     const used = [...side.children].some((c) => c.getClientRects().length > 0);
     r.right = used ? side.getBoundingClientRect().left - 16 : w - 44;
   }
+  const fp = $('fly');
+  if (!fp.hidden) r.bottom = Math.min(r.bottom, fp.getBoundingClientRect().top - 8);
   if (r.bottom - r.top < 80) r.top = Math.max(0, r.bottom - 80);
   return r;
 }
@@ -1147,6 +1303,7 @@ function setLayers(fn) {
   }
 }
 function resetAll() {
+  if (fly.on) stopFly(false);
   setPose(); setLayers(() => true);
   deselect(); applyLook(); resetCamera(false);
   state.userMoved = false;
@@ -1159,6 +1316,7 @@ const PRESETS = {
   inside: () => { setLayers(() => true); setPose({ hatch: 1, xray: true }); applyLook(); },
   wings: () => { setLayers(() => true); setPose({ wings: 1 }); applyLook(); },
   wiring: () => { setLayers((k) => k !== 'carbon'); setPose({ xray: true }); applyLook(); },
+  fly: () => startFly(),
 };
 function markPreset(name) {
   for (const b of document.querySelectorAll('.rb')) b.setAttribute('aria-pressed', String(b.dataset.preset === name));
@@ -1166,6 +1324,7 @@ function markPreset(name) {
 for (const b of document.querySelectorAll('.rb')) {
   b.addEventListener('click', () => {
     if (!parts.size) return;
+    if (b.dataset.preset !== 'fly' && fly.on) stopFly(false);
     PRESETS[b.dataset.preset](); markPreset(b.dataset.preset);
     if (innerWidth < 720) setSheet(false);
   });
@@ -1315,7 +1474,7 @@ function buildPartList() {
       const b = document.createElement('button');
       b.className = 'prow'; b.type = 'button'; b.dataset.part = p.name;
       b.dataset.search = `${p.label} ${p.name} ${p.material} ${g.label}`.toLowerCase();
-      const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = lookFor(p).color;
+      const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = p.colour?.hex || lookFor(p).color;
       const lbl = document.createElement('span'); lbl.className = 'lbl'; lbl.textContent = p.label;
       const ms = document.createElement('span'); ms.className = 'ms'; ms.textContent = fmtMass(p.mass_g);
       b.append(dot, lbl, ms);
@@ -1371,11 +1530,253 @@ addEventListener('keydown', (e) => {
   else if (k === 'h') toggleHatch();
   else if (k === 'l') toggleLabels();
   else if (k === 'x') toggleXray();
+  else if (k === ' ' && fly.on) { e.preventDefault(); setPlaying(!fly.playing); }
   else if (k === 'o' && state.selected) setOthers(OTHER_MODES[(OTHER_MODES.indexOf(state.others) + 1) % OTHER_MODES.length]);
-  else if (k === 'escape') { if (!$('shop').hidden) { setShop(false); return; } deselect(); if ($('panel').classList.contains('open')) setSheet(false); }
+  else if (k === 'escape') { if (!$('shop').hidden) { setShop(false); return; } if (fly.on && !state.selected) { stopFly(true); return; } deselect(); if ($('panel').classList.contains('open')) setSheet(false); }
 });
 
 // ---------------------------------------------------------------- loop
+// ---------------------------------------------------------------- motion: props and control surfaces
+// Spin axes and hinge lines come from the model itself: a prop spins about its thinnest
+// direction through its hub; an aileron or elevator hinges on its leading edge (the most-forward
+// vertex of each 10 mm span slice, a straight line fitted through them).
+const motion = { rotors: [], surfaces: [] };
+const SURF_MAX_DEG = 25;      // full servo command (+-1) = +-25 deg throw
+function vertsOf(name) {
+  const a = parts.get(name).mesh.geometry.attributes.position, out = [];
+  for (let i = 0; i < a.count; i++) out.push([a.getX(i), a.getY(i), a.getZ(i)]);
+  return out;
+}
+function thinAxis(v) {          // eigenvector of the smallest covariance eigenvalue (inverse power iteration)
+  const n = v.length, m = [0, 0, 0];
+  for (const p of v) { m[0] += p[0] / n; m[1] += p[1] / n; m[2] += p[2] / n; }
+  const C = new THREE.Matrix3(); const e = C.elements.fill(0);
+  for (const p of v) {
+    const d = [p[0] - m[0], p[1] - m[1], p[2] - m[2]];
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) e[i * 3 + j] += d[i] * d[j] / n;
+  }
+  const tr = e[0] + e[4] + e[8];
+  for (let i = 0; i < 3; i++) e[i * 3 + i] += tr * 1e-6;
+  const inv = C.clone().invert();
+  const x = new THREE.Vector3(0.3, 0.2, 1);
+  for (let k = 0; k < 60; k++) x.applyMatrix3(inv).normalize();
+  return x;
+}
+function setupMotion() {
+  // ArduPilot quad-X order: M1 FR, M2 RL (CCW), M3 FL, M4 RR (CW)
+  const rot = [['prop_FR', 'lift', 0, 1], ['prop_RL', 'lift', 1, 1], ['prop_FL', 'lift', 2, -1], ['prop_RR', 'lift', 3, -1], ['prop_pusher', 'pusher', 0, 1]];
+  for (const [name, ch, idx, dir] of rot) {
+    if (!parts.has(name)) continue;
+    const p = parts.get(name);
+    const axis = thinAxis(vertsOf(name));
+    if (ch === 'lift' && axis.z < 0) axis.negate();
+    if (ch === 'pusher' && axis.x < 0) axis.negate();
+    p.motion = { axis, origin: p.mesh.geometry.boundingBox.getCenter(new THREE.Vector3()), angle: 0 };
+    motion.rotors.push({ p, ch, idx, dir, thr: 0 });
+  }
+  const hinge = (names) => {
+    const v = names.flatMap(vertsOf);
+    let y0 = Infinity, y1 = -Infinity;
+    for (const q of v) { y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
+    const pts = [];
+    for (let y = y0; y < y1; y += 10) {
+      let best = null;
+      for (const q of v) if (q[1] >= y && q[1] < y + 10 && (!best || q[0] < best[0])) best = q;
+      if (best) pts.push(best);
+    }
+    const fit = (k) => {           // least squares k(y) = a*y + b
+      const n = pts.length; let sy = 0, sk = 0, syy = 0, syk = 0;
+      for (const q of pts) { sy += q[1]; sk += q[k]; syy += q[1] * q[1]; syk += q[1] * q[k]; }
+      const a = (n * syk - sy * sk) / (n * syy - sy * sy || 1); return [a, (sk - a * sy) / n];
+    };
+    const [ax, bx] = fit(0), [az, bz] = fit(2);
+    const ym = pts.reduce((s, q) => s + q[1], 0) / pts.length;
+    return { origin: new THREE.Vector3(ax * ym + bx, ym, az * ym + bz), axis: new THREE.Vector3(ax, 1, az).normalize() };
+  };
+  for (const [side, sgn] of [['L', -1], ['R', 1]]) {
+    const names = [`elevon_${side}1`, `elevon_${side}2`].filter((n) => parts.has(n));
+    if (!names.length) continue;
+    const h = hinge(names);
+    for (const n of names) parts.get(n).motion = { axis: h.axis, origin: h.origin, angle: 0 };
+    // + roll command = roll right: left aileron trailing edge down, right one up
+    motion.surfaces.push({ names, ch: 'ail', gain: -sgn });
+  }
+  const el = ['elevator_centre_L', 'elevator_tip_L', 'elevator_centre_R', 'elevator_tip_R'].filter((n) => parts.has(n));
+  if (el.length) {
+    const h = hinge(el);
+    for (const n of el) parts.get(n).motion = { axis: h.axis, origin: h.origin, angle: 0 };
+    motion.surfaces.push({ names: el, ch: 'elev', gain: 1 });
+  }
+  if (!flightData) document.querySelector('.rb[data-preset="fly"]').hidden = true;
+  if (/[?&]debug/.test(location.search)) {      // pivots, for checking from outside the page
+    const r3 = (v) => v.toArray().map((x) => +x.toFixed(3));
+    document.body.dataset.motion = JSON.stringify({
+      rotors: motion.rotors.map((r) => [r.p.def.name, r3(r.p.motion.axis), r3(r.p.motion.origin)]),
+      surfaces: motion.surfaces.map((m) => [m.names, r3(parts.get(m.names[0]).motion.axis), r3(parts.get(m.names[0]).motion.origin)]),
+    });
+  }
+}
+
+// ---------------------------------------------------------------- flight replay
+const fly = { on: false, playing: true, t: 0, rate: 4, i: 0, dur: 0, work: null };
+const fmtT = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const BASE_Q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
+const BASE_QI = BASE_Q.clone().invert();
+const _qa = new THREE.Quaternion(), _qb = new THREE.Quaternion();
+const AX_X = new THREE.Vector3(1, 0, 0), AX_Y = new THREE.Vector3(0, 1, 0);
+function startFly() {
+  if (!flightData) return;
+  setLayers(() => true); setPose(); deselect(); setShop(false); applyLook();
+  fly.on = true; fly.dur = flightData.t[flightData.t.length - 1];
+  if (fly.t >= fly.dur - 0.5) fly.t = 0;
+  $('fly').hidden = false;
+  if (!$('fly-ticks').childElementCount) buildFlyStatic();
+  setPlaying(true);
+  updateViewOffset(); autoFit();
+}
+function stopFly(reset = true) {
+  fly.on = false;
+  $('fly').hidden = true;
+  rig.quaternion.identity();
+  for (const r of motion.rotors) { r.p.motion.angle = 0; r.thr = 0; }
+  for (const s of motion.surfaces) for (const n of s.names) parts.get(n).motion.angle = 0;
+  markPreset(reset ? 'assembled' : null);
+  updateViewOffset();
+  applyLook();
+}
+function setPlaying(on) { fly.playing = on; $('fly-play').textContent = on ? 'Pause' : 'Play'; }
+function buildFlyStatic() {
+  const F = flightData;
+  $('fly-src').textContent = `Recorded flight: ${F.source}. Speed is from the track (no wind); energy uses the project's power model against the ${F.batt_wh} Wh battery. The sim flew elevons, so the ailerons show the roll share and the elevator the pitch share of those servo commands.`;
+  const ticks = $('fly-ticks'); let last = '';
+  for (const ph of F.phases) {
+    if (ph.phase === last) continue; last = ph.phase;
+    const i = document.createElement('i'); i.style.left = `${100 * ph.t / fly.dur}%`; i.title = `${fmtT(ph.t)} ${ph.phase}`;
+    ticks.appendChild(i);
+  }
+}
+function flyIndex(t) {
+  const T = flightData.t; let lo = 0, hi = T.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (T[m] <= t) lo = m; else hi = m; }
+  return lo;
+}
+function flyStep(dt) {
+  const F = flightData;
+  if (fly.playing) {
+    fly.t += dt * fly.rate;
+    if (fly.t > fly.dur) fly.t = 0;
+  }
+  const i = flyIndex(fly.t), j = Math.min(i + 1, F.t.length - 1);
+  const w = F.t[j] > F.t[i] ? Math.min(1, (fly.t - F.t[i]) / (F.t[j] - F.t[i])) : 0;
+  const L = (k) => F[k][i] + (F[k][j] - F[k][i]) * w;
+  fly.i = i;
+  // attitude in the model frame (x aft, y right, z up): pitch about +y, roll about the nose (-x)
+  const roll = THREE.MathUtils.degToRad(L('roll')), pitch = THREE.MathUtils.degToRad(L('pitch'));
+  _qa.setFromAxisAngle(AX_Y, pitch); _qb.setFromAxisAngle(AX_X, -roll); _qa.multiply(_qb);
+  rig.quaternion.copy(BASE_Q).multiply(_qa).multiply(BASE_QI);
+  // props: the on-screen spin grows with throttle (true rpm would only strobe)
+  for (const r of motion.rotors) {
+    const thr = r.ch === 'lift' ? F.lift[i][r.idx] : F.pusher[i];
+    r.thr = thr;
+    r.p.motion.angle = (r.p.motion.angle + r.dir * dt * (thr > 0.02 ? 10 + 40 * thr : 0)) % (Math.PI * 2);
+  }
+  for (const s of motion.surfaces) {
+    const a = THREE.MathUtils.degToRad(SURF_MAX_DEG * L(s.ch) * s.gain);
+    for (const n of s.names) parts.get(n).motion.angle = a;
+  }
+  if (!fly.lastUi || performance.now() - fly.lastUi > 120) { fly.lastUi = performance.now(); flyUi(i, L); }
+}
+function phaseAt(t) {
+  let ph = 'On the dock';
+  for (const p of flightData.phases) if (p.t <= t) ph = p.phase;
+  if (t > fly.dur - 3) ph = 'Landed on the dock';
+  return ph;
+}
+function flyUi(i, L) {
+  const F = flightData;
+  $('fly-phase').textContent = phaseAt(fly.t);
+  $('fly-time').textContent = `${fmtT(fly.t)} / ${fmtT(fly.dur)}`;
+  if (document.activeElement !== $('fly-scrub')) $('fly-scrub').value = String(Math.round(1000 * fly.t / fly.dur));
+  $('f-alt').textContent = L('up').toFixed(1);
+  $('f-spd').textContent = L('speed').toFixed(1);
+  $('f-hdg').textContent = `${Math.round(F.yaw[i])}°`;
+  $('f-roll').textContent = `${L('roll').toFixed(0)}°`;
+  $('f-pitch').textContent = `${L('pitch').toFixed(0)}°`;
+  const wh = L('wh');
+  $('f-wh').textContent = `${wh.toFixed(1)} Wh`;
+  $('f-wh').title = `${(100 * wh / F.batt_wh).toFixed(0)}% of the ${F.batt_wh} Wh battery`;
+  for (let k = 0; k < 4; k++) { $(`fb-${k}`).style.width = `${100 * F.lift[i][k]}%`; $(`fl-${k}`).textContent = `${Math.round(100 * F.lift[i][k])}%`; }
+  $('fb-p').style.width = `${100 * F.pusher[i]}%`; $('fl-p').textContent = `${Math.round(100 * F.pusher[i])}%`;
+  const lift = F.lift[i].reduce((a, b) => a + b, 0) / 4, push = F.pusher[i];
+  fly.work = lift > 0.05 && push > 0.05 ? 'both' : lift > 0.05 ? 'lift' : push > 0.05 ? 'pusher' : null;
+  $('fly-work-t').textContent = `Working now: ${{ both: 'lift motors + pusher', lift: '4 lift motors', pusher: 'pusher motor + wing' }[fly.work] || 'nothing (idle)'}`;
+  $('fly-show').hidden = !fly.work;
+  drawMap(i);
+}
+function drawMap(i) {
+  const F = flightData, cv = $('fly-map'), g = cv.getContext('2d');
+  const W = cv.width, H = cv.height, lay = F.layout;
+  // north up: the 100 m field and the dock 15 m south of it
+  const n0 = -10, n1 = lay.field_n0 + lay.field_m + 5, e0 = lay.field_e0 - 5, e1 = lay.field_e0 + lay.field_m + 5;
+  const sc = Math.min(W / (e1 - e0), H / (n1 - n0));
+  const X = (e) => (e - e0) * sc, Y = (n) => H - (n - n0) * sc;
+  g.clearRect(0, 0, W, H);
+  for (const t of F.trees) {
+    g.fillStyle = t.c === 'h' ? '#8dbf78' : '#ff9933';
+    g.beginPath(); g.arc(X(t.e), Y(t.n), 3.2, 0, 7); g.fill();
+  }
+  g.strokeStyle = 'rgba(30,27,59,.6)'; g.lineWidth = 2; g.beginPath();
+  for (let k = 0; k <= i; k += 3) { const x = X(F.e[k]), y = Y(F.n[k]); if (k) g.lineTo(x, y); else g.moveTo(x, y); }
+  g.stroke();
+  g.fillStyle = '#1e1b3b'; g.fillRect(X(-3), Y(1.5), 6 * sc, 3 * sc);      // dock
+  const x = X(F.e[i]), y = Y(F.n[i]), a = THREE.MathUtils.degToRad(F.yaw[i]);
+  g.save(); g.translate(x, y); g.rotate(a);
+  g.fillStyle = '#5b50e8'; g.strokeStyle = '#fff'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(0, -11); g.lineTo(8, 8); g.lineTo(0, 4); g.lineTo(-8, 8); g.closePath(); g.stroke(); g.fill();
+  g.restore();
+}
+$('fly-play').addEventListener('click', () => setPlaying(!fly.playing));
+$('fly-rate').addEventListener('change', (e) => { fly.rate = Number(e.target.value); });
+$('fly-close').addEventListener('click', () => stopFly(true));
+$('fly-scrub').addEventListener('input', (e) => { fly.t = fly.dur * Number(e.target.value) / 1000; });
+$('fly-show').addEventListener('click', () => {
+  const n = fly.work === 'pusher' ? 'motor_pusher' : 'motor_lift_FR';
+  if (parts.has(n)) { setOthers('ghost'); select(n); }
+});
+
+// ---------------------------------------------------------------- idle tour (starts after 40 s untouched)
+const TOUR = [
+  ['assembled', 'The quadplane', '1.3 m span, 1.99 kg at take-off. White LW-PLA wings and pod, saffron PETG motor pods, an India-green pod centre, navy latches and feet.'],
+  ['exploded', 'Take it apart', '142 parts: 46 printed, 13 carbon tubes and rods, and the bought electronics, motors and wiring.'],
+  ['inside', 'Inside the pod', 'Battery on the nose shelf, flight controller, power board, radios and the Pi Zero camera computer under the magnetic hatch.'],
+  ['wings', 'Wings off', 'Each wing half slides off its own carbon spar and clicks home with a PETG latch; its 8-pin connector mates by itself.'],
+  ['wiring', 'Systems', 'Every wire run is modelled: power trunks through the wing conduits to the lift ESCs, signal leads to the servos and sensors.'],
+  ['fly', 'Flight replay', 'The recorded survey mission: vertical take-off, transition, rows over the palms, hover stops at the target palms, landing.'],
+];
+const tour = { on: false, i: 0, timer: 0, idle: 0 };
+function tourStep() {
+  const [preset, title, text] = TOUR[tour.i % TOUR.length];
+  if (preset !== 'fly' && fly.on) stopFly(false);
+  if (preset === 'fly') { fly.rate = 16; $('fly-rate').value = '16'; }
+  PRESETS[preset](); markPreset(preset);
+  const cap = $('tour'); cap.textContent = ''; const b = document.createElement('b'); b.textContent = title;
+  cap.append(b, document.createTextNode(text)); cap.hidden = false;
+  tour.i++;
+  tour.timer = setTimeout(tourStep, preset === 'fly' ? 24000 : 8000);
+}
+function startTour() {
+  if (tour.on || !parts.size || state.selected || !$('shop').hidden || fly.on) return;
+  tour.on = true; tour.i = 0; controls.autoRotate = !reduceMotion.matches; controls.autoRotateSpeed = 0.7;
+  tourStep();
+}
+function stopTour() {
+  if (!tour.on) return;
+  tour.on = false; clearTimeout(tour.timer); controls.autoRotate = false; $('tour').hidden = true;
+}
+function poke() { stopTour(); clearTimeout(tour.idle); tour.idle = setTimeout(startTour, 40000); }
+for (const ev of ['pointerdown', 'wheel', 'keydown', 'touchstart']) addEventListener(ev, poke, { passive: true, capture: true });
+poke();
+
 const clock = new THREE.Clock();
 function frame() {
   requestAnimationFrame(frame);
@@ -1394,6 +1795,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
   if (grid) { const y = ground.position.y; const s = shadow.scale.clone(); buildGround(groundSize, y); shadow.scale.copy(s); }
 });
 
+if (/[?&]debug/.test(location.search)) window.qpv = { parts, motion, fly, state, camera, controls };   // console access for checks
 resize();
 frame();
 load();

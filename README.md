@@ -78,6 +78,7 @@ python printcheck.py          # watertight, bed fit, wall thickness, clashes
 python build_systems.py       # electronics/wiring model + clash check
 python export_viewer.py       # viewer/model.glb + viewer/parts.json
 python shopping.py           # refresh the parts-to-buy list in viewer/parts.json (links live in shopping.py)
+python export_flight.py      # viewer/flight.json: the recorded SITL mission for the viewer's Fly replay
 python build_standalone.py    # viewer/quadplane_viewer.html (offline, one file)
 ```
 

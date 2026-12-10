@@ -191,7 +191,11 @@
     74.51,
     81.96
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "wing_R1b",
@@ -219,7 +223,11 @@
     74.51,
     72.82
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "wing_R2a",
@@ -247,7 +255,11 @@
     219.51,
     80.36
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "wing_R2b",
@@ -275,7 +287,11 @@
     219.51,
     71.36
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "wing_R3a",
@@ -303,7 +319,11 @@
     438.76,
     77.55
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "wing_R3b",
@@ -331,7 +351,11 @@
     392.01,
     71.34
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "wing_R4",
@@ -359,7 +383,11 @@
     564.01,
     75.25
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "boom_node_R",
@@ -387,7 +415,11 @@
     300.01,
     77.66
    ],
-   "buy": "cf16"
+   "buy": "petg",
+   "colour": {
+    "name": "Saffron PETG",
+    "hex": "#ff9933"
+   }
   },
   {
    "name": "wing_latch_R",
@@ -415,7 +447,11 @@
     16.76,
     78.66
    ],
-   "buy": "petg"
+   "buy": "petg_blue",
+   "colour": {
+    "name": "Navy blue PETG",
+    "hex": "#1f2f8f"
+   }
   },
   {
    "name": "boom_pylon_R",
@@ -443,7 +479,11 @@
     300.0,
     60.28
    ],
-   "buy": "cf16"
+   "buy": "petg",
+   "colour": {
+    "name": "Saffron PETG",
+    "hex": "#ff9933"
+   }
   },
   {
    "name": "elevon_R1",
@@ -471,7 +511,11 @@
     395.01,
     64.81
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "elevon_R2",
@@ -499,7 +543,11 @@
     561.51,
     64.48
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "fin_R",
@@ -527,7 +575,11 @@
     254.42,
     100.0
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "wing_L1a",
@@ -555,7 +607,11 @@
     -74.51,
     81.96
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "wing_L1b",
@@ -583,7 +639,11 @@
     -74.51,
     72.82
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "wing_L2a",
@@ -611,7 +671,11 @@
     -219.51,
     80.36
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "wing_L2b",
@@ -639,7 +703,11 @@
     -219.51,
     71.36
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "wing_L3a",
@@ -667,7 +735,11 @@
     -438.76,
     77.55
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "wing_L3b",
@@ -695,7 +767,11 @@
     -392.01,
     71.34
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "wing_L4",
@@ -723,7 +799,11 @@
     -564.01,
     75.25
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "boom_node_L",
@@ -751,7 +831,11 @@
     -300.01,
     77.66
    ],
-   "buy": "cf16"
+   "buy": "petg",
+   "colour": {
+    "name": "Saffron PETG",
+    "hex": "#ff9933"
+   }
   },
   {
    "name": "wing_latch_L",
@@ -779,7 +863,11 @@
     -16.76,
     78.66
    ],
-   "buy": "petg"
+   "buy": "petg_blue",
+   "colour": {
+    "name": "Navy blue PETG",
+    "hex": "#1f2f8f"
+   }
   },
   {
    "name": "boom_pylon_L",
@@ -807,7 +895,11 @@
     -300.0,
     60.28
    ],
-   "buy": "cf16"
+   "buy": "petg",
+   "colour": {
+    "name": "Saffron PETG",
+    "hex": "#ff9933"
+   }
   },
   {
    "name": "elevon_L1",
@@ -835,7 +927,11 @@
     -395.01,
     64.81
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "elevon_L2",
@@ -863,7 +959,11 @@
     -561.51,
     64.48
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "fin_L",
@@ -891,7 +991,11 @@
     -254.42,
     100.0
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "pod_nose",
@@ -919,7 +1023,11 @@
     -60.73,
     -5.05
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "pod_mid",
@@ -947,7 +1055,11 @@
     -60.06,
     14.78
    ],
-   "buy": "pla"
+   "buy": "pla",
+   "colour": {
+    "name": "India green PLA+",
+    "hex": "#138808"
+   }
   },
   {
    "name": "pod_tail",
@@ -975,7 +1087,11 @@
     -39.58,
     -0.01
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "hatch",
@@ -1003,7 +1119,11 @@
     0.0,
     56.2
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "stab_centre",
@@ -1031,7 +1151,11 @@
     -0.0,
     18.39
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "stab_tip_R",
@@ -1059,7 +1183,11 @@
     173.74,
     17.14
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "stab_tip_L",
@@ -1087,7 +1215,11 @@
     -173.74,
     17.14
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "elevator_centre_R",
@@ -1115,7 +1247,11 @@
     53.51,
     16.39
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "elevator_tip_R",
@@ -1143,7 +1279,11 @@
     173.21,
     15.16
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "elevator_centre_L",
@@ -1171,7 +1311,11 @@
     -53.51,
     16.39
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "elevator_tip_L",
@@ -1199,7 +1343,11 @@
     -173.22,
     15.16
    ],
-   "buy": "lwpla"
+   "buy": "lwpla",
+   "colour": {
+    "name": "White LW-PLA",
+    "hex": "#f6f5f0"
+   }
   },
   {
    "name": "motor_pod_FR",
@@ -1227,7 +1375,11 @@
     300.12,
     47.0
    ],
-   "buy": "petg"
+   "buy": "petg",
+   "colour": {
+    "name": "Saffron PETG",
+    "hex": "#ff9933"
+   }
   },
   {
    "name": "foot_FR",
@@ -1255,7 +1407,11 @@
     305.49,
     -191.0
    ],
-   "buy": "petg"
+   "buy": "petg_blue",
+   "colour": {
+    "name": "Navy blue PETG",
+    "hex": "#1f2f8f"
+   }
   },
   {
    "name": "motor_pod_RL",
@@ -1283,7 +1439,11 @@
     -300.11,
     47.0
    ],
-   "buy": "petg"
+   "buy": "petg",
+   "colour": {
+    "name": "Saffron PETG",
+    "hex": "#ff9933"
+   }
   },
   {
    "name": "foot_RL",
@@ -1311,7 +1471,11 @@
     -305.49,
     -191.0
    ],
-   "buy": "petg"
+   "buy": "petg_blue",
+   "colour": {
+    "name": "Navy blue PETG",
+    "hex": "#1f2f8f"
+   }
   },
   {
    "name": "motor_pod_FL",
@@ -1339,7 +1503,11 @@
     -300.12,
     47.0
    ],
-   "buy": "petg"
+   "buy": "petg",
+   "colour": {
+    "name": "Saffron PETG",
+    "hex": "#ff9933"
+   }
   },
   {
    "name": "foot_FL",
@@ -1367,7 +1535,11 @@
     -305.49,
     -191.0
    ],
-   "buy": "petg"
+   "buy": "petg_blue",
+   "colour": {
+    "name": "Navy blue PETG",
+    "hex": "#1f2f8f"
+   }
   },
   {
    "name": "motor_pod_RR",
@@ -1395,7 +1567,11 @@
     300.11,
     47.0
    ],
-   "buy": "petg"
+   "buy": "petg",
+   "colour": {
+    "name": "Saffron PETG",
+    "hex": "#ff9933"
+   }
   },
   {
    "name": "foot_RR",
@@ -1423,7 +1599,11 @@
     305.49,
     -191.0
    ],
-   "buy": "petg"
+   "buy": "petg_blue",
+   "colour": {
+    "name": "Navy blue PETG",
+    "hex": "#1f2f8f"
+   }
   },
   {
    "name": "pusher_mount",
@@ -1451,7 +1631,11 @@
     -0.02,
     8.0
    ],
-   "buy": "petg"
+   "buy": "petg",
+   "colour": {
+    "name": "Saffron PETG",
+    "hex": "#ff9933"
+   }
   },
   {
    "name": "main_spar_R",
@@ -4480,21 +4664,31 @@
    {
     "id": "pla",
     "section": "Filament",
-    "name": "Pro-Range Hyper PLA+ 1.75 mm, 1 kg",
+    "name": "eSUN PLA+ Green, 1.75 mm, 1 kg",
     "qty": "1 kg",
-    "use": "Pod centre section (about 120 g)",
+    "use": "Pod centre section in India green (about 120 g)",
     "store": "Robu.in",
-    "url": "https://robu.in/product/pro-range-hyper-pla-filament-175-mm-1kg-spool-white/",
+    "url": "https://robu.in/product/esun-pla-1-75mm-3d-printing-filament-1kg-green/",
     "note": ""
+   },
+   {
+    "id": "petg_blue",
+    "section": "Filament",
+    "name": "Sunlu PETG Klein Blue, 1.75 mm, 1 kg",
+    "qty": "1 kg",
+    "use": "Wing latches and landing feet in navy blue (about 6 g)",
+    "store": "Robu.in",
+    "url": "https://robu.in/product/sunlu-petg-blue-1-75mm-1kg-roll-filament/",
+    "note": "Only a few grams are needed: any dark-blue PETG you already have will do."
    },
    {
     "id": "petg",
     "section": "Filament",
-    "name": "Pro-Range Hyper PETG 1.75 mm, 1 kg",
+    "name": "Sunlu PETG Sunny Orange, 1.75 mm, 1 kg",
     "qty": "1 kg",
-    "use": "Nodes, motor sleeves, latches, feet (about 120 g)",
+    "use": "Motor pods, boom nodes, pylons, pusher mount in saffron (about 117 g)",
     "store": "Robu.in",
-    "url": "https://robu.in/product/pro-range-hyper-petg-filament-175-mm-1kg-spool-white/",
+    "url": "https://robu.in/product/sunlu-petg-sunny-orange-1-75mm-1kg-roll-filament/",
     "note": ""
    }
   ]

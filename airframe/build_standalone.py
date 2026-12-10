@@ -1,7 +1,7 @@
 """Bundle the viewer into one HTML file that works offline by double-click.
 
 Embeds into a copy of viewer/index.html:
-  * viewer/parts.json and viewer/model.glb (base64);
+  * viewer/parts.json, viewer/flight.json (replay) and viewer/model.glb (base64);
   * the three.js modules from viewer/vendor/three/ as data: URLs in the importmap.
 Only the web font still comes from the internet; offline it falls back to the
 system font. Run after export_viewer.py:  python build_standalone.py
@@ -38,6 +38,8 @@ importmap = {"imports": {
 
 html = (V / "index.html").read_text(encoding="utf-8")
 parts = (V / "parts.json").read_text(encoding="utf-8").replace("</", "<\\/")
+flight = ((V / "flight.json").read_text(encoding="utf-8").replace("</", "<\\/")
+          if (V / "flight.json").exists() else "null")
 glb = base64.b64encode((V / "model.glb").read_bytes()).decode("ascii")
 
 old_map = """<script type="importmap">
@@ -47,6 +49,7 @@ old_map = """<script type="importmap">
 } }
 </script>"""
 new_map = (f'<script type="application/json" id="embedded-parts">{parts}</script>\n'
+           f'<script type="application/json" id="embedded-flight">{flight}</script>\n'
            f'<script type="text/plain" id="embedded-glb">{glb}</script>\n'
            f'<script type="importmap">{json.dumps(importmap)}</script>')
 
@@ -59,10 +62,13 @@ new_glb = ("((onProgress) => new Promise((ok) => setTimeout(() => { "
            "const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); "
            "ok(u.buffer); })))"
            "((got, total) => {")
+old_flight = "await fetch('./flight.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);"
+new_flight = "JSON.parse(document.getElementById('embedded-flight').textContent);"
 old_err = " Serve this folder over HTTP, e.g. python -m http.server."
 new_err = ""
 
-for old, new in ((old_map, new_map), (old_json, new_json), (old_glb, new_glb), (old_err, new_err)):
+for old, new in ((old_map, new_map), (old_json, new_json), (old_glb, new_glb), (old_flight, new_flight),
+                 (old_err, new_err)):
     assert html.count(old) == 1, f"viewer changed, update build_standalone.py: {old[:60]!r}"
     html = html.replace(old, new)
 

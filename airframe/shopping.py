@@ -85,7 +85,7 @@ ITEMS = [
     # ---- carbon
     ("cf16", "Carbon tubes and rods", "Carbon tube 16 x 14 mm, 1000 mm (3K roll-wrapped)", "2",
      "VTOL booms, 674 mm each", "Robu.in",
-     R + "3k-roll-wrapped-carbon-fibre-tube-hollow-16mmod-14mmid-1000mml/", "", ["boom_"]),
+     R + "3k-roll-wrapped-carbon-fibre-tube-hollow-16mmod-14mmid-1000mml/", "", ["boom_R", "boom_L"]),
     ("cf12", "Carbon tubes and rods", "Carbon tube 12 x 10 mm, 1000 mm (3K roll-wrapped)", "2",
      "Main wing spars, 617 mm each", "Robu.in",
      R + "3k-roll-wrapped-carbon-fibre-tube-hollow-12mmod10mmid1000mml/", "", ["main_spar_"]),
@@ -112,12 +112,26 @@ ITEMS = [
      "https://shop.polymaker.com/products/polylite-lw-pla",
      "Robu.in lists eSUN PLA-LW but its product page showed a different item when checked; "
      "Polymaker's own store ships it.", ["material:LW-PLA"]),
-    ("pla", "Filament", "Pro-Range Hyper PLA+ 1.75 mm, 1 kg", "1 kg",
-     "Pod centre section (about 120 g)", "Robu.in", R + "pro-range-hyper-pla-filament-175-mm-1kg-spool-white/",
-     "", ["material:PLA"]),
-    ("petg", "Filament", "Pro-Range Hyper PETG 1.75 mm, 1 kg", "1 kg",
-     "Nodes, motor sleeves, latches, feet (about 120 g)", "Robu.in",
-     R + "pro-range-hyper-petg-filament-175-mm-1kg-spool-white/", "", ["material:PETG"]),
+    ("pla", "Filament", "eSUN PLA+ Green, 1.75 mm, 1 kg", "1 kg",
+     "Pod centre section in India green (about 120 g)", "Robu.in",
+     R + "esun-pla-1-75mm-3d-printing-filament-1kg-green/", "", ["material:PLA"]),
+    ("petg_blue", "Filament", "Sunlu PETG Klein Blue, 1.75 mm, 1 kg", "1 kg",
+     "Wing latches and landing feet in navy blue (about 6 g)", "Robu.in",
+     R + "sunlu-petg-blue-1-75mm-1kg-roll-filament/",
+     "Only a few grams are needed: any dark-blue PETG you already have will do.", ["wing_latch_", "foot_"]),
+    ("petg", "Filament", "Sunlu PETG Sunny Orange, 1.75 mm, 1 kg", "1 kg",
+     "Motor pods, boom nodes, pylons, pusher mount in saffron (about 117 g)", "Robu.in",
+     R + "sunlu-petg-sunny-orange-1-75mm-1kg-roll-filament/", "", ["material:PETG"]),
+]
+
+# Filament colour of each printed part (Indian tricolour). Only the colour of the filament
+# changes: material, wall, mass and geometry are exactly as built. First match wins.
+COLOURS = [  # (part-name prefix or material:X, colour name, hex for the viewer)
+    ("wing_latch_", "Navy blue PETG", "#1f2f8f"),
+    ("foot_", "Navy blue PETG", "#1f2f8f"),
+    ("material:PETG", "Saffron PETG", "#ff9933"),
+    ("material:PLA", "India green PLA+", "#138808"),
+    ("material:LW-PLA", "White LW-PLA", "#f6f5f0"),
 ]
 
 KEYS = ("id", "section", "name", "qty", "use", "store", "url", "note", "covers")
@@ -138,9 +152,24 @@ def buy_id(part: dict, its: list):
     return None
 
 
+def colour_of(part: dict):
+    for key, name, hexc in COLOURS:
+        if key.startswith("material:"):
+            if part.get("layer") == "airframe" and part.get("material") == key[9:]:
+                return {"name": name, "hex": hexc}
+        elif part["name"].startswith(key) and part.get("layer") == "airframe":
+            return {"name": name, "hex": hexc}
+    return None
+
+
 def attach(doc: dict) -> dict:
     its = items()
     for p in doc["parts"]:
+        c = colour_of(p)
+        if c:
+            p["colour"] = c
+        else:
+            p.pop("colour", None)
         b = buy_id(p, its)
         if b:
             p["buy"] = b
